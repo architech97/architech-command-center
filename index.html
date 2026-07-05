@@ -325,29 +325,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:24px;fl
   .view.on{animation:viewin .3s var(--ease-out)}
   @keyframes viewin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
-
-/* ---------- Memory Vault graph ---------- */
-.vg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.vg-modes{display:inline-flex;padding:3px;border:1px solid var(--glass-border);border-radius:11px;background:rgba(5,12,32,.5);gap:2px}
-.vg-mode{font-family:var(--disp);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--t2);background:transparent;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;transition:color .18s var(--ease-out),background .18s var(--ease-out)}
-.vg-mode:hover{color:var(--t1)}
-.vg-mode.on{color:#eaf3ff;background:linear-gradient(180deg,rgba(47,155,255,.28),rgba(47,155,255,.14));box-shadow:inset 0 0 0 1px rgba(47,155,255,.35)}
-.vg-stage{position:relative;margin-top:16px;height:min(62vh,600px);border:1px solid var(--glass-border);border-radius:16px;overflow:hidden;
-  background:radial-gradient(120% 120% at 50% 40%,rgba(15,26,54,.55),rgba(3,8,22,.85))}
-#vg-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
-#vg-canvas.grabbing{cursor:grabbing}
-.vg-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:0 32px;color:var(--t3);font-family:var(--disp);font-size:13px;line-height:1.7}
-.vg-hint{position:absolute;left:14px;bottom:12px;font-family:var(--disp);font-size:10.5px;letter-spacing:.04em;color:var(--t3);opacity:.7;pointer-events:none}
-.vg-tip{position:absolute;pointer-events:none;display:none;max-width:280px;padding:6px 10px;border:1px solid var(--glass-border);border-radius:8px;
-  background:rgba(6,14,34,.94);color:var(--t1);font-family:var(--disp);font-size:11.5px;line-height:1.4;transform:translate(-50%,-140%);z-index:5;white-space:nowrap}
-.vg-tip small{color:var(--t3)}
-.vg-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px}
-.vg-stats{font-family:var(--disp);font-size:11.5px;color:var(--t2);letter-spacing:.02em}
-.vg-stats b{color:var(--accent-hi,#7fc4ff);font-weight:700}
-.vg-legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end;max-width:62%}
-.vg-legend .lg{display:inline-flex;align-items:center;gap:6px;font-family:var(--disp);font-size:11px;color:var(--t2)}
-.vg-legend .lg i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
-@media(max-width:720px){.vg-legend{max-width:100%;justify-content:flex-start}.vg-stage{height:56vh}}
 .grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
 @media(max-width:960px){.grid2{grid-template-columns:1fr}}
 .toolkit-grid{display:grid;grid-template-columns:1fr;gap:16px}
@@ -799,7 +776,6 @@ footer .sp{flex:1}
     <button class="tab" role="tab" aria-selected="false" data-v="suite">The Suite</button>
     <button class="tab" role="tab" aria-selected="false" data-v="toolkit">ArchiTECH Toolkit</button>
     <button class="tab" role="tab" aria-selected="false" data-v="memory">Memory</button>
-    <button class="tab" role="tab" aria-selected="false" data-v="vaultgraph">Memory Vault</button>
     <button class="tab" role="tab" aria-selected="false" data-v="os">Agentic OS</button>
     <button class="tab" role="tab" aria-selected="false" data-v="classifier-tab">Local Agent</button>
     <button class="tab" role="tab" aria-selected="false" data-v="reports">Reports</button>
@@ -1396,32 +1372,6 @@ footer .sp{flex:1}
     </div>
   </div>
 
-  <!-- MEMORY VAULT — live graph of ArchiTECH ( Memory RAG ) -->
-  <div class="view" id="v-vaultgraph" role="tabpanel">
-    <section class="panel">
-      <div class="vg-head">
-        <div>
-          <h2>Memory Vault</h2>
-          <p class="sub" id="vg-sub">Graph of <code>ArchiTECH ( Memory RAG )</code> &mdash; notes and their wikilinks, the way Obsidian sees them.</p>
-        </div>
-        <div class="vg-modes" role="tablist" aria-label="Graph format">
-          <button class="vg-mode on" data-mode="mind" role="tab" aria-selected="true">MindMap Graph</button>
-          <button class="vg-mode" data-mode="space" role="tab" aria-selected="false">3D Space</button>
-        </div>
-      </div>
-      <div class="vg-stage">
-        <canvas id="vg-canvas"></canvas>
-        <div class="vg-empty" id="vg-empty">Graph data not built yet. Run <code>scripts\build_vault_graph.py</code> with the brain venv, then reload.</div>
-        <div class="vg-hint" id="vg-hint">drag to pan &middot; scroll to zoom &middot; hover a node</div>
-        <div class="vg-tip" id="vg-tip" role="tooltip"></div>
-      </div>
-      <div class="vg-foot">
-        <div class="vg-stats" id="vg-stats"></div>
-        <div class="vg-legend" id="vg-legend"></div>
-      </div>
-    </section>
-  </div>
-
   <footer class="rise d5">
     <a href="#">Command Center note</a>
     <a href="#">Compact state</a>
@@ -1433,7 +1383,6 @@ footer .sp{flex:1}
   </footer>
 </div>
 
-<script src="vault-graph.js"></script>
 <script>
 (function(){
   "use strict";
@@ -2105,230 +2054,7 @@ footer .sp{flex:1}
   if (!PUBLIC) { checkServices(); setInterval(checkServices, 5000); }
 })();
 </script>
-<script>
-/* Memory Vault graph — 2D MindMap + 3D Space over ArchiTECH ( Memory RAG ).
-   Static precomputed layout from vault-graph.js; 2D redraws on interaction,
-   3D animates a rotating point cloud. Vanilla canvas, no libraries (offline). */
-(function(){
-  "use strict";
-  var G = window.VAULT_GRAPH;
-  var canvas = document.getElementById("vg-canvas");
-  var empty = document.getElementById("vg-empty");
-  var tip = document.getElementById("vg-tip");
-  var stage = canvas ? canvas.parentElement : null;
-  if(!canvas){ return; }
-  if(!G || !G.nodes || !G.nodes.length){ if(empty) empty.style.display="flex"; return; }
 
-  var ctx = canvas.getContext("2d");
-  var N = G.nodes, L = G.links, GR = G.groups;
-  var mode = "mind", started = false, raf = 0, dpr = Math.min(devicePixelRatio||1, 2);
-  var W = 0, H = 0;
-
-  // stats + legend
-  (function(){
-    var s = document.getElementById("vg-stats");
-    if(s) s.innerHTML = "<b>"+G.meta.nodes.toLocaleString()+"</b> notes &middot; <b>"+
-      G.meta.edges.toLocaleString()+"</b> links &middot; <b>"+G.meta.connected.toLocaleString()+
-      "</b> connected &middot; "+G.meta.orphans.toLocaleString()+" orphans &middot; "+G.meta.groups+" folders";
-    var lg = document.getElementById("vg-legend");
-    if(lg){
-      var top = GR.map(function(g,i){return {g:g,i:i};}).sort(function(a,b){return b.g.count-a.g.count;}).slice(0,9);
-      lg.innerHTML = top.map(function(o){
-        return '<span class="lg"><i style="background:'+o.g.color+'"></i>'+
-          o.g.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
-      }).join("");
-    }
-  })();
-
-  function size(){
-    if(!stage) return;
-    W = stage.clientWidth; H = stage.clientHeight;
-    canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-
-  // ---------- 2D MindMap ----------
-  var cam = {x:0,y:0,s:1,fitted:false};
-  function fit(){
-    // percentile bounds so a handful of layout outliers can't shrink the view
-    var xs=new Float64Array(N.length), ys=new Float64Array(N.length);
-    for(var i=0;i<N.length;i++){xs[i]=N[i].x;ys[i]=N[i].y;}
-    Array.prototype.sort.call(xs,function(a,b){return a-b;});
-    Array.prototype.sort.call(ys,function(a,b){return a-b;});
-    var lo=Math.floor(N.length*0.02), hi=Math.ceil(N.length*0.98)-1;
-    var minx=xs[lo],maxx=xs[hi],miny=ys[lo],maxy=ys[hi];
-    var gw=maxx-minx||1, gh=maxy-miny||1;
-    cam.s = Math.min(W/gw, H/gh)*0.92;
-    cam.x = W/2 - (minx+maxx)/2*cam.s;
-    cam.y = H/2 - (miny+maxy)/2*cam.s;
-    cam.fitted = true;
-  }
-  function nColor(n){ return GR[n.g] ? GR[n.g].color : "#8aa"; }
-  function nRad(n){ return 1.4 + Math.min(4.2, Math.sqrt(n.d||0)*0.9); }
-  var hover = -1;
-  function draw2D(){
-    ctx.clearRect(0,0,W,H);
-    // links
-    ctx.lineWidth = Math.max(0.35, 0.5*cam.s);
-    ctx.strokeStyle = "rgba(120,160,220,0.10)";
-    ctx.beginPath();
-    for(var i=0;i<L.length;i++){
-      var a=N[L[i][0]], b=N[L[i][1]];
-      ctx.moveTo(a.x*cam.s+cam.x, a.y*cam.s+cam.y);
-      ctx.lineTo(b.x*cam.s+cam.x, b.y*cam.s+cam.y);
-    }
-    ctx.stroke();
-    // nodes (orphans dimmer so the linked structure reads first)
-    for(var j=0;j<N.length;j++){
-      var n=N[j], px=n.x*cam.s+cam.x, py=n.y*cam.s+cam.y;
-      if(px<-8||px>W+8||py<-8||py>H+8) continue;
-      ctx.globalAlpha = n.d ? 1 : 0.55;
-      ctx.beginPath();
-      ctx.fillStyle = nColor(n);
-      ctx.arc(px,py, nRad(n)*Math.max(0.7,Math.min(cam.s,2.2)), 0, 6.2832);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    if(hover>=0){
-      var hn=N[hover], hx=hn.x*cam.s+cam.x, hy=hn.y*cam.s+cam.y;
-      ctx.beginPath(); ctx.strokeStyle="#eaf3ff"; ctx.lineWidth=1.5;
-      ctx.arc(hx,hy, nRad(hn)*Math.max(0.9,Math.min(cam.s,2.4))+3, 0, 6.2832); ctx.stroke();
-    }
-  }
-  function pick2D(mx,my){
-    var best=-1, bd=144;
-    for(var i=0;i<N.length;i++){
-      var n=N[i], px=n.x*cam.s+cam.x, py=n.y*cam.s+cam.y;
-      var d=(px-mx)*(px-mx)+(py-my)*(py-my);
-      if(d<bd){bd=d;best=i;}
-    }
-    return best;
-  }
-
-  // ---------- 3D Space ----------
-  var rot={x:-0.5,y:0.4}, dist=1500, auto=true, cO={x:0,y:0,z:0}, fitted3=false;
-  function fit3D(){
-    var xs=[],ys=[],zs=[],i;
-    for(i=0;i<N.length;i++){xs.push(N[i].x3);ys.push(N[i].y3);zs.push(N[i].z3);}
-    var srt=function(a){return a.slice().sort(function(p,q){return p-q;});};
-    var mx=srt(xs),my=srt(ys),mz=srt(zs), mid=N.length>>1;
-    cO.x=mx[mid];cO.y=my[mid];cO.z=mz[mid];
-    var dd=[];
-    for(i=0;i<N.length;i++){var dx=N[i].x3-cO.x,dy=N[i].y3-cO.y,dz=N[i].z3-cO.z;dd.push(Math.sqrt(dx*dx+dy*dy+dz*dz));}
-    dd.sort(function(p,q){return p-q;});
-    var rad=dd[Math.floor(dd.length*0.72)]||300;
-    dist=Math.max(680, rad*2.1);
-    fitted3=true;
-  }
-  function draw3D(){
-    ctx.clearRect(0,0,W,H);
-    var cx=Math.cos(rot.x),sx=Math.sin(rot.x),cy=Math.cos(rot.y),sy=Math.sin(rot.y);
-    var f=H*1.1, cxp=W/2, cyp=H/2, i, n, x,y,z, x1,z1, y2,z2, zc, sc, px,py;
-    // collect projected with depth
-    var order = draw3D._o || (draw3D._o = new Int32Array(N.length).map(function(_,k){return k;}));
-    var zb = draw3D._z || (draw3D._z = new Float32Array(N.length));
-    for(i=0;i<N.length;i++){
-      n=N[i]; x=n.x3-cO.x; y=n.y3-cO.y; z=n.z3-cO.z;
-      x1 = x*cy - z*sy; z1 = x*sy + z*cy;      // yaw
-      y2 = y*cx - z1*sx; z2 = y*sx + z1*cx;    // pitch
-      zb[i] = z2;
-    }
-    // sort indices back-to-front
-    var idx = Array.prototype.slice.call(order);
-    idx.sort(function(a,b){return zb[a]-zb[b];});
-    for(var q=0;q<idx.length;q++){
-      i=idx[q]; n=N[i]; x=n.x3-cO.x; y=n.y3-cO.y; z=n.z3-cO.z;
-      x1 = x*cy - z*sy; z1 = x*sy + z*cy;
-      y2 = y*cx - z1*sx; z2 = y*sx + z1*cx;
-      zc = z2 + dist; if(zc<1) continue;
-      sc = f/zc; px = x1*sc + cxp; py = y2*sc + cyp;
-      if(px<-4||px>W+4||py<-4||py>H+4) continue;
-      var depth = Math.max(0.12, Math.min(1, (dist+700 - z2)/(dist+1400)));
-      var r = (0.5 + Math.min(3.2, Math.sqrt(n.d||0)*0.62)) * sc * 12;
-      ctx.globalAlpha = n.d ? depth : depth*0.5;   // dim orphans
-      ctx.fillStyle = nColor(n);
-      ctx.beginPath(); ctx.arc(px,py, Math.max(0.5, r), 0, 6.2832); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-  function loop(){ if(mode!=="space"){raf=0;return;} if(auto) rot.y += 0.0016; draw3D(); raf=requestAnimationFrame(loop); }
-
-  // ---------- interaction ----------
-  var drag=false, lx=0, ly=0, moved=false;
-  canvas.addEventListener("mousedown",function(e){drag=true;moved=false;lx=e.offsetX;ly=e.offsetY;canvas.classList.add("grabbing");});
-  window.addEventListener("mouseup",function(){drag=false;canvas.classList.remove("grabbing");});
-  canvas.addEventListener("mousemove",function(e){
-    var mx=e.offsetX,my=e.offsetY;
-    if(drag){
-      moved=true;
-      if(mode==="mind"){cam.x+=mx-lx;cam.y+=my-ly;draw2D();}
-      else{rot.y+=(mx-lx)*0.006;rot.x+=(my-ly)*0.006;if(!raf)draw3D();}
-      lx=mx;ly=my; tip.style.display="none"; return;
-    }
-    // hover pick
-    var pi = mode==="mind" ? pick2D(mx,my) : pick3D(mx,my);
-    if(pi>=0){
-      var n=N[pi];
-      tip.innerHTML = n.l.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"<br><small>"+
-        (GR[n.g]?GR[n.g].name:"" )+" &middot; "+(n.d||0)+" links</small>";
-      tip.style.left=mx+"px"; tip.style.top=my+"px"; tip.style.display="block";
-      if(mode==="mind"){ if(hover!==pi){hover=pi;draw2D();} }
-    } else { tip.style.display="none"; if(mode==="mind"&&hover!==-1){hover=-1;draw2D();} }
-  });
-  canvas.addEventListener("mouseleave",function(){tip.style.display="none";if(mode==="mind"&&hover!==-1){hover=-1;draw2D();}});
-  canvas.addEventListener("wheel",function(e){
-    e.preventDefault();
-    if(mode==="mind"){
-      var mx=e.offsetX,my=e.offsetY, f=e.deltaY<0?1.12:0.893;
-      cam.x = mx-(mx-cam.x)*f; cam.y = my-(my-cam.y)*f; cam.s*=f; draw2D();
-    } else { dist *= (e.deltaY<0?0.92:1.087); dist=Math.max(500,Math.min(4000,dist)); if(!raf)draw3D(); }
-  },{passive:false});
-  function pick3D(mx,my){
-    var cx=Math.cos(rot.x),sx=Math.sin(rot.x),cy=Math.cos(rot.y),sy=Math.sin(rot.y);
-    var f=H*1.1,cxp=W/2,cyp=H/2,best=-1,bd=100;
-    for(var i=0;i<N.length;i++){
-      var ox=N[i].x3-cO.x, oy=N[i].y3-cO.y, oz=N[i].z3-cO.z;
-      var x1=ox*cy-oz*sy, z1=ox*sy+oz*cy, y2=oy*cx-z1*sx, z2=oy*sx+z1*cx;
-      var zc=z2+dist; if(zc<1) continue;
-      var sc=f/zc, px=x1*sc+cxp, py=y2*sc+cyp;
-      var d=(px-mx)*(px-mx)+(py-my)*(py-my); if(d<bd){bd=d;best=i;}
-    }
-    return best;
-  }
-
-  // ---------- mode + lifecycle ----------
-  function setMode(m){
-    mode=m;
-    document.querySelectorAll(".vg-mode").forEach(function(b){
-      var on=b.getAttribute("data-mode")===m; b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false");
-    });
-    tip.style.display="none"; hover=-1;
-    if(m==="mind"){ if(raf){cancelAnimationFrame(raf);raf=0;} if(!cam.fitted)fit(); draw2D(); }
-    else { if(!fitted3) fit3D(); if(!raf) loop(); }
-  }
-  document.querySelectorAll(".vg-mode").forEach(function(b){
-    b.addEventListener("click",function(){ setMode(b.getAttribute("data-mode")); });
-  });
-
-  function start(){
-    if(started){ size(); if(mode==="mind"){fit();draw2D();} return; }
-    started=true; size(); fit(); draw2D();
-  }
-  // lazy init when the Memory Vault tab opens; pause 3D when leaving
-  var tabBtn = document.querySelector('[data-v="vaultgraph"]');
-  if(tabBtn){ tabBtn.addEventListener("click",function(){ setTimeout(start,30); }); }
-  document.querySelectorAll(".tab").forEach(function(t){
-    if(t.getAttribute("data-v")!=="vaultgraph"){
-      t.addEventListener("click",function(){ if(raf){cancelAnimationFrame(raf);raf=0;} });
-    }
-  });
-  var rz; window.addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(function(){
-    if(!started) return; size(); if(mode==="mind"){fit();draw2D();} else if(!raf){draw3D();}
-  },150); });
-  // if the view is already visible on load (deep-link), init
-  if(document.getElementById("v-vaultgraph") && document.getElementById("v-vaultgraph").classList.contains("on")) start();
-})();
-</script>
 <script>document.querySelectorAll('a[href="#"]').forEach(function(a){a.style.cursor="default";a.addEventListener("click",function(e){e.preventDefault();});});</script>
 </body>
 </html>
