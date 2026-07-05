@@ -6,7 +6,7 @@
 <title>ArchiTECH Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    ArchiTECH Command Center - "Cyber Blueprint" Redesign
@@ -14,34 +14,40 @@
    restrained tech-obsidian controls. All data measured from D:\ArchiTECH.
    ============================================================ */
 :root{
-  --bg:        oklch(9% 0.016 240);
-  --bg-deep:   oklch(6% 0.012 240);
-  --glass:     oklch(14% 0.02 245 / 0.55);
-  --glass-hi:  oklch(18% 0.03 245 / 0.70);
-  --glass-border: oklch(65% 0.16 240 / 0.15);
-  --glass-border-hi: oklch(65% 0.16 240 / 0.35);
-  --line:      oklch(65% 0.16 240 / 0.12);
-  --line-soft: oklch(65% 0.16 240 / 0.06);
-  --t1:        oklch(98% 0.005 240);
-  --t2:        oklch(85% 0.015 240);
-  --t3:        oklch(62% 0.02 240);
-  --accent:    oklch(67% 0.21 245);       /* Electric Blue */
-  --accent-hi: oklch(82% 0.16 195);       /* Luminous Cyan */
-  --accent-dim:oklch(67% 0.21 245 / 0.12);
-  --live:      oklch(75% 0.16 160);
-  --warn:      oklch(78% 0.13 80);
-  --bad:       oklch(62% 0.18 25);
-  --metal-1:   oklch(22% 0.012 240);
-  --metal-2:   oklch(14% 0.012 240);
-  --metal-edge:oklch(65% 0.16 240 / 0.25);
-  --r: 16px;
-  --disp:"Space Grotesk",system-ui,sans-serif;
+  /* ===== Authkit system, ArchiTECH electric-blue accent (refero-locked) ===== */
+  --bg:        #05060f;       /* Authkit Midnight Canvas */
+  --bg-deep:   #030410;       /* deeper base for ambient gradient */
+  --glass:     rgba(9, 12, 26, 0.55);    /* midnight deep-glass panel surface */
+  --glass-hi:  rgba(15, 20, 40, 0.66);   /* elevated surface / input fill */
+  --glass-border: rgba(186, 215, 247, 0.12);    /* Authkit universal hairline */
+  --glass-border-hi: rgba(186, 215, 247, 0.24); /* focus / hover hairline */
+  --line:      rgba(186, 215, 247, 0.10);
+  --line-soft: rgba(186, 215, 247, 0.05);
+  --t1:        #d8ecf8;       /* Ice Highlight — headings */
+  --t2:        #c7d3ea;       /* Moon Mist — body / labels */
+  --t3:        #9da7ba;       /* Fog Veil — helper / muted */
+  --accent:    #2f9bff;       /* Electric Blue — ArchiTECH brand accent */
+  --accent-hi: #52bcff;       /* Luminous Cyan */
+  --accent-dim: rgba(47, 155, 255, 0.12);
+  --live:      #10b981;
+  --warn:      #f59e0b;
+  --bad:       #ef4444;
+  --metal-1:   #1e293b;
+  --metal-2:   #0f172a;
+  --metal-edge: rgba(186, 215, 247, 0.12);
+  --r: 16px;                  /* cards / panels / modals (Authkit) */
+  --r-badge: 6px;             /* badges (Authkit) */
+  --r-input: 6px;             /* inputs (Authkit) */
+  --r-pill: 999px;            /* buttons / pills (Authkit) */
+  --disp:"Space Grotesk",system-ui,sans-serif;          /* display headings */
+  --body:"Inter","Space Grotesk",system-ui,sans-serif;  /* body / UI */
   --mono:"IBM Plex Mono",Consolas,monospace;
   --ease-out:cubic-bezier(0.16,1,0.3,1);
   --ease-io:cubic-bezier(0.77,0,0.175,1);
-  --shadow-main: 0 16px 48px oklch(0% 0 0 / 0.5);
-  --glow-cyan: 0 0 20px oklch(82% 0.16 195 / 0.25);
-  --glow-blue: 0 0 20px oklch(67% 0.21 245 / 0.25);
+  --shadow-main: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --glow-cyan: 0 0 20px rgba(82, 188, 255, 0.25);
+  --glow-blue: 0 0 20px rgba(47, 155, 255, 0.2);
+  --elev-card: inset 0 1px 1px rgba(199,211,234,0.12), inset 0 24px 48px rgba(199,211,234,0.05), 0 24px 32px rgba(6,6,14,0.7); /* Authkit feature-card elevation */
 }
 *{box-sizing:border-box}
 html,body{margin:0;scrollbar-color:var(--glass-border) transparent}
@@ -52,7 +58,7 @@ body{
     linear-gradient(var(--bg), var(--bg-deep));
   background-attachment: fixed;
   color:var(--t1);
-  font-family:var(--disp);
+  font-family:var(--body);
   font-size:15px; line-height:1.55;
   min-height:100dvh;
   padding:clamp(24px,4vw,48px) clamp(20px,5vw,56px) 64px;
@@ -154,108 +160,197 @@ header{display:flex;align-items:center;justify-content:space-between;gap:24px;fl
 
 /* ---------- glass panel primitive ---------- */
 .panel{
-  background:linear-gradient(160deg, var(--glass-hi), var(--glass) 65%);
-  border:1px solid var(--glass-border);
-  border-radius:var(--r);
-  backdrop-filter:blur(24px) saturate(160%);
-  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
   box-shadow:
-    inset 0 1px 0 oklch(100% 0 0 / .05),
-    0 16px 40px oklch(0% 0 0 / .4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
   position:relative;
-  transition:border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
 }
 @media (prefers-reduced-transparency: reduce){
-  .panel{background:oklch(14% 0.015 240);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .panel{background:#0b111e;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 @media (hover:hover) and (pointer:fine){
   .panel.lift{transition:transform .3s var(--ease-out), border-color .3s var(--ease-out), box-shadow .3s var(--ease-out)}
   .panel.lift:hover{
-    transform:translateY(-4px) scale(1.005);
+    transform:translateY(-2px);
     border-color:var(--glass-border-hi);
     box-shadow:
-      inset 0 1px 0 oklch(100% 0 0 / .08),
-      0 24px 60px oklch(0% 0 0 / .55),
-      0 0 30px oklch(67% 0.21 245 / 0.18);
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 16px 48px rgba(0, 0, 0, 0.65),
+      0 0 25px rgba(47, 155, 255, 0.15);
   }
 }
 
 /* ---------- status band ---------- */
 .band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:28px 0 28px}
 @media(max-width:1100px){.band{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
-.stat{padding:20px 22px 18px;overflow:hidden}
-.stat::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity:0;transition:opacity 0.3s ease;
+.stat {
+  padding: 16px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
 }
-.stat:hover::before{opacity:1}
-.stat .k{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
-.stat .k i{width:7px;height:7px;border-radius:50%;background:var(--t3);flex:none;transition:background 0.3s ease, box-shadow 0.3s ease}
-.stat .k i.on{
-  background:var(--live);
-  box-shadow:0 0 12px var(--live);
-  animation:statusPulse 1.8s ease-in-out infinite;
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
-.stat .k i.wait{
-  background:var(--warn);
-  box-shadow:0 0 12px var(--warn);
-  animation:statusPulse 1.8s ease-in-out infinite;
+.stat-label {
+  font-family: var(--disp);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--t3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-@keyframes statusPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: var(--mono);
+  text-transform: uppercase;
 }
-.stat .v{font-family:var(--mono);font-size:26px;font-weight:500;margin-top:10px;letter-spacing:-.01em;color:var(--t1)}
-.stat .v small{font-family:var(--disp);font-size:12px;font-weight:500;color:var(--t3);margin-left:8px;letter-spacing:.02em}
+.status-badge.ok {
+  color: var(--live);
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+.status-badge.warn {
+  color: var(--warn);
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+.status-badge.error {
+  color: var(--bad);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+.status-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+.status-badge.ok i {
+  background: var(--live);
+  box-shadow: 0 0 8px var(--live);
+}
+.status-badge.warn i {
+  background: var(--warn);
+  box-shadow: 0 0 8px var(--warn);
+}
+.status-badge.error i {
+  background: var(--bad);
+  box-shadow: 0 0 8px var(--bad);
+}
+.stat-main {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  line-height: 1.1;
+}
+.stat-value {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--t1);
+  letter-spacing: -0.02em;
+}
+.stat-unit {
+  font-family: var(--disp);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--t3);
+  margin-left: 5px;
+}
+.stat-footer {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--t3);
+  letter-spacing: 0.05em;
+  margin-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 6px;
+  text-transform: uppercase;
+}
 
 /* ---------- system flow ---------- */
 .flow{padding:24px 28px 18px;margin-bottom:28px;overflow:hidden}
 .flow h2, section.panel h2{
-  margin:0;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--t2);
+  margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--t2);
   display:inline-flex;align-items:center;gap:8px;
 }
 .flow h2::before, section.panel h2::before{
   content:"";width:4px;height:12px;background:var(--accent);border-radius:2px;
 }
-.flow .sub{font-size:13px;color:var(--t3);margin:6px 0 16px}
+.flow .sub{font-size:11.5px;color:var(--t3);margin:4px 0 14px}
 .flow svg{display:block;width:100%;height:auto}
 .fnode{cursor:default;outline:none}
 .fnode rect{
-  fill:oklch(15% 0.02 245 / 0.85); stroke:var(--glass-border); stroke-width:1.2; rx:12;
-  transition:stroke .3s var(--ease-out), fill .3s var(--ease-out), filter .3s var(--ease-out);
+  fill: rgba(10, 15, 30, 0.75);
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1.2;
+  rx: 8;
+  transition: stroke .25s var(--ease-out), fill .25s var(--ease-out), filter .25s var(--ease-out);
 }
-.fnode.hot rect{stroke:oklch(67% 0.21 245 / .4);fill:oklch(16% 0.025 245 / 0.9)}
+.fnode.hot rect{
+  stroke: rgba(47, 155, 255, 0.35);
+  fill: rgba(12, 22, 44, 0.8);
+}
 .fnode:hover rect, .fnode:focus-visible rect{
-  stroke:var(--accent-hi);
-  fill:oklch(20% 0.03 245 / 0.95);
-  filter:drop-shadow(0 0 8px oklch(82% 0.16 195 / 0.2));
+  stroke: var(--accent-hi);
+  fill: rgba(20, 32, 60, 0.9);
+  filter: drop-shadow(0 0 10px rgba(82, 188, 255, 0.25));
 }
-.fnode text{fill:var(--t1);font-family:var(--disp);font-size:13px;font-weight:600;pointer-events:none}
+.fnode.root rect{
+  fill: url(#root-grad) !important;
+  stroke: rgba(47, 155, 255, 0.45) !important;
+}
+.fnode.root:hover rect, .fnode.root:focus-visible rect{
+  fill: url(#root-grad) !important;
+  stroke: var(--accent-hi) !important;
+  filter: drop-shadow(0 0 12px rgba(82, 188, 255, 0.45)) !important;
+}
+.fnode text{fill:var(--t1);font-family:var(--disp);font-size:12.5px;font-weight:600;pointer-events:none}
 .fnode text.s{fill:var(--t3);font-family:var(--mono);font-size:9.5px;font-weight:400}
 .fnode .edge{
-  stroke:var(--glass-border-hi);stroke-width:1.2;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 1;
 }
-.wire{stroke:oklch(65% 0.16 240 / 0.15);stroke-width:1.5;fill:none;transition:stroke 0.3s ease}
+.wire{stroke:rgba(255, 255, 255, 0.08);stroke-width:1.5;fill:none;transition:stroke 0.3s ease}
 .wire.dash{
   stroke:var(--accent);
   stroke-width:1.8;
   stroke-dasharray:4 8;
-  filter:drop-shadow(0 0 4px oklch(67% 0.21 245 / 0.4));
+  filter:drop-shadow(0 0 4px rgba(47, 155, 255, 0.4));
 }
 .wire.slow{
   stroke:var(--accent-hi);
   stroke-width:1.8;
   stroke-dasharray:3 9;
-  filter:drop-shadow(0 0 4px oklch(82% 0.16 195 / 0.4));
+  filter:drop-shadow(0 0 4px rgba(82, 188, 255, 0.4));
 }
 .wire.live{
   stroke:var(--live);
   stroke-width:1.8;
   stroke-dasharray:3 9;
-  filter:drop-shadow(0 0 4px oklch(75% 0.16 160 / 0.35));
+  filter:drop-shadow(0 0 4px rgba(16, 185, 129, 0.35));
 }
-.port{fill:oklch(26% 0.03 245);stroke:var(--glass-border-hi);stroke-width:1.2}
+.port{fill:#1e293b;stroke:rgba(255, 255, 255, 0.18);stroke-width:1.2}
 .flow-label{
   fill:var(--t3);font-family:var(--mono);font-size:8px;font-weight:600;
   letter-spacing:.12em;text-transform:uppercase;
@@ -264,12 +359,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:24px;fl
   fill:var(--t3);font-family:var(--mono);font-size:7.5px;font-weight:500;
 }
 .step-badge{
-  fill:oklch(12% 0.02 245 / .92);stroke:var(--glass-border-hi);stroke-width:1;
+  fill:rgba(6, 10, 20, 0.9);stroke:rgba(255, 255, 255, 0.18);stroke-width:1;
 }
 .step-badge text{fill:var(--accent-hi);font-family:var(--mono);font-size:7px;font-weight:700}
 .fnode.pill rect{rx:24}
-.fnode.live rect{stroke:oklch(75% 0.16 160 / .35);fill:oklch(14% 0.02 160 / .88)}
-.fnode.live > text{fill:oklch(96% 0.01 160)}
+.fnode.live rect{stroke:rgba(16, 185, 129, 0.35);fill:rgba(10, 25, 20, 0.85)}
+.fnode.live > text{fill:#e6fcf5}
 .fnode.live text.s{fill:var(--t3)}
 .leg-line{display:inline-block;width:16px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:8px}
 .leg-line.dash{border-top-style:dashed}
@@ -283,38 +378,51 @@ header{display:flex;align-items:center;justify-content:space-between;gap:24px;fl
 }
 .flow .legend{display:flex;gap:24px;flex-wrap:wrap;padding:16px 2px 4px;font-size:12px;color:var(--t3);border-top:1px solid var(--line-soft);margin-top:12px}
 .flow .legend b{color:var(--t2);font-weight:700}
-#ftip{
-  position:absolute;z-index:100;max-width:280px;pointer-events:none;
-  background:oklch(12% 0.02 245 / .98);border:1px solid var(--accent);
-  border-radius:12px;padding:12px 16px;font-size:12.5px;line-height:1.5;color:var(--t2);
-  box-shadow:0 16px 40px oklch(0% 0 0 / .6), inset 0 1px 0 oklch(100% 0 0 / .1);
-  opacity:0;transform:translateY(6px);
+#ftip, .map-tip{
+  position:absolute;z-index:100;max-width:300px;pointer-events:none;
+  background:rgba(6, 10, 20, 0.95);border:1px solid var(--accent);
+  border-radius:8px;padding:10px 14px;font-size:12px;line-height:1.5;color:var(--t2);
+  backdrop-filter:blur(12px);
+  box-shadow:0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 15px rgba(47, 155, 255, 0.15);
+  opacity:0;transform:translateY(4px);
   transition:opacity .2s var(--ease-out), transform .2s var(--ease-out);
 }
-#ftip.show{opacity:1;transform:none}
-#ftip b{display:block;color:var(--t1);font-weight:700;margin-bottom:4px;font-size:13.5px}
+#ftip.show, .map-tip.show{opacity:1;transform:none}
+#ftip b, .map-tip b{display:block;color:var(--t1);font-weight:700;margin-bottom:4px;font-size:13px}
 
 /* ---------- segmented control ---------- */
 .tabs{
-  display:flex;gap:4px;padding:6px;margin-bottom:24px;border-radius:999px;position:relative;
-  background:oklch(12% 0.02 245 / 0.7);
+  display:flex;gap:2px;padding:3px;margin-bottom:24px;border-radius:999px;position:relative;
+  background:rgba(8, 14, 28, 0.6);
   border:1px solid var(--glass-border);
-  box-shadow:inset 0 1px 0 oklch(100% 0 0 / .05), 0 12px 36px oklch(0% 0 0 / .45);
+  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.02), 0 8px 24px rgba(0, 0, 0, 0.4);
   width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;
   backdrop-filter:blur(16px);
 }
 .tab{
   appearance:none;border:0;cursor:pointer;white-space:nowrap;
-  font-family:var(--disp);font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--t3);
-  padding:10px 24px;border-radius:999px;background:transparent;position:relative;z-index:1;
+  font-family:var(--disp);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--t3);
+  padding:8px 20px;border-radius:999px;background:transparent;position:relative;z-index:1;
   transition:color .2s var(--ease-out), transform .1s var(--ease-out), background .2s var(--ease-out);
 }
 .tab:hover{color:var(--t1)}
 .tab:active{transform:scale(0.96)}
 .tab[aria-selected="true"]{
-  color:oklch(10% 0.015 240);
-  background:linear-gradient(180deg, oklch(96% 0.005 240), oklch(86% 0.01 240));
-  box-shadow:0 1px 0 oklch(100% 0 0 / .4) inset, 0 4px 12px oklch(0% 0 0 / .35);
+  color:#ffffff;
+  background:linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border:1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.tab[aria-selected="true"]::after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:20%;
+  right:20%;
+  height:2px;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+  border-radius:99px;
 }
 .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -331,20 +439,20 @@ header{display:flex;align-items:center;justify-content:space-between;gap:24px;fl
 #v-toolkit,.toolkit-grid,.toolkit-grid > *{min-width:0}
 #v-toolkit .sub code{overflow-wrap:anywhere;word-break:break-word}
 section.panel{padding:24px 28px 18px;margin-bottom:16px}
-section .sub{font-size:13px;color:var(--t3);margin:6px 0 16px}
-.row{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line-soft)}
+section .sub{font-size:11.5px;color:var(--t3);margin:4px 0 14px}
+.row{display:flex;align-items:center;gap:16px;padding:10px 0;border-top:1px solid var(--line-soft)}
 .row:first-of-type{border-top:0}
-.row .nm{font-weight:700;font-size:14.5px;min-width:170px;flex:none;color:var(--t1)}
-.row .meta{color:var(--t2);font-family:var(--mono);font-size:13px;flex:1;min-width:0;line-height:1.5}
+.row .nm{font-weight:600;font-size:13px;min-width:150px;flex:none;color:var(--t1)}
+.row .meta{color:var(--t2);font-family:var(--mono);font-size:12px;flex:1;min-width:0;line-height:1.5;word-break:break-word;overflow-wrap:anywhere;padding-right:12px}
 .chip{
-  flex:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:999px;
+  flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:var(--r-badge);
   border:1px solid var(--glass-border);color:var(--t2);align-self:center;
-  background:oklch(20% 0.02 245 / 0.3);
+  background:rgba(199, 211, 234, 0.06);
 }
-.chip.ok{color:var(--live);border-color:oklch(75% 0.16 160 / .3);background:oklch(75% 0.16 160 / .07)}
-.chip.todo{color:var(--warn);border-color:oklch(78% 0.13 80 / .3);background:oklch(78% 0.13 80 / .07)}
-.chip.bad{color:var(--bad);border-color:oklch(62% 0.18 25 / .3);background:oklch(62% 0.18 25 / .07)}
-.chip.link{color:var(--accent);border-color:oklch(67% 0.21 245 / .3);background:var(--accent-dim)}
+.chip.ok{color:var(--live);border-color:rgba(16, 185, 129, 0.2);background:rgba(16, 185, 129, 0.07)}
+.chip.todo{color:var(--warn);border-color:rgba(245, 158, 11, 0.2);background:rgba(245, 158, 11, 0.07)}
+.chip.bad{color:var(--bad);border-color:rgba(239, 68, 68, 0.2);background:rgba(239, 68, 68, 0.07)}
+.chip.link{color:var(--accent);border-color:rgba(47, 155, 255, 0.2);background:var(--accent-dim)}
 @media (hover:hover) and (pointer:fine){
   .chip.link{transition:transform .2s var(--ease-out), background .2s var(--ease-out), border-color .2s var(--ease-out)}
   .chip.link:hover{transform:translateY(-1px);background:oklch(67% 0.21 245 / .2);border-color:var(--accent)}
@@ -424,13 +532,13 @@ table.wins td.r{font-family:var(--mono);font-size:12px;font-weight:600;color:var
 /* ---------- action row: button design ---------- */
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}
 .btn{
-  appearance:none;cursor:pointer;border-radius:12px;
-  font-family:var(--disp);font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--t2);
-  padding:12px 22px;display:inline-flex;align-items:center;gap:10px;
-  background:linear-gradient(180deg, oklch(20% 0.02 245 / 0.8), oklch(14% 0.02 245 / 0.8));
+  appearance:none;cursor:pointer;border-radius:var(--r-pill);
+  font-family:var(--body);font-size:13.5px;font-weight:600;letter-spacing:.01em;color:var(--t1);
+  padding:11px 22px;display:inline-flex;align-items:center;gap:10px;
+  background:rgba(186,214,247,0.06);
   border:1px solid var(--glass-border);
-  box-shadow:inset 0 1px 0 oklch(100% 0 0 / .05), 0 4px 16px oklch(0% 0 0 / .35);
-  transition:transform .14s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out), color .2s var(--ease-out);
+  box-shadow:inset 0 1px 0 rgba(216,236,248,0.10);
+  transition:transform .14s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out), color .2s var(--ease-out), background .2s var(--ease-out);
   position:relative;overflow:hidden;
 }
 .btn::after, .tab::after{
@@ -449,12 +557,12 @@ table.wins td.r{font-family:var(--mono);font-size:12px;font-weight:600;color:var
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){
   .btn:hover{
-    border-color:var(--accent);
+    border-color:var(--glass-border-hi);
     color:var(--t1);
+    background:rgba(186,214,247,0.12);
     box-shadow:
-      inset 0 1px 0 oklch(100% 0 0 / .08),
-      0 8px 24px oklch(0% 0 0 / .45),
-      0 0 15px oklch(67% 0.21 245 / 0.15);
+      inset 0 1px 0 rgba(216,236,248,0.18),
+      0 0 18px rgba(47,155,255,0.12);
   }
 }
 .btn .glyph{font-family:var(--mono);font-size:14px;color:var(--accent)}
@@ -474,11 +582,21 @@ footer{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-top:3
 footer a{color:var(--t2);transition:color .15s ease}
 footer a:hover{color:var(--accent-hi)}
 footer .sp{flex:1}
+footer .social{display:inline-flex;align-items:center;gap:16px}
+footer .social a{display:inline-flex;color:var(--t2);transition:color .15s ease, transform .15s ease}
+footer .social a:hover{color:var(--accent-hi);transform:translateY(-1px)}
+footer .social svg{width:18px;height:18px;display:block}
 
 /* ---------- JARVIS AI Interface ---------- */
 .hud-container {
   display: flex; flex-direction: column; align-items: stretch;
 }
+/* Align the two JARVIS panels: equal width + equal height. Scoped to #v-jarvis so the
+   global 1.25/.75 grid2 used by other tabs is left untouched. .terminal-container sets
+   height:100%/min-height:440px; give the HUD the SAME so both boxes size identically and
+   their bottom edges line up. */
+#v-jarvis .grid2 { grid-template-columns: 1fr 1fr; align-items: stretch; }
+#v-jarvis .hud-container { height: 100%; min-height: 440px; }
 .jarvis-core-wrapper {
   display: flex; justify-content: center; align-items: center; padding: 24px 0 16px;
 }
@@ -593,7 +711,7 @@ footer .sp{flex:1}
   flex: 1; overflow-y: auto; padding: 16px; background: rgba(5, 12, 32, 0.4);
   border: 1px solid var(--glass-border); border-radius: 8px;
   font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
-  max-height: 310px; min-height: 280px; margin-bottom: 16px;
+  flex: 1 1 0; min-height: 0; margin-bottom: 16px;
   scrollbar-width: thin;
 }
 .terminal-body .msg {
@@ -623,7 +741,7 @@ footer .sp{flex:1}
 }
 .terminal-text-input {
   flex: 1; background: rgba(5, 12, 32, 0.6); border: 1px solid var(--glass-border);
-  border-radius: 10px; color: var(--t1); font-family: var(--disp); font-size: 13.5px;
+  border-radius: var(--r-input); color: var(--t1); font-family: var(--body); font-size: 13.5px;
   padding: 12px 16px; outline: none; transition: border-color 0.2s ease;
 }
 .terminal-text-input:focus {
@@ -631,7 +749,7 @@ footer .sp{flex:1}
 }
 .btn-icon {
   appearance: none; background: rgba(5, 12, 32, 0.6); border: 1px solid var(--glass-border);
-  color: var(--t2); border-radius: 10px; width: 44px; height: 44px; cursor: pointer;
+  color: var(--t2); border-radius: var(--r-input); width: 44px; height: 44px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -673,8 +791,50 @@ footer .sp{flex:1}
 </style>
 </head>
 <body>
+<canvas class="bg-fx" aria-hidden="true"></canvas>
 <div class="scanline"></div>
 <div class="spotlight"></div>
+<style>
+/* ===== Refero-locked enrichment ===== primary: Authkit (layered frosted glass,
+   inner glow, restrained inset shadow, delicate borders); bloom + particle field
+   from Active Theory; soft translucency from Dimension. Electric-blue accent kept
+   (brand). Applied after the head sheet so it augments without breaking layout. */
+:root{
+  --text-2xs: 10.5px; --text-xs: 11.5px; --text-sm: 12.5px;
+  --text-lg: clamp(15px, 1vw + 11px, 17px);
+  --text-2xl: clamp(24px, 2vw + 14px, 34px);
+  --luxe: oklch(93% 0.018 235);            /* platinum-ice heading tint */
+  --glass-blur: 22px;
+}
+/* interactive atmospheric background: cursor-linked node constellation */
+.bg-fx{ position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5; }
+@media (prefers-reduced-motion: reduce){ .bg-fx{ display:none; } }
+
+/* glass depth (Authkit): layered frost + inner top highlight + restrained inset */
+.panel{
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.15);
+  box-shadow: var(--elev-card);
+  transition: transform .5s var(--ease-out), border-color .5s var(--ease-out), box-shadow .5s var(--ease-out);
+}
+.panel:hover{ border-color: var(--glass-border-hi); box-shadow: inset 0 1px 1px rgba(216,236,248,0.2), inset 0 24px 48px rgba(168,216,245,0.06), 0 16px 32px rgba(0,0,0,0.45), 0 0 24px rgba(47,155,255,0.14); }
+
+/* headings: luxe platinum, balanced wrap, professional tracking */
+h2{ color:var(--luxe); letter-spacing:.045em; text-wrap:balance; }
+.sub{ font-size:var(--text-xs); letter-spacing:.02em; }
+.wordmark{ text-wrap:balance; }
+
+/* metal tabs + buttons: ease-out lift, active glow */
+.tab{ transition: color .25s var(--ease-out), background .25s var(--ease-out), box-shadow .35s var(--ease-out), transform .2s var(--ease-out); }
+.tab:hover{ transform: translateY(-1px); }
+.tab[aria-selected="true"]{ box-shadow: 0 0 0 1px var(--glass-border-hi), var(--glow-cyan); }
+.btn{ transition: transform .2s var(--ease-out), box-shadow .3s var(--ease-out), filter .2s var(--ease-out); }
+.btn:hover{ transform: translateY(-1px); }
+.btn:active{ transform: translateY(0); }
+
+/* collision safety: let dense meta text wrap instead of overflowing its cell */
+.row .meta{ min-width:0; overflow-wrap:anywhere; }
+</style>
 <div class="wrap">
 
   <header class="rise">
@@ -692,11 +852,61 @@ footer .sp{flex:1}
 
   <!-- live + measured status. Qdrant/Ollama fetched at load; the rest measured 2026-07-05. -->
   <div class="band rise d1">
-    <div class="panel lift stat"><div class="k"><i id="d-qdrant"></i> Qdrant brain</div><div class="v" id="v-qdrant">&hellip;<small>:6335</small></div></div>
-    <div class="panel lift stat"><div class="k"><i id="d-ollama"></i> Ollama embedder</div><div class="v" id="v-ollama">&hellip;<small>:11434</small></div></div>
-    <div class="panel lift stat"><div class="k"><i id="d-classifier" class="wait"></i> Local Agent</div><div class="v" id="v-classifier">&hellip;<small>:8801</small></div></div>
-    <div class="panel lift stat"><div class="k"><i class="on"></i> Live-sync</div><div class="v"><span data-count="9">0</span>/9<small>junctions</small></div></div>
-    <div class="panel lift stat"><div class="k"><i class="on"></i> Vault notes</div><div class="v"><span data-count="6861">0</span><small>2,706 in RAG</small></div></div>
+    <div class="panel lift stat" id="card-qdrant">
+      <div class="stat-header">
+        <span class="stat-label">Qdrant brain</span>
+        <span class="status-badge warn"><i id="d-qdrant" class="wait"></i> Offline</span>
+      </div>
+      <div class="stat-main">
+        <span class="stat-value" id="v-qdrant">&hellip;</span>
+      </div>
+      <div class="stat-footer">:6335</div>
+    </div>
+
+    <div class="panel lift stat" id="card-ollama">
+      <div class="stat-header">
+        <span class="stat-label">Ollama embedder</span>
+        <span class="status-badge warn"><i id="d-ollama" class="wait"></i> Offline</span>
+      </div>
+      <div class="stat-main">
+        <span class="stat-value" id="v-ollama">&hellip;</span>
+      </div>
+      <div class="stat-footer">:11434</div>
+    </div>
+
+    <div class="panel lift stat" id="card-classifier">
+      <div class="stat-header">
+        <span class="stat-label">Local Agent</span>
+        <span class="status-badge warn"><i id="d-classifier" class="wait"></i> Offline</span>
+      </div>
+      <div class="stat-main">
+        <span class="stat-value" id="v-classifier">&hellip;</span>
+      </div>
+      <div class="stat-footer">:8801</div>
+    </div>
+
+    <div class="panel lift stat" id="card-sync">
+      <div class="stat-header">
+        <span class="stat-label">Live-sync</span>
+        <span class="status-badge ok"><i class="on"></i> Active</span>
+      </div>
+      <div class="stat-main">
+        <span class="stat-value" id="v-sync-count" data-count="9">0</span>
+        <span class="stat-unit">/9</span>
+      </div>
+      <div class="stat-footer">Junctions</div>
+    </div>
+
+    <div class="panel lift stat" id="card-notes">
+      <div class="stat-header">
+        <span class="stat-label">Vault notes</span>
+        <span class="status-badge ok"><i class="on"></i> Active</span>
+      </div>
+      <div class="stat-main">
+        <span class="stat-value" id="v-notes-count" data-count="6861">0</span>
+      </div>
+      <div class="stat-footer">2,706 in RAG</div>
+    </div>
   </div>
 
   <!-- system flow -->
@@ -736,7 +946,7 @@ footer .sp{flex:1}
       <g class="fnode hot" tabindex="0" data-tip="Retrieval engine. search_registry for keywords, then search_knowledge for semantics; compiled and served from the vault.">
         <rect x="330" y="146" width="180" height="58" rx="10"/><line class="edge" x1="342" y1="147" x2="498" y2="147"/>
         <text x="420" y="171" text-anchor="middle">Knowledge Brain</text>
-        <text class="s" x="420" y="189" text-anchor="middle">Graph-RAG, Phase 1-4</text></g>
+        <text class="s" x="420" y="189" text-anchor="middle">Graph-RAG, Phase 1-7</text></g>
       <g class="fnode" tabindex="0" data-tip="Every Revit write is a typed command with validation and rollback. Builds pass; live smoke PASS 2026-07-04 (r.19).">
         <rect x="330" y="264" width="180" height="58" rx="10"/><line class="edge" x1="342" y1="265" x2="498" y2="265"/>
         <text x="420" y="289" text-anchor="middle">Revit MCP bridge</text>
@@ -744,11 +954,11 @@ footer .sp{flex:1}
       <g class="fnode" tabindex="0" data-tip="ArchiTECH's own vector store on :6335, status green. The sibling system keeps :6333; never shared.">
         <rect x="640" y="76" width="190" height="58" rx="10"/><line class="edge" x1="652" y1="77" x2="818" y2="77"/>
         <text x="735" y="101" text-anchor="middle">Qdrant :6335</text>
-        <text class="s" x="735" y="119" text-anchor="middle">9,082 vectors &#183; green</text></g>
+        <text class="s" id="sys-qdrant-status" x="735" y="119" text-anchor="middle">9,082 vectors &#183; green</text></g>
       <g class="fnode" tabindex="0" data-tip="Local embedding service. Batch /api/embed keeps a full re-ingest to minutes, not hours.">
         <rect x="640" y="146" width="190" height="58" rx="10"/><line class="edge" x1="652" y1="147" x2="818" y2="147"/>
         <text x="735" y="171" text-anchor="middle">Ollama :11434</text>
-        <text class="s" x="735" y="189" text-anchor="middle">nomic-embed-text</text></g>
+        <text class="s" id="sys-ollama-status" x="735" y="189" text-anchor="middle">nomic-embed-text</text></g>
       <g class="fnode" tabindex="0" data-tip="One Obsidian vault. _Source junctions bond the domain mirrors to the real code; _sync.ps1 heals them.">
         <rect x="640" y="216" width="190" height="58" rx="10"/><line class="edge" x1="652" y1="217" x2="818" y2="217"/>
         <text x="735" y="241" text-anchor="middle">Memory RAG vault</text>
@@ -777,9 +987,10 @@ footer .sp{flex:1}
     <button class="tab" role="tab" aria-selected="false" data-v="toolkit">ArchiTECH Toolkit</button>
     <button class="tab" role="tab" aria-selected="false" data-v="memory">Memory</button>
     <button class="tab" role="tab" aria-selected="false" data-v="os">Agentic OS</button>
-    <button class="tab" role="tab" aria-selected="false" data-v="classifier-tab">Local Agent</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="classifier-tab">Revit MCP</button>
     <button class="tab" role="tab" aria-selected="false" data-v="reports">Reports</button>
-    <button class="tab" role="tab" aria-selected="false" data-v="jarvis">ArchiTECH AI</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="jarvis">JARVIS AI</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="jarvis-arch">JARVIS ARCH</button>
   </nav>
 
   <!-- OVERVIEW -->
@@ -790,8 +1001,9 @@ footer .sp{flex:1}
         <p class="sub">Measured 2026-07-05. Source: CURRENT_STATE.compact.md</p>
         <div class="row"><div class="nm">Migration</div><div class="meta">62,193 files rebuilt from backup, zero brand residuals</div><span class="chip ok">100%</span></div>
         <div class="row"><div class="nm">Live-sync</div><div class="meta">9 junctions verified, self-healing via _sync.ps1</div><button class="chip link" id="runsync" style="cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; height: auto;"><span class="glyph">&#8635;</span> <span id="syncstate">Run Sync</span></button></div>
-        <div class="row"><div class="nm">Capability registry</div><div class="meta"><span class="num">50</span> commands: 4 native_now, 46 approval-gated</div><a class="chip link" href="#">open</a></div>
-        <div class="row"><div class="nm">pyRevit surface</div><div class="meta"><span class="num">65</span> pushbuttons across 3 tabs; tree verified on disk, Revit load smoke still the runtime gate</div><span class="chip todo">verify in Revit</span></div>
+        <div class="row"><div class="nm">Voice Agent</div><div class="meta">always-on &ldquo;Jarvis&rdquo; &middot; GPU Whisper in, Kokoro voice out</div><button class="chip link" id="startagent" style="cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; height: auto;"><span class="glyph">&#9654;</span> <span id="agentstate">Start Voice Agent</span></button></div>
+        <div class="row"><div class="nm">Capability registry</div><div class="meta"><span class="num">50</span> commands: 4 native_now, 46 approval-gated</div><a class="chip link" href="registry/capability-registry.json">open</a></div>
+        <div class="row"><div class="nm">pyRevit surface</div><div class="meta"><span class="num">65</span> pushbuttons across 3 tabs; tree verified on disk, Revit load smoke still the runtime gate</div><span class="chip ok">source ready</span></div>
         <div class="row"><div class="nm">Knowledge Brain</div><div class="meta">2,706 notes re-ingested to 9,082 vectors, 0 errors</div><span class="chip ok">green</span></div>
         <div class="row"><div class="nm">Vault links</div><div class="meta">20,487 wikilinks, 99.5% resolving after 3 fix passes</div><span class="chip ok">audited</span></div>
         <div class="row"><div class="nm">C# canary build</div><div class="meta">RoomLevelAssigner, Release, 0 errors in 3.0s</div><span class="chip ok">pass</span></div>
@@ -807,7 +1019,7 @@ footer .sp{flex:1}
           <tr><td class="m">Routing QA 5/5, nav regressions 8/8</td><td class="r">r.191</td></tr>
           <tr><td class="m">Batch embedding ~13 pts/s end to end</td><td class="r">ops 06-24</td></tr>
         </table>
-        <p class="sub" style="margin-top:12px">Full study: <a href="#" style="color:var(--accent-hi)">AGENT_RUN_LEARNINGS.md</a></p>
+        <p class="sub" style="margin-top:12px">Full study: <a href="AGENT_RUN_LEARNINGS.md" style="color:var(--accent-hi)">AGENT_RUN_LEARNINGS.md</a></p>
       </section>
     </div>
   </div>
@@ -817,7 +1029,7 @@ footer .sp{flex:1}
     <section class="panel">
       <h2>ArchiTECH - Architecture</h2>
       <p class="sub">Every tool tree on disk, with its measured size and true state.</p>
-      <div class="row"><div class="nm">PyRevit</div><div class="meta">ArchiTECH.extension &middot; <span class="num">65</span> pushbuttons, 3 tabs, 66 icons all with dark variants &middot; tree verified on disk; re-register only if the Revit load test fails</div><span class="chip todo">verify in Revit</span></div>
+      <div class="row"><div class="nm">PyRevit</div><div class="meta">ArchiTECH.extension &middot; <span class="num">65</span> pushbuttons, 3 tabs, 66 icons all with dark variants &middot; tree verified on disk; re-register only if the Revit load test fails</div><span class="chip ok">source ready</span></div>
       <div class="row"><div class="nm">C# Plugin</div><div class="meta">Archi Docs / Checker / Core + ArchiTECH_DR &middot; active Revit builds <span class="num">9/9</span> PASS (r.07)</div><span class="chip ok">active pass</span></div>
       <div class="row"><div class="nm">Revit MCP</div><div class="meta">server + plugin + commandset &middot; <span class="num">104</span> TS tool modules &middot; tsc PASS, live listener :1997 smoke PASS + semantic recall & writeback active (r.28)</div><span class="chip ok">pass</span></div>
       <div class="row"><div class="nm">AutoCAD</div><div class="meta">ExcelImageDataLinker, bundle + installer</div><span class="chip ok">source ready</span></div>
@@ -1050,41 +1262,41 @@ footer .sp{flex:1}
             <path d="M 115 110 C 155 110, 155 160, 195 160" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="12 36" stroke-dashoffset="0" style="animation: flowdash 2.2s linear infinite;" />
 
             <!-- Root Node -->
-            <g class="fnode">
-              <rect x="5" y="95" width="110" height="30" rx="8" fill="url(#root-grad)" stroke="oklch(67% 0.21 245 / .5)" stroke-width="1.2" />
-              <text x="60" y="113" fill="oklch(99% 0.005 240)" font-family="var(--disp)" font-size="10" font-weight="800" text-anchor="middle">MEMORY VAULT</text>
+            <g class="fnode root">
+              <rect x="5" y="95" width="110" height="30" rx="8" fill="var(--glass-hi)" stroke="var(--accent)" stroke-width="1.1" />
+              <text x="60" y="112.5" fill="var(--t1)" font-family="var(--disp)" font-size="8" font-weight="600" letter-spacing="0.6" text-anchor="middle">MEMORY VAULT</text>
             </g>
 
             <!-- Child Nodes -->
             <!-- Node 1 -->
             <circle cx="195" cy="20" r="4.5" fill="var(--accent)" style="filter: drop-shadow(0 0 3px var(--accent));" />
-            <text x="206" y="17" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">Architecture mirror</text>
-            <text x="206" y="27" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">domain notes + 9 _Source junctions</text>
+            <text x="206" y="17" fill="var(--t1)" font-family="var(--disp)" font-size="8.5" font-weight="600">Architecture mirror</text>
+            <text x="206" y="27" fill="var(--t3)" font-family="var(--mono)" font-size="7">domain notes + 9 _Source junctions</text>
 
             <!-- Node 2 -->
             <circle cx="195" cy="55" r="4.5" fill="var(--accent-hi)" style="filter: drop-shadow(0 0 3px var(--accent-hi));" />
-            <text x="206" y="52" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">Revit MCP - Memory</text>
-            <text x="206" y="62" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">PERFORM task recall</text>
+            <text x="206" y="52" fill="var(--t1)" font-family="var(--disp)" font-size="8.5" font-weight="600">Revit MCP - Memory</text>
+            <text x="206" y="62" fill="var(--t3)" font-family="var(--mono)" font-size="7">PERFORM task recall</text>
 
             <!-- Node 3 -->
             <circle cx="195" cy="90" r="4.5" fill="var(--accent)" style="filter: drop-shadow(0 0 3px var(--accent));" />
-            <text x="206" y="87" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">Claude Master Skill</text>
-            <text x="206" y="97" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">curated PARA domains</text>
+            <text x="206" y="87" fill="var(--t1)" font-family="var(--disp)" font-size="8.5" font-weight="600">Claude Master Skill</text>
+            <text x="206" y="97" fill="var(--t3)" font-family="var(--mono)" font-size="7">curated PARA domains</text>
 
             <!-- Node 4 -->
             <circle cx="195" cy="125" r="4.5" fill="var(--accent-hi)" style="filter: drop-shadow(0 0 3px var(--accent-hi));" />
-            <text x="206" y="122" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">ArchiTECH Skill</text>
-            <text x="206" y="132" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">7 gateway skills</text>
+            <text x="206" y="122" fill="var(--t1)" font-family="var(--disp)" font-size="8.5" font-weight="600">ArchiTECH Skill</text>
+            <text x="206" y="132" fill="var(--t3)" font-family="var(--mono)" font-size="7">7 gateway skills</text>
 
             <!-- Node 5 -->
             <circle cx="195" cy="160" r="4.5" fill="var(--accent)" style="filter: drop-shadow(0 0 3px var(--accent));" />
-            <text x="206" y="157" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">Knowledge Brain</text>
-            <text x="206" y="167" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">the Graph-RAG engine</text>
+            <text x="206" y="157" fill="var(--t1)" font-family="var(--disp)" font-size="8.5" font-weight="600">Knowledge Brain</text>
+            <text x="206" y="167" fill="var(--t3)" font-family="var(--mono)" font-size="7">the Graph-RAG engine</text>
 
             <!-- Node 6 -->
             <circle cx="195" cy="195" r="4.5" fill="var(--accent-hi)" style="filter: drop-shadow(0 0 3px var(--accent-hi));" />
-            <text x="206" y="192" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">_Index &middot; _System</text>
-            <text x="206" y="202" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">MASTER-INDEX, audits</text>
+            <text x="206" y="192" fill="var(--t1)" font-family="var(--disp)" font-size="8.5" font-weight="600">_Index &middot; _System</text>
+            <text x="206" y="202" fill="var(--t3)" font-family="var(--mono)" font-size="7">MASTER-INDEX, audits</text>
           </svg>
         </div>
         <div class="row"><div class="nm">Linked</div><div class="meta">registered in Obsidian's vault switcher, 2026-07-04</div><span class="chip ok">open it</span></div>
@@ -1113,11 +1325,11 @@ footer .sp{flex:1}
       <section class="panel">
         <h2>Safety and routing layer</h2>
         <p class="sub">Carried from the Phase-5 program, registry generated 2026-07-03.</p>
-        <div class="row"><div class="nm">Capability registry</div><div class="meta">50 commands: 4 native_now, 46 gated behind approval</div><a class="chip link" href="#">open</a></div>
-        <div class="row"><div class="nm">Agent router</div><div class="meta">native-first ladder, highest gate wins</div><a class="chip link" href="#">open</a></div>
-        <div class="row"><div class="nm">Typed schemas</div><div class="meta">7 contracts: evidence, decisions, writeback, jobs</div><a class="chip link" href="#">open</a></div>
-        <div class="row"><div class="nm">Evidence ledger</div><div class="meta">append-only JSONL audit trail</div><a class="chip link" href="#">open</a></div>
-        <div class="row"><div class="nm">OS panels</div><div class="meta">read-only dashboard over the artifacts above</div><a class="chip link" href="#">open</a></div>
+        <div class="row"><div class="nm">Capability registry</div><div class="meta">50 commands: 4 native_now, 46 gated behind approval</div><a class="chip link" href="registry/capability-registry.json">open</a></div>
+        <div class="row"><div class="nm">Agent router</div><div class="meta">native-first ladder, highest gate wins</div><a class="chip link" href="registry/agent-router-rules.json">open</a></div>
+        <div class="row"><div class="nm">Typed schemas</div><div class="meta">7 contracts: evidence, decisions, writeback, jobs</div><a class="chip link" href="schemas/">open</a></div>
+        <div class="row"><div class="nm">Evidence ledger</div><div class="meta">append-only JSONL audit trail</div><a class="chip link" href="event-bus/evidence-ledger.jsonl">open</a></div>
+        <div class="row"><div class="nm">OS panels</div><div class="meta">read-only dashboard over the artifacts above</div><a class="chip link" href="agentic-os/index.html">open</a></div>
       </section>
       <section class="panel">
         <h2>Multi-model blueprint</h2>
@@ -1127,7 +1339,7 @@ footer .sp{flex:1}
         <div class="row"><div class="nm">Phase 3</div><div class="meta">VLM/SAM markup interpreter &mdash; vision\markup_interpreter.py, &sect;4.1 contract (r.27)</div><span class="chip ok">artifact live</span></div>
         <div class="row"><div class="nm">Phase 4</div><div class="meta">gated memory writeback &mdash; vector writeback loop active in connector (r.28)</div><span class="chip ok">live</span></div>
         <div class="row"><div class="nm">Phases 5-7</div><div class="meta">SLM classifier (agents\slm_classifier.py), concept index seed, suggest-only data completion; SLM wired to runner (r.28)</div><span class="chip ok">live</span></div>
-        <p class="sub" style="margin-top:12px">Full plan: <a href="#" style="color:var(--accent-hi)">MULTIMODEL-BLUEPRINT.md</a></p>
+        <p class="sub" style="margin-top:12px">Full plan: <a href="MULTIMODEL-BLUEPRINT.md" style="color:var(--accent-hi)">MULTIMODEL-BLUEPRINT.md</a></p>
       </section>
     </div>
   </div>
@@ -1135,10 +1347,14 @@ footer .sp{flex:1}
   <!-- LOCAL AGENT TAB -->
   <div class="view" id="v-classifier-tab" role="tabpanel">
     <section class="panel flow" style="margin-bottom: 24px;">
-      <h2>ArchiTECH Assistant &mdash; Workflow</h2>
-      <p class="sub">How the Local Agent processes a natural-language command end-to-end.</p>
+      <h2>Revit MCP &mdash; Workflows</h2>
+      <p class="sub">The local classifier pipeline, and the MCP connector's self-improving agent loop.</p>
+      <div class="tabs" style="margin-bottom: 20px;">
+        <button id="btn-wf-assistant" class="tab" aria-selected="true">ArchiTECH Local Assistant &mdash; Workflow</button>
+        <button id="btn-wf-mcp" class="tab" aria-selected="false">MCP Connector Workflow</button>
+      </div>
       <div class="mindmap-frame flow-map">
-        <svg viewBox="0 0 1000 300" role="img" aria-label="ArchiTECH Assistant workflow pipeline">
+        <svg id="svg-wf-assistant" viewBox="0 0 1000 300" role="img" aria-label="ArchiTECH Assistant workflow pipeline">
           <defs><filter id="wf-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
           <text class="flow-label" x="24" y="26">Classification pipeline</text>
           <text class="flow-label" x="24" y="160">Execution + writeback</text>
@@ -1152,7 +1368,7 @@ footer .sp{flex:1}
           <line class="wire slow" x1="484" y1="206" x2="548" y2="206"/>
           <line class="wire slow" x1="708" y1="206" x2="772" y2="206"/>
           <!-- writeback return to step 1 -->
-          <path class="wire live" d="M860 232 V268 Q860 268 852 268 H44 Q36 268 36 260 V84 Q36 76 44 76 H24"/>
+          <path class="wire live" d="M860 232 V268 Q860 268 852 268 H20 Q12 268 12 260 V84 Q12 76 20 76 H24"/>
           <g><rect class="flow-tag-bg" x="174" y="69" width="40" height="14" rx="4"/><text class="flow-tag" x="194" y="79" text-anchor="middle">match</text></g>
           <g><rect class="flow-tag-bg" x="377" y="69" width="34" height="14" rx="4"/><text class="flow-tag" x="394" y="79" text-anchor="middle">miss</text></g>
           <g><rect class="flow-tag-bg" x="574" y="69" width="40" height="14" rx="4"/><text class="flow-tag" x="594" y="79" text-anchor="middle">route</text></g>
@@ -1162,7 +1378,7 @@ footer .sp{flex:1}
           <g><rect class="flow-tag-bg" x="378" y="261" width="124" height="14" rx="4"/><text class="flow-tag" x="440" y="271" text-anchor="middle">writeback to step 1</text></g>
           <circle class="pulse-dot" r="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M164 76 H624"/></circle>
           <circle class="pulse-dot" r="3"><animateMotion dur="1.4s" repeatCount="indefinite" path="M484 206 H772"/></circle>
-          <circle class="pulse-dot live" r="3"><animateMotion dur="2.8s" repeatCount="indefinite" path="M860 232 V268 H36 V76 H24"/></circle>
+          <circle class="pulse-dot live" r="3"><animateMotion dur="2.8s" repeatCount="indefinite" path="M860 232 V268 H12 V76 H24"/></circle>
           <circle class="port" cx="164" cy="76" r="3"/><circle class="port" cx="224" cy="76" r="3"/>
           <circle class="port" cx="364" cy="76" r="3"/><circle class="port" cx="424" cy="76" r="3"/>
           <circle class="port" cx="564" cy="76" r="3"/><circle class="port" cx="624" cy="76" r="3"/>
@@ -1198,6 +1414,70 @@ footer .sp{flex:1}
             <rect x="772" y="180" width="176" height="52" rx="12" filter="url(#wf-glow)"/><line class="edge" x1="786" y1="181" x2="934" y2="181"/>
             <text x="860" y="204" text-anchor="middle">7 - Evidence</text>
             <text class="s" x="860" y="220" text-anchor="middle">ledger + writeback</text></g>
+        </svg>
+        <svg id="svg-wf-mcp" viewBox="0 0 1000 360" style="display:none" role="img" aria-label="MCP connector self-improving agent loop">
+          <text class="flow-label" x="24" y="26">Retrieve &mdash; memory-first, cheap-first</text>
+          <text class="flow-label" x="24" y="160">Perform + self-learning loop</text>
+          <!-- top-row connectors (retrieve) -->
+          <line class="wire dash" x1="164" y1="76" x2="224" y2="76"/>
+          <line class="wire dash" x1="364" y1="76" x2="424" y2="76"/>
+          <line class="wire dash" x1="564" y1="76" x2="624" y2="76"/>
+          <!-- route drop to the gate -->
+          <path class="wire dash" d="M708 102 V130 H414 V180"/>
+          <!-- bottom-row connectors (perform) -->
+          <line class="wire slow" x1="484" y1="206" x2="548" y2="206"/>
+          <line class="wire slow" x1="708" y1="206" x2="772" y2="206"/>
+          <!-- learn: write-back loop to recall -->
+          <path class="wire live" d="M860 232 V268 Q860 268 852 268 H20 Q12 268 12 260 V84 Q12 76 20 76 H24"/>
+          <g><rect class="flow-tag-bg" x="176" y="69" width="36" height="14" rx="4"/><text class="flow-tag" x="194" y="79" text-anchor="middle">hit</text></g>
+          <g><rect class="flow-tag-bg" x="377" y="69" width="34" height="14" rx="4"/><text class="flow-tag" x="394" y="79" text-anchor="middle">miss</text></g>
+          <g><rect class="flow-tag-bg" x="574" y="69" width="40" height="14" rx="4"/><text class="flow-tag" x="594" y="79" text-anchor="middle">route</text></g>
+          <g><rect class="flow-tag-bg" x="541" y="123" width="40" height="14" rx="4"/><text class="flow-tag" x="561" y="133" text-anchor="middle">gate</text></g>
+          <g><rect class="flow-tag-bg" x="500" y="199" width="32" height="14" rx="4"/><text class="flow-tag" x="516" y="209" text-anchor="middle">run</text></g>
+          <g><rect class="flow-tag-bg" x="726" y="199" width="28" height="14" rx="4"/><text class="flow-tag" x="740" y="209" text-anchor="middle">log</text></g>
+          <g><rect class="flow-tag-bg" x="360" y="261" width="160" height="14" rx="4"/><text class="flow-tag" x="440" y="271" text-anchor="middle">write-back &rarr; faster recall</text></g>
+          <circle class="pulse-dot" r="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M164 76 H624"/></circle>
+          <circle class="pulse-dot" r="3"><animateMotion dur="1.4s" repeatCount="indefinite" path="M484 206 H772"/></circle>
+          <circle class="pulse-dot live" r="3"><animateMotion dur="2.8s" repeatCount="indefinite" path="M860 232 V268 H12 V76 H24"/></circle>
+          <circle class="port" cx="164" cy="76" r="3"/><circle class="port" cx="224" cy="76" r="3"/>
+          <circle class="port" cx="364" cy="76" r="3"/><circle class="port" cx="424" cy="76" r="3"/>
+          <circle class="port" cx="564" cy="76" r="3"/><circle class="port" cx="624" cy="76" r="3"/>
+          <circle class="port" cx="708" cy="102" r="3"/><circle class="port" cx="414" cy="180" r="3"/>
+          <circle class="port" cx="484" cy="206" r="3"/><circle class="port" cx="548" cy="206" r="3"/>
+          <circle class="port" cx="708" cy="206" r="3"/><circle class="port" cx="772" cy="206" r="3"/>
+          <circle class="port" cx="860" cy="232" r="3"/><circle class="port" cx="24" cy="76" r="3"/>
+          <g class="fnode hot" role="button" tabindex="0" data-step="1" data-tip="A Revit/BIM task arrives from you or an upstream agent, e.g. 'rename selected views by sheet number'.">
+            <rect x="24" y="50" width="140" height="52" rx="12" filter="url(#wf-glow)"/><line class="edge" x1="38" y1="51" x2="150" y2="51"/>
+            <text x="94" y="74" text-anchor="middle">1 - Request</text>
+            <text class="s" x="94" y="90" text-anchor="middle">Revit task in</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="2" data-tip="Memory-first: recall_revit_task checks the MCP fast-lookup table and stored presets BEFORE any generation. Solved tasks are never re-derived - the single biggest token saver.">
+            <rect x="224" y="50" width="140" height="52" rx="12"/><line class="edge" x1="238" y1="51" x2="350" y2="51"/>
+            <text x="294" y="74" text-anchor="middle">2 - Recall</text>
+            <text class="s" x="294" y="90" text-anchor="middle">fast-lookup memory</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="3" data-tip="search_registry does a keyword lookup first - warm hits return in single-digit milliseconds, far cheaper than a semantic search.">
+            <rect x="424" y="50" width="140" height="52" rx="12"/><line class="edge" x1="438" y1="51" x2="550" y2="51"/>
+            <text x="494" y="74" text-anchor="middle">3 - Registry</text>
+            <text class="s" x="494" y="90" text-anchor="middle">keyword &middot; ~10 ms</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="4" data-tip="Only on a registry miss does it fall through to the semantic Graph-RAG brain on :6335, with top-k limits and batched reads to keep tokens low.">
+            <rect x="624" y="50" width="168" height="52" rx="12" filter="url(#wf-glow)"/><line class="edge" x1="638" y1="51" x2="778" y2="51"/>
+            <text x="708" y="74" text-anchor="middle">4 - Brain RAG</text>
+            <text class="s" x="708" y="90" text-anchor="middle">semantic :6335</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="5" data-tip="The G0-G6 safety gate validates and, when needed, asks for approval before any model write: typed command, transaction, rollback.">
+            <rect x="344" y="180" width="140" height="52" rx="12"/><line class="edge" x1="358" y1="181" x2="470" y2="181"/>
+            <text x="414" y="204" text-anchor="middle">5 - Gate G0-G6</text>
+            <text class="s" x="414" y="220" text-anchor="middle">typed + rollback</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="6" data-tip="The MCP connector runs stored presets over generated code and batched element reads over per-element round-trips - fewer calls, fewer tokens.">
+            <rect x="548" y="180" width="160" height="52" rx="12" filter="url(#wf-glow)"/><line class="edge" x1="562" y1="181" x2="694" y2="181"/>
+            <text x="628" y="204" text-anchor="middle">6 - Execute</text>
+            <text class="s" x="628" y="220" text-anchor="middle">presets &middot; batched</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="7" data-tip="A new recipe or failure+fix is written back (recommendation-first) to Revit MCP - Memory, so the next recall is faster and cheaper. This is the self-improving harness loop.">
+            <rect x="772" y="180" width="176" height="52" rx="12" filter="url(#wf-glow)"/><line class="edge" x1="786" y1="181" x2="934" y2="181"/>
+            <text x="860" y="204" text-anchor="middle">7 - Learn</text>
+            <text class="s" x="860" y="220" text-anchor="middle">write-back memory</text></g>
+          <text class="flow-label" x="24" y="304">Self-improving harness loop</text>
+          <text x="24" y="324" style="fill:var(--t2);font-size:11.5px;font-family:var(--disp)"><tspan style="fill:var(--acc)">Self-learning &middot; </tspan>each task writes its recipe or fix back to memory, so the next identical request is recalled, not re-reasoned.</text>
+          <text x="24" y="342" style="fill:var(--t2);font-size:11.5px;font-family:var(--disp)"><tspan style="fill:var(--acc)">Fewer tokens &middot; </tspan>memory-first recall + stored presets + batched reads skip re-derivation and per-element round-trips.</text>
+          <text x="24" y="360" style="fill:var(--t2);font-size:11.5px;font-family:var(--disp)"><tspan style="fill:var(--acc)">Lower latency &middot; </tspan>keyword registry before the semantic brain &mdash; warm retrieval about 10 ms versus roughly 1.8 s cold.</text>
         </svg>
         <div class="map-tip" role="tooltip"></div>
             </div>
@@ -1255,35 +1535,191 @@ footer .sp{flex:1}
       <h2>Progress record</h2>
       <p class="sub">One numbered report per session in _Claude_Agent_Run. Next free: 29.</p>
       <div style="max-height: 480px; overflow-y: auto; padding-right: 8px;">
-        <div class="row"><div class="nm">00 &middot; Charter</div><div class="meta">what the program is, goals, source-of-truth map</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">01 &middot; Migration</div><div class="meta">backup rebuilt, full rebrand, 22,651 links repaired</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">02 &middot; OS stand-up</div><div class="meta">junctions + brain on :6335, 9,082 vectors</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">03 &middot; Command Center</div><div class="meta">build + browser verification, metric truth table</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">04 &middot; Blueprint</div><div class="meta">multi-model plan adopted, phases mapped</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">05 &middot; Harness</div><div class="meta">.claude + .agents wired, hooks tested</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">06 &middot; Deep audit</div><div class="meta">vault linked, gates green, findings routed</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">07 &middot; Audit repair</div><div class="meta">active C# Revit builds PASS 9/9, MCP Node/C# rebuilds pass</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">08 &middot; CC Redesign</div><div class="meta">dashboard redesigned as premium Machined Glass view</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">09 &middot; Installer rebrand</div><div class="meta">installer kit rebranded to navy and electric blue theme</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">10 &middot; Brain reranker</div><div class="meta">retrieval reranked via CrossEncoder, MRR@5 0.928 eval</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">11 &middot; CC Repair</div><div class="meta">verified status flags, hollow MCP connector redeployed</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">12 &middot; MCP installer</div><div class="meta">installer redesigned, v2.0.0, listener port canonical 1997</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">13 &middot; Refero setup</div><div class="meta">installed Refero design skill, verified MCP Server</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">14 &middot; CC UI Redesign</div><div class="meta">dashboard redesigned into premium glassmorphic dark theme</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">15 &middot; Voice AI Console</div><div class="meta">voice-interactive console, NotebookLM MCP port 3000</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">16 &middot; AI Console Rebrand</div><div class="meta">AI console rebranded, Playwright chromium shell fix</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">17 &middot; ECC Plugin</div><div class="meta">installed ECC v2.0.0 plugin, rules copied</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">18 &middot; Manifest Router</div><div class="meta">staged OpenAI/Anthropic model router compose</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">19 &middot; NotebookLM link</div><div class="meta">Obsidian vault synced, /agent endpoint on 8801</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">20 &middot; GitHub Audit</div><div class="meta">read-only GitHub audit, remotes, gitignore policy</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">21 &middot; GitHub Push</div><div class="meta">created private repo, pushed local master</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">22 &middot; Local RAG</div><div class="meta">wired dashboard chat to local RAG engine (/ask on 8801)</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">23 &middot; Runner Recovery</div><div class="meta">runner (:8801) and Qdrant (:6335) recovered via WMI</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">24 &middot; Notebook Research</div><div class="meta">reviewed 5 NotebookLM notebooks, mapped upgrades</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">25 &middot; RAG experiment</div><div class="meta">RRF+CrossEncoder wins, fixed scope metadata</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">26 &middot; Semantic MCP</div><div class="meta">upgraded MCP connector recall lexical to hybrid semantic</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">27 &middot; Blueprint artifacts</div><div class="meta">VLM/SAM, SLM classifier, concept index, G6 completions</div><a class="chip link" href="#">read</a></div>
-        <div class="row"><div class="nm">28 &middot; Notebook Upgrades</div><div class="meta">recipe writeback, FTS OR fix, SLM wired to runner</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">00 &middot; Charter</div><div class="meta">what the program is, goals, source-of-truth map</div><a class="chip link" href="../_Claude_Agent_Run/00_ArchiTECH_Program_Charter.md">read</a></div>
+        <div class="row"><div class="nm">01 &middot; Migration</div><div class="meta">backup rebuilt, full rebrand, 22,651 links repaired</div><a class="chip link" href="../_Claude_Agent_Run/01_Migration_From_Backup_Report.md">read</a></div>
+        <div class="row"><div class="nm">02 &middot; OS stand-up</div><div class="meta">junctions + brain on :6335, 9,082 vectors</div><a class="chip link" href="../_Claude_Agent_Run/02_OS_Standup_LiveSync_And_RAG_Rebuild_Report.md">read</a></div>
+        <div class="row"><div class="nm">03 &middot; Command Center</div><div class="meta">build + browser verification, metric truth table</div><a class="chip link" href="../_Claude_Agent_Run/03_Command_Center_Build_And_Verification_Report.md">read</a></div>
+        <div class="row"><div class="nm">04 &middot; Blueprint</div><div class="meta">multi-model plan adopted, phases mapped</div><a class="chip link" href="../_Claude_Agent_Run/04_MultiModel_Blueprint_Adoption_Report.md">read</a></div>
+        <div class="row"><div class="nm">05 &middot; Harness</div><div class="meta">.claude + .agents wired, hooks tested</div><a class="chip link" href="../_Claude_Agent_Run/05_Claude_Harness_Setup_Report.md">read</a></div>
+        <div class="row"><div class="nm">06 &middot; Deep audit</div><div class="meta">vault linked, gates green, findings routed</div><a class="chip link" href="../_Claude_Agent_Run/06_Deep_Audit_And_Vault_Link_Report.md">read</a></div>
+        <div class="row"><div class="nm">07 &middot; Audit repair</div><div class="meta">active C# Revit builds PASS 9/9, MCP Node/C# rebuilds pass</div><a class="chip link" href="../_Claude_Agent_Run/07_Audit_Debug_Repair_Report.md">read</a></div>
+        <div class="row"><div class="nm">08 &middot; CC Redesign</div><div class="meta">dashboard redesigned as premium Machined Glass view</div><a class="chip link" href="../_Claude_Agent_Run/08_Command_Center_Redesign_Report.md">read</a></div>
+        <div class="row"><div class="nm">09 &middot; Installer rebrand</div><div class="meta">installer kit rebranded to navy and electric blue theme</div><a class="chip link" href="../_Claude_Agent_Run/09_ParaManager_Installer_ArchiTECH_Rebrand_Report.md">read</a></div>
+        <div class="row"><div class="nm">10 &middot; Brain reranker</div><div class="meta">retrieval reranked via CrossEncoder, MRR@5 0.928 eval</div><a class="chip link" href="../_Claude_Agent_Run/10_Knowledge_Brain_Reranker_Report.md">read</a></div>
+        <div class="row"><div class="nm">11 &middot; CC Repair</div><div class="meta">verified status flags, hollow MCP connector redeployed</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_COMMAND_CENTER_REPAIR.md">read</a></div>
+        <div class="row"><div class="nm">12 &middot; MCP installer</div><div class="meta">installer redesigned, v2.0.0, listener port canonical 1997</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_MCP_INSTALLER_REDESIGN_AND_REBUILD_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">13 &middot; Refero setup</div><div class="meta">installed Refero design skill, verified MCP Server</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_REFERO_SKILL_AND_MCP_SETUP.md">read</a></div>
+        <div class="row"><div class="nm">14 &middot; CC UI Redesign</div><div class="meta">dashboard redesigned into premium glassmorphic dark theme</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_COMMAND_CENTER_UI_REDESIGN_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">15 &middot; Voice AI Console</div><div class="meta">voice-interactive console, NotebookLM MCP port 3000</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_JARVIS_AI_CONSOLE_AND_NOTEBOOKLM_INTEGRATION_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">16 &middot; AI Console Rebrand</div><div class="meta">AI console rebranded, Playwright chromium shell fix</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_ARCHITECH_AI_CONSOLE_REBRAND_AND_PLAYWRIGHT_FIX.md">read</a></div>
+        <div class="row"><div class="nm">17 &middot; ECC Plugin</div><div class="meta">installed ECC v2.0.0 plugin, rules copied</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_ECC_PLUGIN_INSTALL_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">18 &middot; Manifest Router</div><div class="meta">staged OpenAI/Anthropic model router compose</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_MANIFEST_ROUTER_STAGED_INSTALL_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">19 &middot; NotebookLM link</div><div class="meta">Obsidian vault synced, /agent endpoint on 8801</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_ARCHITECH_AI_NOTEBOOKLM_LINK_AND_AGENT_MODE_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">20 &middot; GitHub Audit</div><div class="meta">read-only GitHub audit, remotes, gitignore policy</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_GITHUB_READINESS_AUDIT_AND_STRATEGY.md">read</a></div>
+        <div class="row"><div class="nm">21 &middot; GitHub Push</div><div class="meta">created private repo, pushed local master</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_ARCHITECH_REVIT_MCP_PRIVATE_GITHUB_FIRST_PUSH_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">22 &middot; Local RAG</div><div class="meta">wired dashboard chat to local RAG engine (/ask on 8801)</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-04_ARCHITECH_AI_LOCAL_KNOWLEDGE_RAG_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">23 &middot; Runner Recovery</div><div class="meta">runner (:8801) and Qdrant (:6335) recovered via WMI</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-05_COMMAND_CENTER_RUNNER_RECOVERY_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">24 &middot; Notebook Research</div><div class="meta">reviewed 5 NotebookLM notebooks, mapped upgrades</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-05_NOTEBOOKLM_RESEARCH_REVIEW_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">25 &middot; RAG experiment</div><div class="meta">RRF+CrossEncoder wins, fixed scope metadata</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-05_KNOWLEDGE_BRAIN_RRF_LLM_JUDGE_EXPERIMENT_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">26 &middot; Semantic MCP</div><div class="meta">upgraded MCP connector recall lexical to hybrid semantic</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-05_MCP_SEMANTIC_RECALL_LAYER_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">27 &middot; Blueprint artifacts</div><div class="meta">VLM/SAM, SLM classifier, concept index, G6 completions</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-05_MULTIMODEL_PHASES_3_5_6_7_REPORT.md">read</a></div>
+        <div class="row"><div class="nm">28 &middot; Notebook Upgrades</div><div class="meta">recipe writeback, FTS OR fix, SLM wired to runner</div><a class="chip link" href="../_Claude_Agent_Run/2026-07-05_NOTEBOOK_DRIVEN_MCP_AGENT_CC_UPGRADES_REPORT.md">read</a></div>
+      </div>
+    </section>
+  </div>
+  <!-- JARVIS ARCHITECTURE -->
+  <div class="view" id="v-jarvis-arch" role="tabpanel">
+    <section class="panel flow" style="margin-bottom: 24px;">
+      <h2>JARVIS &mdash; Architecture</h2>
+      <p class="sub">How the JARVIS assistant turns a spoken or typed question into a spoken, cited answer.</p>
+      <div class="tabs" style="margin-bottom: 20px;">
+        <button id="btn-arch-rest" class="tab" aria-selected="true">REST Console Pipeline</button>
+        <button id="btn-arch-live" class="tab" aria-selected="false">Multimodal Live Loop</button>
+      </div>
+      <div class="mindmap-frame flow-map">
+        <svg id="svg-rest-arch" viewBox="0 0 1240 360" role="img" aria-label="JARVIS assistant architecture pipeline">
+          <defs><filter id="jv-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <text class="flow-label" x="48" y="44">Understand + retrieve</text>
+          <text class="flow-label" x="48" y="212">Generate + speak</text>
+          <line class="wire dash" x1="216" y1="92" x2="326" y2="92"/>
+          <line class="wire dash" x1="494" y1="92" x2="604" y2="92"/>
+          <line class="wire dash" x1="772" y1="92" x2="882" y2="92"/>
+          <path class="wire dash" d="M966 120 V176 H410 V232"/>
+          <line class="wire slow" x1="494" y1="260" x2="604" y2="260"/>
+          <line class="wire slow" x1="772" y1="260" x2="882" y2="260"/>
+          <path class="wire live" d="M966 288 V328 H24 V92 H48"/>
+          <g><rect class="flow-tag-bg" x="249" y="85" width="44" height="14" rx="4"/><text class="flow-tag" x="271" y="95" text-anchor="middle">listen</text></g>
+          <g><rect class="flow-tag-bg" x="523" y="85" width="52" height="14" rx="4"/><text class="flow-tag" x="549" y="95" text-anchor="middle">retrieve</text></g>
+          <g><rect class="flow-tag-bg" x="807" y="85" width="40" height="14" rx="4"/><text class="flow-tag" x="827" y="95" text-anchor="middle">think</text></g>
+          <g><rect class="flow-tag-bg" x="661" y="169" width="54" height="14" rx="4"/><text class="flow-tag" x="688" y="179" text-anchor="middle">generate</text></g>
+          <g><rect class="flow-tag-bg" x="527" y="253" width="44" height="14" rx="4"/><text class="flow-tag" x="549" y="263" text-anchor="middle">speak</text></g>
+          <g><rect class="flow-tag-bg" x="797" y="253" width="60" height="14" rx="4"/><text class="flow-tag" x="827" y="263" text-anchor="middle">remember</text></g>
+          <g><rect class="flow-tag-bg" x="458" y="321" width="84" height="14" rx="4"/><text class="flow-tag" x="500" y="331" text-anchor="middle">next turn</text></g>
+          <circle class="pulse-dot" r="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M216 92 H882"/></circle>
+          <circle class="pulse-dot" r="3"><animateMotion dur="1.4s" repeatCount="indefinite" path="M494 260 H882"/></circle>
+          <circle class="pulse-dot live" r="3"><animateMotion dur="2.8s" repeatCount="indefinite" path="M966 288 V328 H24 V92 H48"/></circle>
+          <circle class="port" cx="216" cy="92" r="3"/><circle class="port" cx="326" cy="92" r="3"/>
+          <circle class="port" cx="494" cy="92" r="3"/><circle class="port" cx="604" cy="92" r="3"/>
+          <circle class="port" cx="772" cy="92" r="3"/><circle class="port" cx="882" cy="92" r="3"/>
+          <circle class="port" cx="966" cy="120" r="3"/><circle class="port" cx="410" cy="232" r="3"/>
+          <circle class="port" cx="494" cy="260" r="3"/><circle class="port" cx="604" cy="260" r="3"/>
+          <circle class="port" cx="772" cy="260" r="3"/><circle class="port" cx="882" cy="260" r="3"/>
+          <circle class="port" cx="966" cy="288" r="3"/><circle class="port" cx="48" cy="92" r="3"/>
+          <g class="fnode hot" role="button" tabindex="0" data-step="1" data-tip="Your question arrives as text or speech, in English or Hindi (Hinglish). hi-IN speech recognition feeds the same pipeline.">
+            <rect x="48" y="64" width="168" height="56" rx="12" filter="url(#jv-glow)"/><line class="edge" x1="62" y1="65" x2="202" y2="65"/>
+            <text x="132" y="88" text-anchor="middle">1 - Input</text>
+            <text class="s" id="arch-input-status" x="132" y="104" text-anchor="middle">voice / text &middot; EN + HI</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="2" data-tip="The EN/HI toggle and the detected language set JARVIS's persona and reply language. Code and commands always stay English.">
+            <rect x="326" y="64" width="168" height="56" rx="12"/><line class="edge" x1="340" y1="65" x2="480" y2="65"/>
+            <text x="410" y="88" text-anchor="middle">2 - Route</text>
+            <text class="s" id="arch-route-status" x="410" y="104" text-anchor="middle">language + persona</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="3" data-tip="A light retrieval pulls the top-3 vault snippets from the Knowledge Brain (Qdrant :6335 + Ollama nomic-embed-text). Small talk skips this via a conversational fast-path.">
+            <rect x="604" y="64" width="168" height="56" rx="12"/><line class="edge" x1="618" y1="65" x2="758" y2="65"/>
+            <text x="688" y="88" text-anchor="middle">3 - Light RAG</text>
+            <text class="s" id="arch-rag-status" x="688" y="104" text-anchor="middle">top-3 &middot; Qdrant :6335</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="4" data-tip="JARVIS core is Sonnet 5 run through your local claude CLI (subscription-billed, not the API). If it is offline, a local Qwen/Hermes model answers instead.">
+            <rect x="882" y="64" width="168" height="56" rx="12" filter="url(#jv-glow)"/><line class="edge" x1="896" y1="65" x2="1036" y2="65"/>
+            <text x="966" y="88" text-anchor="middle">4 - JARVIS core</text>
+            <text class="s" id="arch-core-status" x="966" y="104" text-anchor="middle">Gemini &middot; REST API</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="5" data-tip="The answer is composed with citations back to the vault sources that grounded it.">
+            <rect x="326" y="232" width="168" height="56" rx="12"/><line class="edge" x1="340" y1="233" x2="480" y2="233"/>
+            <text x="410" y="256" text-anchor="middle">5 - Compose</text>
+            <text class="s" x="410" y="272" text-anchor="middle">answer + citations</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="6" data-tip="The reply is spoken back via text-to-speech in the matching voice (hi-IN or en) and streamed into the terminal.">
+            <rect x="604" y="232" width="168" height="56" rx="12" filter="url(#jv-glow)"/><line class="edge" x1="618" y1="233" x2="758" y2="233"/>
+            <text x="688" y="256" text-anchor="middle">6 - Voice out</text>
+            <text class="s" id="arch-voice-status" x="688" y="272" text-anchor="middle">Gemini &middot; Orbit (API)</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="7" data-tip="Conversation context and learned phrasings are kept for the next turn, keeping replies fast and consistent. The whole loop is served by the runner on :8801.">
+            <rect x="882" y="232" width="168" height="56" rx="12" filter="url(#jv-glow)"/><line class="edge" x1="896" y1="233" x2="1036" y2="233"/>
+            <text x="966" y="256" text-anchor="middle">7 - Session</text>
+            <text class="s" id="arch-session-status" x="966" y="272" text-anchor="middle">context &middot; runner :8801</text></g>
+        </svg>
+
+        <svg id="svg-live-arch" viewBox="0 0 1240 360" style="display:none;" role="img" aria-label="JARVIS assistant live audio-to-audio architecture">
+          <defs><filter id="jv-glow-live" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <text class="flow-label" x="48" y="44">Real-time WebSocket Loop</text>
+          <text class="flow-label" x="48" y="212">Local Integrations & Fallbacks</text>
+          <line class="wire dash" x1="216" y1="92" x2="410" y2="92"/>
+          <line class="wire live" x1="578" y1="92" x2="882" y2="92"/>
+          <path class="wire slow" d="M494 120 V160 H216 V232"/>
+          <path class="wire slow" d="M494 120 V160 H772 V232"/>
+          <path class="wire dash" d="M494 120 V160 H1050 V232"/>
+          <g><rect class="flow-tag-bg" x="274" y="85" width="70" height="14" rx="4"/><text class="flow-tag" x="309" y="95" text-anchor="middle">stream input</text></g>
+          <g><rect class="flow-tag-bg" x="690" y="85" width="76" height="14" rx="4"/><text class="flow-tag" x="728" y="95" text-anchor="middle">stream output</text></g>
+          <g><rect class="flow-tag-bg" x="314" y="153" width="76" height="14" rx="4"/><text class="flow-tag" x="352" y="163" text-anchor="middle">local search</text></g>
+          <g><rect class="flow-tag-bg" x="592" y="153" width="76" height="14" rx="4"/><text class="flow-tag" x="630" y="163" text-anchor="middle">local control</text></g>
+          <circle class="pulse-dot" r="3"><animateMotion dur="1.2s" repeatCount="indefinite" path="M216 92 H410"/></circle>
+          <circle class="pulse-dot live" r="3"><animateMotion dur="1.2s" repeatCount="indefinite" path="M578 92 H882"/></circle>
+          <circle class="port" cx="216" cy="92" r="3"/><circle class="port" cx="410" cy="92" r="3"/>
+          <circle class="port" cx="578" cy="92" r="3"/><circle class="port" cx="882" cy="92" r="3"/>
+          <circle class="port" cx="216" cy="232" r="3"/>
+          <circle class="port" cx="772" cy="232" r="3"/><circle class="port" cx="1050" cy="232" r="3"/>
+          <g class="fnode hot" role="button" tabindex="0" data-step="l1" data-tip="Sounddevice captures 16kHz PCM mono audio from your microphone.">
+            <rect x="48" y="64" width="168" height="56" rx="12" filter="url(#jv-glow-live)"/><line class="edge" x1="62" y1="65" x2="202" y2="65"/>
+            <text x="132" y="88" text-anchor="middle">1 - Mic Input</text>
+            <text class="s" x="132" y="104" text-anchor="middle">sounddevice &middot; 16kHz</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="l2" data-tip="Gemini 2.5 Multimodal Live WebSocket core handles incoming and outgoing audio streams concurrently.">
+            <rect x="410" y="64" width="168" height="56" rx="12" filter="url(#jv-glow-live)"/><line class="edge" x1="424" y1="65" x2="564" y2="65"/>
+            <text x="494" y="88" text-anchor="middle">2 - Live Core</text>
+            <text class="s" id="arch-live-core-status" x="494" y="104" text-anchor="middle">Gemini &middot; Live API</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="l3" data-tip="Spoken response is played directly back to the speakers via sounddevice at 24kHz PCM.">
+            <rect x="882" y="64" width="168" height="56" rx="12" filter="url(#jv-glow-live)"/><line class="edge" x1="896" y1="65" x2="1036" y2="65"/>
+            <text x="966" y="88" text-anchor="middle">3 - Audio Out</text>
+            <text class="s" id="arch-live-voice-status" x="966" y="104" text-anchor="middle">Gemini &middot; Orbit</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="l4" data-tip="Gemini calls search_vault tool: triggers local Ollama embedding + Qdrant search.">
+            <rect x="132" y="232" width="168" height="56" rx="12"/><line class="edge" x1="146" y1="233" x2="286" y2="233"/>
+            <text x="216" y="256" text-anchor="middle">search_vault</text>
+            <text class="s" id="arch-live-rag-status" x="216" y="272" text-anchor="middle">top-3 &middot; Qdrant :6335</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="l5" data-tip="Gemini calls execute_command tool: runs system controls in actions.py.">
+            <rect x="688" y="232" width="168" height="56" rx="12"/><line class="edge" x1="702" y1="233" x2="842" y2="233"/>
+            <text x="772" y="256" text-anchor="middle">execute_command</text>
+            <text class="s" x="772" y="272" text-anchor="middle">local actions.py</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="l6" data-tip="Pivots automatically to local offline STT (Whisper/Vosk) + local TTS (Kokoro) if Live API goes down.">
+            <rect x="966" y="232" width="168" height="56" rx="12"/><line class="edge" x1="980" y1="233" x2="1120" y2="233"/>
+            <text x="1050" y="256" text-anchor="middle">Offline Fallback</text>
+            <text class="s" x="1050" y="272" text-anchor="middle">exit code 2 &middot; active</text></g>
+        </svg>
+        <div class="map-tip" role="tooltip"></div>
+      </div>
+      <div class="legend">
+        <span><i class="leg-line dash"></i>Understanding</span>
+        <span><i class="leg-line slow"></i>Generation</span>
+        <span><i class="leg-line live"></i>Memory loop</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Agent cores</h2>
+      <p class="sub">Which model actually answers node 4 &mdash; and where the other agents sit today.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:16px;">
+        <div style="flex:1 1 250px; min-width:230px; border:1px solid var(--line); border-left:3px solid #f59e0b; border-radius:12px; padding:16px 18px; background:rgba(255,255,255,0.02); opacity:.82;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <strong style="color:var(--t2); font-size:14px;">Claude &middot; Sonnet 5</strong>
+            <span style="font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:#f59e0b; border:1px solid rgba(245,158,11,.4); border-radius:999px; padding:2px 8px; white-space:nowrap;">FALLBACK</span>
+          </div>
+          <p style="margin:9px 0 0; font-size:12.5px; color:var(--t3); line-height:1.55;">Bilingual fallback core &mdash; runs through the local <code>claude</code> CLI on your Claude subscription when the Gemini core is offline.</p>
+        </div>
+        <div style="flex:1 1 250px; min-width:230px; border:1px solid var(--line); border-left:3px solid #f59e0b; border-radius:12px; padding:16px 18px; background:rgba(255,255,255,0.02); opacity:.82;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <strong style="color:var(--t2); font-size:14px;">Local SLM &middot; Qwen / Hermes</strong>
+            <span style="font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:#f59e0b; border:1px solid rgba(245,158,11,.4); border-radius:999px; padding:2px 8px; white-space:nowrap;">FALLBACK</span>
+          </div>
+          <p style="margin:9px 0 0; font-size:12.5px; color:var(--t3); line-height:1.55;">Answers locally via Ollama only when the Claude core is unreachable, so JARVIS never goes fully dark.</p>
+        </div>
+        <div id="notebooklm-card" style="flex:1 1 250px; min-width:230px; border:1px solid var(--line); border-left:3px solid #34d399; border-radius:12px; padding:16px 18px; background:rgba(255,255,255,0.02);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <strong style="color:var(--t1); font-size:14px;">NotebookLM</strong>
+            <span id="notebooklm-status-badge" style="font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:#34d399; border:1px solid rgba(52,211,153,.4); border-radius:999px; padding:2px 8px; white-space:nowrap;">ACTIVE AGENT</span>
+          </div>
+          <p id="notebooklm-status-desc" style="margin:9px 0 0; font-size:12.5px; color:var(--t3); line-height:1.55;">Account notebooks are vault-synced and queried via notebooklm-mcp &mdash; wired into the live terminal's Agent Mode (@agent) for ultra-fast, high-context recall.</p>
+        </div>
+        <div id="gemini-card" style="flex:1 1 250px; min-width:230px; border:1px solid var(--line); border-left:3px solid #34d399; border-radius:12px; padding:16px 18px; background:rgba(255,255,255,0.02);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <strong style="color:var(--t1); font-size:14px;">Gemini</strong>
+            <span id="gemini-status-badge" style="font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:#34d399; border:1px solid rgba(52,211,153,.4); border-radius:999px; padding:2px 8px; white-space:nowrap;">ACTIVE CORE</span>
+          </div>
+          <p id="gemini-status-desc" style="margin:9px 0 0; font-size:12.5px; color:var(--t3); line-height:1.55;">Primary JARVIS core &mdash; powers node 4 via the Gemini Developer API (using your <code>.gemini.key</code>) for Q&A, and drives node 6 (Voice out) directly via <code>gemini-2.5-flash-preview-tts</code> (Orbit voice), plus native audio-to-audio WebSocket streaming.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -1293,7 +1729,7 @@ footer .sp{flex:1}
     <div class="grid2">
       <!-- Left side: The HUD Core -->
       <section class="panel hud-container">
-        <h2>ARCHITECH AI SYSTEM CORE</h2>
+        <h2>JARVIS SYSTEM CORE</h2>
         <p class="sub">Dynamic holographic interface module</p>
         
         <div class="jarvis-core-wrapper">
@@ -1344,19 +1780,29 @@ footer .sp{flex:1}
             <span class="value" id="hud-cognitive-state">READY</span>
           </div>
         </div>
+
+        <div class="hud-actions" style="margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center; width: 100%;">
+          <button class="btn" id="btn-toggle-online" style="width: 100%; justify-content: center; font-size: 12px; padding: 10px 16px;">
+            <span class="inner">
+              <span class="glyph" id="toggle-online-glyph">&#128268;</span>
+              <span id="toggle-online-text">GO OFFLINE</span>
+            </span>
+          </button>
+          <a href="#" id="btn-shutdown-runner" style="font-size: 10px; color: var(--bad); text-decoration: none; opacity: 0.6; transition: opacity 0.2s; letter-spacing: 0.05em; font-family: var(--mono); margin-top: 4px;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6">[ SHUTDOWN RUNNER ]</a>
+        </div>
       </section>
 
       <!-- Right side: Terminal Chat -->
       <section class="panel terminal-container">
-        <h2>ARCHITECH AI TERMINAL</h2>
-        <p class="sub">Dual core &middot; Local RAG :8801 &middot; Agent :8801 &middot; ID: bef98d...ef73</p>
+        <h2>JARVIS TERMINAL</h2>
+        <p class="sub">Sonnet 5 core (your Claude subscription) &middot; local RAG :8801 &middot; English + Hinglish</p>
 
         <div class="terminal-body" id="jarvis-chat-log">
           <div class="msg system">
-            <span class="prefix">[SYSTEM]</span> Welcome to ArchiTECH AI. Local RAG core :8801 &middot; Agent core :8801. Toggle the RAG/AGENT chip (or prefix a query with <strong>@agent</strong>) to reach the folder system, memory vault and knowledge brain.
+            <span class="prefix">[SYSTEM]</span> JARVIS online &mdash; Sonnet 5 core with a local knowledge vault. Speak or type in <strong>English or Hindi</strong> &mdash; I detect your language automatically and reply in kind, with a matching voice.
           </div>
           <div class="msg jarvis">
-            <span class="prefix">[ARCHITECH AI]</span> Diagnostics complete. How can I assist with your architectural knowledge base, sir?
+            <span class="prefix">[JARVIS]</span> All systems nominal, sir. How may I help &mdash; ArchiTECH, Revit, or the knowledge vault?
           </div>
         </div>
 
@@ -1364,7 +1810,8 @@ footer .sp{flex:1}
           <button class="btn-icon" id="jarvis-mic-btn" title="Toggle Voice Interaction">
             <span class="mic-icon">&#127897;</span>
           </button>
-          <button class="btn-icon mode-chip" id="jarvis-mode-btn" title="Query routing &mdash; RAG: Local vector RAG knowledge brain &middot; AGENT: local agent core (folders, vault, knowledge brain)">RAG</button>
+          <button class="btn-icon mode-chip" id="jarvis-mode-btn" style="display:none" title="Query routing">RAG</button>
+          <button class="btn-icon mode-chip" id="jarvis-lang-btn" style="display:none" title="Language">EN</button>
           <input type="text" id="jarvis-text-input" class="terminal-text-input" placeholder="Initiate query or speak..." autocomplete="off" />
           <button class="btn primary" id="jarvis-send-btn"><span class="inner">Query</span></button>
         </div>
@@ -1373,11 +1820,20 @@ footer .sp{flex:1}
   </div>
 
   <footer class="rise d5">
-    <a href="#">Command Center note</a>
-    <a href="#">Compact state</a>
-    <a href="#">Migration report</a>
-    <a href="#">Vault index</a>
-    <a href="#">Classic 3D view</a>
+    <nav class="social" aria-label="Social and contact links">
+      <a href="https://www.instagram.com/ar.navneet.97/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/architech-india/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="https://github.com/architech97" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a>
+      <a href="mailto:Ar.navneet97@gmail.com" title="Email &mdash; Ar.navneet97@gmail.com" aria-label="Email Ar.navneet97@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+    </nav>
     <span class="sp"></span>
     <span>ArchiTECH Agentic OS &middot; <a href="https://www.linkedin.com/in/architech-india/">Navneet Singh</a></span>
   </footer>
@@ -1391,6 +1847,41 @@ footer .sp{flex:1}
   // boot the entrance transitions (two frames so the pre-boot state paints first)
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add("booted"); }); });
   setTimeout(function(){ document.body.classList.add("booted"); }, 400); // hidden-tab fallback
+
+  // interactive atmospheric background: drifting node constellation that links to
+  // the cursor (Active Theory bloom). Skipped entirely under reduced-motion.
+  (function(){
+    var c = document.querySelector(".bg-fx"); if (!c) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ctx = c.getContext("2d"), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var mx = -9999, my = -9999, pts = [];
+    function resize(){
+      W = c.width = innerWidth * DPR; H = c.height = innerHeight * DPR;
+      c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
+      var n = Math.max(24, Math.min(72, Math.round(innerWidth * innerHeight / 22000)));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.12*DPR, vy: (Math.random()-.5)*.12*DPR, r: (Math.random()*1.4+.6)*DPR });
+    }
+    addEventListener("resize", resize); resize();
+    addEventListener("mousemove", function(e){ mx = e.clientX*DPR; my = e.clientY*DPR; });
+    function frame(){
+      ctx.clearRect(0,0,W,H);
+      var R = 140*DPR, MR = 175*DPR;
+      for (var i = 0; i < pts.length; i++){
+        var p = pts[i]; p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fillStyle = "rgba(82,188,255,.5)"; ctx.fill();
+        for (var j = i+1; j < pts.length; j++){
+          var q = pts[j], dx = p.x-q.x, dy = p.y-q.y, d = dx*dx + dy*dy;
+          if (d < R*R){ var a = (1 - Math.sqrt(d)/R)*.16; ctx.strokeStyle = "rgba(47,155,255,"+a+")"; ctx.lineWidth = DPR*.6; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+        }
+        var mdx = p.x-mx, mdy = p.y-my, md = mdx*mdx + mdy*mdy;
+        if (md < MR*MR){ var ma = (1 - Math.sqrt(md)/MR)*.5; ctx.strokeStyle = "rgba(130,220,255,"+ma+")"; ctx.lineWidth = DPR*.7; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mx,my); ctx.stroke(); }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
 
   // clock
   function tick(){
@@ -1410,10 +1901,44 @@ footer .sp{flex:1}
   // origin is CORS-refused by Ollama/Qdrant) fall back to the runner's server-side
   // /health proxy. DEGRADED fires only on EVIDENCE a service is down - an
   // unverifiable check shows "unverified", never a fake outage.
-  function setStat(dot, val, ok, text, small){
-    var d = document.getElementById(dot), v = document.getElementById(val);
+  function setStat(dotId, valId, ok, text, small){
+    var d = document.getElementById(dotId);
+    var v = document.getElementById(valId);
+    if (!d || !v) return;
+
+    // Update the indicator dot class
     d.className = ok ? "on" : "wait";
-    v.innerHTML = text + "<small>" + small + "</small>";
+
+    // Find the containing card and update its elements
+    var card = v.closest(".stat");
+    if (card) {
+      // Update badge style and text
+      var badge = card.querySelector(".status-badge");
+      if (badge) {
+        badge.className = "status-badge " + (ok ? "ok" : "warn");
+        var statusLabel = ok ? "Online" : "Offline";
+        if (text === "unverified") statusLabel = "Unverified";
+        if (text === "SNAPSHOT") statusLabel = "Snapshot";
+        if (text === "ERROR") {
+          statusLabel = "Error";
+          badge.className = "status-badge error";
+        }
+        badge.innerHTML = '<i id="' + dotId + '" class="' + (ok ? "on" : "wait") + '"></i> ' + statusLabel;
+      }
+
+      // Update main value
+      if (text === "unverified" || text === "offline" || text === "OFFLINE") {
+        v.textContent = "—";
+      } else {
+        v.textContent = text;
+      }
+
+      // Update footer subtext
+      var footer = card.querySelector(".stat-footer");
+      if (footer) {
+        footer.textContent = small.toUpperCase();
+      }
+    }
   }
   var runnerHealth = null;
   function viaRunner(){
@@ -1441,14 +1966,13 @@ footer .sp{flex:1}
   if (PUBLIC) {
     setStat("d-qdrant","v-qdrant",true,"9,082","vectors");
     setStat("d-ollama","v-ollama",true,"nomic","embed-text");
-    var dCp=document.getElementById("d-classifier"), vCp=document.getElementById("v-classifier");
-    if(dCp&&vCp){ dCp.className="on"; vCp.innerHTML="SNAPSHOT<small>rules pass</small>"; }
+    setStat("d-classifier","v-classifier",true,"SNAPSHOT","rules pass");
     var opp=document.getElementById("oppill"); if(opp) opp.innerHTML='<i></i> PUBLIC SNAPSHOT';
   } else {
-    checkService("qdrant", "d-qdrant", "v-qdrant", "http://localhost:6335/collections/architech_nodes",
-      function(n){ return Number(n).toLocaleString(); }, "start-qdrant.ps1");
-    checkService("ollama", "d-ollama", "v-ollama", "http://localhost:11434/api/tags",
-      function(){ return "nomic"; }, ":11434");
+    // Qdrant + Ollama status cards are driven by checkServices() through the runner
+    // /health proxy. The direct :6335 / :11434 probes are CORS-blocked from file://
+    // (Ollama sends no CORS headers), which was leaving the Ollama card stuck on
+    // "unverified" even while the runner reported it live. Single source of truth.
   }
   function markDegraded(){
     var p = document.getElementById("oppill");
@@ -1498,13 +2022,14 @@ footer .sp{flex:1}
   });
 
   // tabs
-  var tabs = document.querySelectorAll(".tab");
+  var tabs = document.querySelectorAll(".tab[data-v]");   // nav tabs only; the arch sub-toggles have no data-v and manage their own state
   tabs.forEach(function(t){
     t.addEventListener("click", function(){
       tabs.forEach(function(x){ x.setAttribute("aria-selected", "false"); });
       t.setAttribute("aria-selected", "true");
       document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("on"); });
       var target = document.getElementById("v-" + t.getAttribute("data-v"));
+      if (!target) return;
       void target.offsetWidth; // restart the enter transition
       target.classList.add("on");
     });
@@ -1529,7 +2054,7 @@ footer .sp{flex:1}
     runBtn.classList.add("working"); syncState.textContent = "running";
     fetch("http://127.0.0.1:8801/run/sync", {
       method: "POST",
-      headers: { "X-ARCHITECH-Token": "public-snapshot", "Content-Type": "application/json" },
+      headers: { "X-ARCHITECH-Token": "local-only-snapshot", "Content-Type": "application/json" },
       body: "{}"
     }).then(function(r){ return r.json(); }).then(function(j){
       runBtn.classList.remove("working");
@@ -1537,6 +2062,23 @@ footer .sp{flex:1}
     }).catch(function(){
       runBtn.classList.remove("working");
       syncState.textContent = "start start-runner.cmd";
+    });
+  });
+
+  // runner action: start (or restart) the JARVIS always-on voice agent
+  var agentBtn = document.getElementById("startagent"), agentState = document.getElementById("agentstate");
+  if (agentBtn) agentBtn.addEventListener("click", function(){
+    agentBtn.classList.add("working"); agentState.textContent = "starting";
+    fetch("http://127.0.0.1:8801/start-agent", {
+      method: "POST",
+      headers: { "X-ARCHITECH-Token": "local-only-snapshot", "Content-Type": "application/json" },
+      body: "{}"
+    }).then(function(r){ return r.json(); }).then(function(j){
+      agentBtn.classList.remove("working");
+      agentState.textContent = j.ok ? "listening · pid " + j.pid : "failed";
+    }).catch(function(){
+      agentBtn.classList.remove("working");
+      agentState.textContent = "start start-runner.cmd";
     });
   });
   // mousemove spotlight tracking
@@ -1564,9 +2106,19 @@ footer .sp{flex:1}
   var bars = document.querySelectorAll(".visualizer-bar");
   var cogState = document.getElementById("hud-cognitive-state");
   var modeBtn = document.getElementById("jarvis-mode-btn");
+  // Language toggle (report 35): EN / HI drives replies, voice input + speech.
+  var langBtn = document.getElementById("jarvis-lang-btn");
+  var jarvisLang = "en";
+  if (langBtn) {
+    langBtn.addEventListener("click", function(){
+      jarvisLang = (jarvisLang === "en") ? "hi" : "en";
+      langBtn.textContent = (jarvisLang === "hi") ? "HI" : "EN";
+      if (recognition) recognition.lang = (jarvisLang === "hi") ? "hi-IN" : "en-US";
+    });
+  }
   var agentMode = false;
   var RUNNER = "http://127.0.0.1:8801";
-  var RUNNER_TOKEN = "public-snapshot"; // CSRF guard, matches runner.py
+  var RUNNER_TOKEN = "local-only-snapshot"; // CSRF guard, matches runner.py
 
   if (modeBtn) {
     modeBtn.addEventListener("click", function() {
@@ -1642,26 +2194,123 @@ footer .sp{flex:1}
     }, 80);
   }
 
-  // Speech Synthesis
-  function speakText(text) {
+  // Speech: prefer the local neural voice service (:8802, arjun male voice);
+  // fall back to the browser's speechSynthesis if it is offline (never go mute).
+  var VOICE_URL = "http://127.0.0.1:8802/speak";
+  var jarvisAudio = null;
+
+  function speakStart() {
+    isSpeaking = true;
+    if (coreInd) coreInd.className = "jarvis-core speaking";
+    if (statusLabel) statusLabel.textContent = "SPEAKING";
+    startVisualizer();
+  }
+  function speakStop() {
+    isSpeaking = false;
+    if (coreInd) coreInd.className = "jarvis-core";
+    if (statusLabel) statusLabel.textContent = "STANDBY";
+    if (visualizerInterval) { clearInterval(visualizerInterval); visualizerInterval = null; }
+    bars.forEach(function(b) { b.style.setProperty("--h", "5px"); });
+  }
+
+  // displayText = Roman on-screen text; speechText = hidden Devanagari-mixed
+  // string for accurate pronunciation (falls back to displayText if absent).
+  function speakText(displayText, speechText, audioBase64) {
+    var text = (speechText || displayText || "").toString();
+    if (audioBase64) {
+      try {
+        var binary = atob(audioBase64);
+        var array = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) {
+          array[i] = binary.charCodeAt(i);
+        }
+        var blob = new Blob([array], { type: "audio/wav" });
+        var url = URL.createObjectURL(blob);
+        if (jarvisAudio) { try { jarvisAudio.pause(); } catch (e) {} jarvisAudio = null; }
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        
+        var a = new Audio(url); jarvisAudio = a;
+        a.onplay = speakStart;
+        a.onended = function() { URL.revokeObjectURL(url); if (jarvisAudio === a) jarvisAudio = null; speakStop(); };
+        a.onerror = function() { URL.revokeObjectURL(url); if (jarvisAudio === a) jarvisAudio = null; speakBrowserFallback(displayText); };
+        a.play().catch(function() { URL.revokeObjectURL(url); speakBrowserFallback(displayText); });
+        return;
+      } catch (ex) {
+        console.error("Failed to play Gemini audio:", ex);
+      }
+    }
+    
+    if (!text.trim()) return;
+    if (jarvisAudio) { try { jarvisAudio.pause(); } catch (e) {} jarvisAudio = null; }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    
+    // Direct zero-latency fallback to browser-native Indian Male voice
+    speakBrowserFallback(displayText);
+  }
+
+  // Browser speechSynthesis fallback (used only if the neural voice is offline).
+  function speakBrowserFallback(text) {
     if (!window.speechSynthesis) return;
     window.speechSynthesis.cancel();
 
     // strip tags & references for speech
     var cleanText = text.replace(/<[^>]*>/g, "").replace(/\[Source\s*\d+\]/gi, "").replace(/\[\d+\]/g, "").replace(/\*+/g, "");
-
+    // Ensure correct pronunciation of the product name
+    cleanText = cleanText.replace(/ArchiTECH/g, "Archi Tech");
     var utterance = new SpeechSynthesisUtterance(cleanText);
     var voices = window.speechSynthesis.getVoices();
-    var voiceSelected = null;
-    for (var i = 0; i < voices.length; i++) {
-      if (voices[i].lang.indexOf("en") === 0) {
-        if (voices[i].name.indexOf("Google") !== -1 || voices[i].name.indexOf("Natural") !== -1) {
-          voiceSelected = voices[i];
-          break;
-        }
+    var wantHi = (typeof jarvisLang !== "undefined" && jarvisLang === "hi");
+    // Hinglish (Roman-script Hindi) sounds most natural on an INDIAN-ENGLISH (en-IN)
+    // voice; a Devanagari-tuned hi-IN voice mis-reads Roman text, and a US voice
+    // flattens the phonetics.
+    function norm(v){ return (v.lang||"").replace("_","-").toLowerCase(); }
+
+    // Enforce male voice filter if available (operator requirement)
+    var maleFilter = function(v) {
+      var n = (v.name || "").toLowerCase();
+      return n.indexOf("male") !== -1 || n.indexOf("david") !== -1 || n.indexOf("ravi") !== -1 ||
+             n.indexOf("george") !== -1 || n.indexOf("mark") !== -1 || n.indexOf("guy") !== -1 ||
+             n.indexOf("stefan") !== -1 || n.indexOf("james") !== -1 || n.indexOf("harry") !== -1 ||
+             n.indexOf("prakash") !== -1 || n.indexOf("hector") !== -1;
+    };
+    var indianMaleFilter = function(v) {
+      var n = (v.name || "").toLowerCase();
+      var l = (v.lang || "").toLowerCase().replace("_", "-");
+      return (n.indexOf("ravi") !== -1 || n.indexOf("prakash") !== -1 || l === "en-in" || l === "hi-in") &&
+             (n.indexOf("female") === -1 && n.indexOf("zira") === -1 && n.indexOf("heera") === -1);
+    };
+    var voicesPool = voices.filter(maleFilter);
+    var indianMaleVoices = voices.filter(indianMaleFilter);
+    var searchVoices = indianMaleVoices.length > 0 ? indianMaleVoices : (voicesPool.length > 0 ? voicesPool : voices);
+
+    function pick(langs, hints){
+      for (var n=0;n<hints.length;n++) for (var l=0;l<langs.length;l++)
+        for (var i=0;i<searchVoices.length;i++)
+          if (norm(searchVoices[i]).indexOf(langs[l])===0 &&
+              (hints[n]===""||searchVoices[i].name.toLowerCase().indexOf(hints[n].toLowerCase())!==-1)) return searchVoices[i];
+      return null;
+    }
+    var voiceSelected, useLang;
+    if (wantHi) {
+      // Prefer a native Hindi male voice if available, then Indian English
+      voiceSelected = pick(["hi-in","hi"], ["Prakash","Hemant","Ravi","Google","Natural","Neural",""]) ||
+                      pick(["en-in"], ["Ravi","Google","Natural","Neural",""]) ||
+                      pick(["en"], ["David","George","Mark","Google","Natural",""]);
+      console.log("Selected Hindi voice:", voiceSelected ? voiceSelected.name : "none");
+      useLang = (voiceSelected && norm(voiceSelected).indexOf("hi")===0) ? "hi-IN" : "en-IN";
+    } else {
+      // Prefer Indian English voice (Ravi) for both Hinglish and English text to preserve accent
+      voiceSelected = pick(["en-in"], ["Ravi","Google","Natural","Neural",""]) ||
+                      pick(["hi-in","hi"], ["Prakash","Hemant",""]) ||
+                      pick(["en-us","en"], ["David","George","Mark","Google","Natural",""]);
+      console.log("Selected English voice:", voiceSelected ? voiceSelected.name : "none");
+      useLang = (voiceSelected && norm(voiceSelected).indexOf("hi")===0) ? "hi-IN" : "en-IN";
+      if (voiceSelected && norm(voiceSelected).indexOf("en-us")===0) {
+        useLang = "en-US";
       }
     }
     if (voiceSelected) utterance.voice = voiceSelected;
+    utterance.lang = useLang;
     utterance.pitch = 0.88;
     utterance.rate = 1.05;
 
@@ -1705,16 +2354,17 @@ footer .sp{flex:1}
 
   // Chat rendering
   function appendMessage(sender, text, citations) {
-    if (!chatLog) return;
+    if (!chatLog) return null;
     var msgDiv = document.createElement("div");
     msgDiv.className = "msg " + sender;
 
     var prefix = document.createElement("span");
     prefix.className = "prefix";
-    prefix.textContent = "[" + (sender === "jarvis" ? "ARCHITECH AI" : sender.toUpperCase()) + "]";
+    prefix.textContent = "[" + (sender === "jarvis" ? "JARVIS" : sender.toUpperCase()) + "]";
     msgDiv.appendChild(prefix);
 
     var contentSpan = document.createElement("span");
+    contentSpan.className = "content-text";
     // format simple linebreaks to <br/> and bold asterisks
     var formattedText = text
       .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
@@ -1748,6 +2398,7 @@ footer .sp{flex:1}
 
     chatLog.appendChild(msgDiv);
     chatLog.scrollTop = chatLog.scrollHeight;
+    return msgDiv;
   }
 
   // Trigger ask api
@@ -1774,7 +2425,7 @@ footer .sp{flex:1}
     if (/^@agent\s+/i.test(q)) { useAgent = true; q = q.replace(/^@agent\s+/i, ""); }
 
     if (textInput) textInput.value = "";
-    appendMessage("user", question);
+    var userMsgEl = appendMessage("user", question);
 
     isThinking = true;
     if (coreInd) coreInd.className = "jarvis-core thinking";
@@ -1795,7 +2446,7 @@ footer .sp{flex:1}
         settleUI();
         var answer = data.answer || data.error || "No response from the agent core.";
         appendMessage("jarvis", answer);
-        speakText(answer);
+        speakText(answer, null, data.audio);
       })
       .catch(function(err) {
         settleUI();
@@ -1814,9 +2465,7 @@ footer .sp{flex:1}
         "X-ARCHITECH-Token": RUNNER_TOKEN
       },
       body: JSON.stringify({
-        question: q,
-        notebook_url: "https://notebooklm.google.com/notebook/38aba0c9-804b-477d-9fbf-55423bdd347b",
-        source_format: "json"
+        question: q
       })
     })
     .then(function(res) {
@@ -1827,8 +2476,20 @@ footer .sp{flex:1}
       settleUI();
       var answer = (data.data && data.data.answer) || data.error || "No details retrieved.";
       var citations = (data.data && data.data.sources && data.data.sources.citations) ? data.data.sources.citations : null;
+      
+      // Update user message with Hinglish transliteration if returned
+      if (data.data && data.data.question && userMsgEl) {
+        var textSpan = userMsgEl.querySelector(".content-text");
+        if (textSpan) {
+          textSpan.innerHTML = data.data.question
+            .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\n/g, "<br/>");
+        }
+      }
+
+      var speech = (data.data && data.data.speech) || answer;
       appendMessage("jarvis", answer, citations);
-      speakText(answer);
+      speakText(answer, speech, data.data && data.data.audio);
     })
     .catch(function(err) {
       settleUI();
@@ -1968,11 +2629,63 @@ footer .sp{flex:1}
     });
   }
 
+  // Live-sync the architecture diagram nodes to the /health probe: green when a
+  // service is live, red when it breaks, so the mindmap mirrors real status.
+  function setNode(id, ok, text) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (typeof text === "string") el.textContent = text;
+    el.style.fill = ok ? "var(--live)" : "var(--bad)";
+    el.style.fontWeight = "600";
+  }
+  function syncDiagramNodes(h) {
+    var qok = !!(h.qdrant && h.qdrant.ok), ook = !!(h.ollama && h.ollama.ok);
+    var vok = !!(h.voice && h.voice.ok), cok = !!h.gemini_api;
+    
+    // REST Pipeline SVG
+    setNode("arch-rag-status", qok, qok ? "top-3 · Qdrant :6335" : "Qdrant :6335 · offline");
+    setNode("arch-core-status", cok, cok ? "Gemini · REST API" : "Gemini API · key missing");
+    if (cok) {
+      setNode("arch-voice-status", true, "Gemini · Orbit (API)");
+    } else {
+      setNode("arch-voice-status", vok, vok ? "neural · arjun :8802" : "voice :8802 · offline");
+    }
+    setNode("arch-session-status", true, "context · runner :8801");
+    
+    // Live Loop SVG
+    setNode("arch-live-rag-status", qok, qok ? "top-3 · Qdrant :6335" : "Qdrant :6335 · offline");
+    setNode("arch-live-core-status", cok, cok ? "Gemini · Live API" : "Gemini API · key missing");
+    if (cok) {
+      setNode("arch-live-voice-status", true, "Gemini · Orbit (Live)");
+    } else {
+      setNode("arch-live-voice-status", vok, vok ? "neural · arjun :8802" : "voice :8802 · offline");
+    }
+    
+    // Status Cards
+    setNode("sys-qdrant-status", qok, qok ? ((h.qdrant.vectors || 0).toLocaleString() + " vectors · live") : "Qdrant :6335 · offline");
+    setNode("sys-ollama-status", ook, ook ? "nomic-embed-text · live" : "Ollama :11434 · offline");
+  }
+  function diagramNodesOffline() {
+    setNode("arch-rag-status", false, "Qdrant :6335 · offline");
+    setNode("arch-core-status", false, "Gemini API · unknown");
+    setNode("arch-voice-status", false, "voice :8802 · offline");
+    setNode("arch-session-status", false, "runner :8801 · offline");
+    setNode("arch-live-rag-status", false, "Qdrant :6335 · offline");
+    setNode("arch-live-core-status", false, "Gemini API · unknown");
+    setNode("arch-live-voice-status", false, "voice :8802 · offline");
+    setNode("sys-qdrant-status", false, "runner offline");
+    setNode("sys-ollama-status", false, "runner offline");
+  }
+
   // Network probe for service status
   function checkServices() {
     fetch(RUNNER + "/health")
     .then(function(res) { return res.json(); })
     .then(function(h) {
+      syncDiagramNodes(h);
+      var _qok = !!(h.qdrant && h.qdrant.ok), _ook = !!(h.ollama && h.ollama.ok);
+      setStat("d-qdrant", "v-qdrant", _qok, _qok ? ((h.qdrant.vectors || 0).toLocaleString()) : "offline", _qok ? "vectors" : "start-qdrant.ps1");
+      setStat("d-ollama", "v-ollama", _ook, _ook ? "nomic" : "offline", _ook ? "embed-text" : ":11434");
       if (linkStatus) {
         linkStatus.textContent = "ONLINE (8801)";
         linkStatus.style.color = "var(--live)";
@@ -2007,26 +2720,17 @@ footer .sp{flex:1}
       })
       .then(function(r) { return r.json(); })
       .then(function(c) {
-        var dCls = document.getElementById("d-classifier");
-        var vCls = document.getElementById("v-classifier");
-        if (dCls && vCls) {
-          if (c.ok && c.result) {
-            dCls.className = "on";
-            vCls.innerHTML = "ONLINE<small>rules pass</small>";
-          } else {
-            dCls.className = "wait";
-            vCls.innerHTML = "ERROR<small>response err</small>";
-          }
+        if (c.ok && c.result) {
+          setStat("d-classifier", "v-classifier", true, "ONLINE", "rules pass");
+        } else {
+          setStat("d-classifier", "v-classifier", false, "ERROR", "response err");
         }
       })
       .catch(function() {
-        var dCls = document.getElementById("d-classifier");
-        var vCls = document.getElementById("v-classifier");
-        if (dCls && vCls) {
-          dCls.className = "wait";
-          vCls.innerHTML = "OFFLINE<small>unreachable</small>";
-        }
+        setStat("d-classifier", "v-classifier", false, "OFFLINE", "unreachable");
       });
+      var servicesOnline = h.qdrant && h.qdrant.ok && h.ollama && h.ollama.ok && !h.offline_mode;
+      updateToggleButton(true, servicesOnline);
     })
     .catch(function() {
       if (linkStatus) {
@@ -2043,18 +2747,176 @@ footer .sp{flex:1}
       }
       
       // Set classifier status offline
-      var dCls = document.getElementById("d-classifier");
-      var vCls = document.getElementById("v-classifier");
-      if (dCls && vCls) {
-        dCls.className = "wait";
-        vCls.innerHTML = "OFFLINE<small>runner offline</small>";
+      setStat("d-classifier", "v-classifier", false, "OFFLINE", "runner offline");
+      var _off = (location.protocol === "file:") ? "start runner.py" : "runner offline";
+      setStat("d-qdrant", "v-qdrant", false, "unverified", _off);
+      setStat("d-ollama", "v-ollama", false, "unverified", _off);
+      updateToggleButton(false, false);
+    });
+  }
+
+  // Toggle Connection and Services Logic
+  var toggleOnlineBtn = document.getElementById("btn-toggle-online");
+  var toggleOnlineText = document.getElementById("toggle-online-text");
+  var toggleOnlineGlyph = document.getElementById("toggle-online-glyph");
+  var shutdownRunnerBtn = document.getElementById("btn-shutdown-runner");
+
+  var currentRunnerOnline = false;
+  var currentServicesOnline = false;
+
+  function updateToggleButton(runnerOnline, servicesOnline) {
+    currentRunnerOnline = runnerOnline;
+    currentServicesOnline = servicesOnline;
+
+    if (!toggleOnlineBtn) return;
+
+    if (!runnerOnline) {
+      if (toggleOnlineText) toggleOnlineText.textContent = "START RUNNER & SERVICES";
+      if (toggleOnlineGlyph) toggleOnlineGlyph.innerHTML = "&#128268;";
+      toggleOnlineBtn.className = "btn primary";
+      if (shutdownRunnerBtn) shutdownRunnerBtn.style.display = "none";
+    } else {
+      if (shutdownRunnerBtn) shutdownRunnerBtn.style.display = "inline-block";
+      if (!servicesOnline) {
+        if (toggleOnlineText) toggleOnlineText.textContent = "ACTIVATE SERVICES";
+        if (toggleOnlineGlyph) toggleOnlineGlyph.innerHTML = "&#9654;";
+        toggleOnlineBtn.className = "btn primary";
+      } else {
+        if (toggleOnlineText) toggleOnlineText.textContent = "GO OFFLINE";
+        if (toggleOnlineGlyph) toggleOnlineGlyph.innerHTML = "&#9209;";
+        toggleOnlineBtn.className = "btn";
+      }
+    }
+  }
+
+  if (toggleOnlineBtn) {
+    toggleOnlineBtn.addEventListener("click", function() {
+      if (!currentRunnerOnline) {
+        var cmdText = 'powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd -ArgumentList \'/c,start-runner.cmd\' -WorkingDirectory \'D:\\ArchiTECH\\ArchiTECH - Command Center\' -WindowStyle Normal"';
+        copyToClipboard(cmdText);
+        appendMessage("system", "[SYSTEM] Runner is offline. Launch command has been copied to your clipboard. Paste and run it in a terminal to launch the agent runner and services.");
+        if (toggleOnlineText) {
+          var origText = toggleOnlineText.textContent;
+          toggleOnlineText.textContent = "COMMAND COPIED!";
+          setTimeout(function() { toggleOnlineText.textContent = origText; }, 2000);
+        }
+      } else {
+        var newAction = currentServicesOnline ? "stop" : "start";
+        toggleOnlineBtn.disabled = true;
+        toggleOnlineBtn.classList.add("working");
+        
+        fetch(RUNNER + "/toggle-services", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-ARCHITECH-Token": RUNNER_TOKEN
+          },
+          body: JSON.stringify({ action: newAction })
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(resData) {
+          toggleOnlineBtn.disabled = false;
+          toggleOnlineBtn.classList.remove("working");
+          if (resData.ok) {
+            appendMessage("system", "[SYSTEM] Services switched " + (newAction === "start" ? "ONLINE" : "OFFLINE") + " successfully.");
+            checkServices();
+          } else {
+            appendMessage("system", "[ERROR] Failed to toggle services: " + (resData.error || "unknown error"));
+          }
+        })
+        .catch(function(err) {
+          toggleOnlineBtn.disabled = false;
+          toggleOnlineBtn.classList.remove("working");
+          appendMessage("system", "[ERROR] Connection failed: " + err.message);
+        });
       }
     });
   }
+
+  if (shutdownRunnerBtn) {
+    shutdownRunnerBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      if (!confirm("Are you sure you want to stop the runner and services completely?")) return;
+      
+      shutdownRunnerBtn.style.opacity = "0.3";
+      fetch(RUNNER + "/toggle-services", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-ARCHITECH-Token": RUNNER_TOKEN
+        },
+        body: JSON.stringify({ action: "stop-runner" })
+      })
+      .then(function() {
+        appendMessage("system", "[SYSTEM] Shutdown command sent. Runner process terminating...");
+        setTimeout(checkServices, 1000);
+      })
+      .catch(function() {
+        appendMessage("system", "[SYSTEM] Runner shutdown completed.");
+        setTimeout(checkServices, 1000);
+      });
+    });
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).catch(function(e) { console.error("Clipboard copy failed: ", e); });
+    } else {
+      var textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try { document.execCommand("copy"); } catch (err) { console.error("Fallback copy failed: ", err); }
+      document.body.removeChild(textarea);
+    }
+  }
+
+  // Segmented control tabs for REST vs Live Architecture Diagrams
+  var btnArchRest = document.getElementById("btn-arch-rest");
+  var btnArchLive = document.getElementById("btn-arch-live");
+  var svgRestArch = document.getElementById("svg-rest-arch");
+  var svgLiveArch = document.getElementById("svg-live-arch");
+
+  if (btnArchRest && btnArchLive) {
+    btnArchRest.addEventListener("click", function() {
+      btnArchRest.setAttribute("aria-selected", "true");
+      btnArchLive.setAttribute("aria-selected", "false");
+      if (svgRestArch) svgRestArch.style.display = "block";
+      if (svgLiveArch) svgLiveArch.style.display = "none";
+    });
+    btnArchLive.addEventListener("click", function() {
+      btnArchRest.setAttribute("aria-selected", "false");
+      btnArchLive.setAttribute("aria-selected", "true");
+      if (svgRestArch) svgRestArch.style.display = "none";
+      if (svgLiveArch) svgLiveArch.style.display = "block";
+    });
+  }
+
+  // Segmented control for the Revit MCP tab: Assistant workflow vs MCP connector loop
+  var btnWfA = document.getElementById("btn-wf-assistant");
+  var btnWfM = document.getElementById("btn-wf-mcp");
+  var svgWfA = document.getElementById("svg-wf-assistant");
+  var svgWfM = document.getElementById("svg-wf-mcp");
+  if (btnWfA && btnWfM) {
+    btnWfA.addEventListener("click", function() {
+      btnWfA.setAttribute("aria-selected", "true");
+      btnWfM.setAttribute("aria-selected", "false");
+      if (svgWfA) svgWfA.style.display = "block";
+      if (svgWfM) svgWfM.style.display = "none";
+    });
+    btnWfM.addEventListener("click", function() {
+      btnWfA.setAttribute("aria-selected", "false");
+      btnWfM.setAttribute("aria-selected", "true");
+      if (svgWfA) svgWfA.style.display = "none";
+      if (svgWfM) svgWfM.style.display = "block";
+    });
+  }
+
   if (!PUBLIC) { checkServices(); setInterval(checkServices, 5000); }
 })();
 </script>
 
-<script>document.querySelectorAll('a[href="#"]').forEach(function(a){a.style.cursor="default";a.addEventListener("click",function(e){e.preventDefault();});});</script>
 </body>
 </html>
