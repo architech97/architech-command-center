@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchiTECH Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ArchiTECH Command Center - "Cyber Blueprint" Redesign
+   Premium operations surface: glassmorphic panels, glowing accents,
+   restrained tech-obsidian controls. All data measured from D:\ArchiTECH.
+   ============================================================ */
+:root{
+  --bg:        oklch(9% 0.016 240);
+  --bg-deep:   oklch(6% 0.012 240);
+  --glass:     oklch(14% 0.02 245 / 0.55);
+  --glass-hi:  oklch(18% 0.03 245 / 0.70);
+  --glass-border: oklch(65% 0.16 240 / 0.15);
+  --glass-border-hi: oklch(65% 0.16 240 / 0.35);
+  --line:      oklch(65% 0.16 240 / 0.12);
+  --line-soft: oklch(65% 0.16 240 / 0.06);
+  --t1:        oklch(98% 0.005 240);
+  --t2:        oklch(85% 0.015 240);
+  --t3:        oklch(62% 0.02 240);
+  --accent:    oklch(67% 0.21 245);       /* Electric Blue */
+  --accent-hi: oklch(82% 0.16 195);       /* Luminous Cyan */
+  --accent-dim:oklch(67% 0.21 245 / 0.12);
+  --live:      oklch(75% 0.16 160);
+  --warn:      oklch(78% 0.13 80);
+  --bad:       oklch(62% 0.18 25);
+  --metal-1:   oklch(22% 0.012 240);
+  --metal-2:   oklch(14% 0.012 240);
+  --metal-edge:oklch(65% 0.16 240 / 0.25);
+  --r: 16px;
+  --disp:"Space Grotesk",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-io:cubic-bezier(0.77,0,0.175,1);
+  --shadow-main: 0 16px 48px oklch(0% 0 0 / 0.5);
+  --glow-cyan: 0 0 20px oklch(82% 0.16 195 / 0.25);
+  --glow-blue: 0 0 20px oklch(67% 0.21 245 / 0.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;scrollbar-color:var(--glass-border) transparent}
+body{
+  background:
+    radial-gradient(1200px 700px at 80% -10%, oklch(30% 0.07 245 / 0.22), transparent 70%),
+    radial-gradient(1000px 600px at -10% 110%, oklch(25% 0.06 240 / 0.15), transparent 60%),
+    linear-gradient(var(--bg), var(--bg-deep));
+  background-attachment: fixed;
+  color:var(--t1);
+  font-family:var(--disp);
+  font-size:15px; line-height:1.55;
+  min-height:100dvh;
+  padding:clamp(24px,4vw,48px) clamp(20px,5vw,56px) 64px;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* fine engineering blueprint grid, static */
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(oklch(65% 0.16 240 / .03) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(65% 0.16 240 / .03) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(1400px 900px at 50% 0%, #000 45%, transparent 90%);
+}
+body::after{ /* background building blueprint graphic from assets/architech-bg.jpeg */
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: url('assets/architech-bg.jpeg') no-repeat right bottom / 55% auto;
+  opacity: 0.15;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, var(--bg-deep) 30%, transparent 95%), linear-gradient(180deg, var(--bg-deep) 10%, transparent 95%);
+  -webkit-mask-image: linear-gradient(90deg, var(--bg-deep) 30%, transparent 95%), linear-gradient(180deg, var(--bg-deep) 10%, transparent 95%);
+}
+.wrap{max-width:1280px;margin:0 auto;position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+
+/* ---------- entrance choreography ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .rise{opacity:1; transform:none; transition:opacity .8s var(--ease-out), transform .8s var(--ease-out)}
+  body:not(.booted) .rise{opacity:0; transform:translateY(20px); transition:none}
+  .rise.d1{transition-delay:.06s}.rise.d2{transition-delay:.12s}.rise.d3{transition-delay:.18s}
+  .rise.d4{transition-delay:.24s}.rise.d5{transition-delay:.30s}
+}
+
+/* ---------- interactive spotlight and scanline ---------- */
+.spotlight {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(600px at var(--mx, 50%) var(--my, 50%), oklch(67% 0.21 245 / 0.12), transparent 85%);
+}
+.scanline {
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 10; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent);
+  opacity: 0.12;
+}
+@media (prefers-reduced-motion: no-preference){
+  .scanline { animation: scan 10s linear infinite; }
+}
+@keyframes scan {
+  0% { transform: translateY(-10px); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:18px}
+.logo{
+  width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none;
+  border:1.5px solid var(--accent);
+  box-shadow:0 0 15px oklch(67% 0.21 245 / 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition:transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.logo:hover{
+  transform:scale(1.06) rotate(3deg);
+  border-color:var(--accent-hi);
+  box-shadow:0 0 25px oklch(82% 0.16 195 / 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.wordmark{
+  position:relative;
+  padding-left:20px;
+  font-weight:700;font-size:28px;letter-spacing:.02em;line-height:1.1;
+}
+.wordmark::before{
+  content:""; position:absolute; left:0; top:4px; bottom:4px; width:2px;
+  background:linear-gradient(180deg, var(--accent-hi), var(--accent-dim));
+  border-radius:99px;
+}
+.wordmark .a{color:oklch(98% 0.005 240)}
+.wordmark .t{
+  background:linear-gradient(135deg, var(--accent-hi), var(--accent));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 20px oklch(67% 0.21 245 / 0.35);
+}
+.wordmark small{display:block;font-weight:600;font-size:11px;letter-spacing:.38em;color:var(--t3);margin-top:5px}
+.headright{display:flex;align-items:center;gap:20px}
+.clock{font-family:var(--mono);font-size:14px;color:var(--t3);text-align:right;line-height:1.35}
+.clock b{display:block;font-size:22px;font-weight:500;color:var(--t1);letter-spacing:-0.02em}
+.livepill{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--live);
+  padding:10px 18px;border-radius:999px;
+  background:oklch(75% 0.16 160 / .08);
+  border:1px solid oklch(75% 0.16 160 / .25);
+  box-shadow:inset 0 1px 0 oklch(100% 0 0 / 0.05), 0 4px 12px oklch(0% 0 0 / 0.2);
+}
+.livepill i{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live)}
+@media (prefers-reduced-motion: no-preference){
+  .livepill i{animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(0.85)}}
+}
+
+/* ---------- glass panel primitive ---------- */
+.panel{
+  background:linear-gradient(160deg, var(--glass-hi), var(--glass) 65%);
+  border:1px solid var(--glass-border);
+  border-radius:var(--r);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / .05),
+    0 16px 40px oklch(0% 0 0 / .4);
+  position:relative;
+  transition:border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+@media (prefers-reduced-transparency: reduce){
+  .panel{background:oklch(14% 0.015 240);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (hover:hover) and (pointer:fine){
+  .panel.lift{transition:transform .3s var(--ease-out), border-color .3s var(--ease-out), box-shadow .3s var(--ease-out)}
+  .panel.lift:hover{
+    transform:translateY(-4px) scale(1.005);
+    border-color:var(--glass-border-hi);
+    box-shadow:
+      inset 0 1px 0 oklch(100% 0 0 / .08),
+      0 24px 60px oklch(0% 0 0 / .55),
+      0 0 30px oklch(67% 0.21 245 / 0.18);
+  }
+}
+
+/* ---------- status band ---------- */
+.band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:28px 0 28px}
+@media(max-width:1100px){.band{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+.stat{padding:20px 22px 18px;overflow:hidden}
+.stat::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity:0;transition:opacity 0.3s ease;
+}
+.stat:hover::before{opacity:1}
+.stat .k{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.stat .k i{width:7px;height:7px;border-radius:50%;background:var(--t3);flex:none;transition:background 0.3s ease, box-shadow 0.3s ease}
+.stat .k i.on{
+  background:var(--live);
+  box-shadow:0 0 12px var(--live);
+  animation:statusPulse 1.8s ease-in-out infinite;
+}
+.stat .k i.wait{
+  background:var(--warn);
+  box-shadow:0 0 12px var(--warn);
+  animation:statusPulse 1.8s ease-in-out infinite;
+}
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.stat .v{font-family:var(--mono);font-size:26px;font-weight:500;margin-top:10px;letter-spacing:-.01em;color:var(--t1)}
+.stat .v small{font-family:var(--disp);font-size:12px;font-weight:500;color:var(--t3);margin-left:8px;letter-spacing:.02em}
+
+/* ---------- system flow ---------- */
+.flow{padding:24px 28px 18px;margin-bottom:28px;overflow:hidden}
+.flow h2, section.panel h2{
+  margin:0;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--t2);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.flow h2::before, section.panel h2::before{
+  content:"";width:4px;height:12px;background:var(--accent);border-radius:2px;
+}
+.flow .sub{font-size:13px;color:var(--t3);margin:6px 0 16px}
+.flow svg{display:block;width:100%;height:auto}
+.fnode{cursor:default;outline:none}
+.fnode rect{
+  fill:oklch(15% 0.02 245 / 0.85); stroke:var(--glass-border); stroke-width:1.2; rx:12;
+  transition:stroke .3s var(--ease-out), fill .3s var(--ease-out), filter .3s var(--ease-out);
+}
+.fnode.hot rect{stroke:oklch(67% 0.21 245 / .4);fill:oklch(16% 0.025 245 / 0.9)}
+.fnode:hover rect, .fnode:focus-visible rect{
+  stroke:var(--accent-hi);
+  fill:oklch(20% 0.03 245 / 0.95);
+  filter:drop-shadow(0 0 8px oklch(82% 0.16 195 / 0.2));
+}
+.fnode text{fill:var(--t1);font-family:var(--disp);font-size:13px;font-weight:600;pointer-events:none}
+.fnode text.s{fill:var(--t3);font-family:var(--mono);font-size:9.5px;font-weight:400}
+.fnode .edge{
+  stroke:var(--glass-border-hi);stroke-width:1.2;
+}
+.wire{stroke:oklch(65% 0.16 240 / 0.15);stroke-width:1.5;fill:none;transition:stroke 0.3s ease}
+.wire.dash{
+  stroke:var(--accent);
+  stroke-width:1.8;
+  stroke-dasharray:4 8;
+  filter:drop-shadow(0 0 4px oklch(67% 0.21 245 / 0.4));
+}
+.wire.slow{
+  stroke:var(--accent-hi);
+  stroke-width:1.8;
+  stroke-dasharray:3 9;
+  filter:drop-shadow(0 0 4px oklch(82% 0.16 195 / 0.4));
+}
+.wire.live{
+  stroke:var(--live);
+  stroke-width:1.8;
+  stroke-dasharray:3 9;
+  filter:drop-shadow(0 0 4px oklch(75% 0.16 160 / 0.35));
+}
+.port{fill:oklch(26% 0.03 245);stroke:var(--glass-border-hi);stroke-width:1.2}
+.flow-label{
+  fill:var(--t3);font-family:var(--mono);font-size:8px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+}
+.flow-tag{
+  fill:var(--t3);font-family:var(--mono);font-size:7.5px;font-weight:500;
+}
+.step-badge{
+  fill:oklch(12% 0.02 245 / .92);stroke:var(--glass-border-hi);stroke-width:1;
+}
+.step-badge text{fill:var(--accent-hi);font-family:var(--mono);font-size:7px;font-weight:700}
+.fnode.pill rect{rx:24}
+.fnode.live rect{stroke:oklch(75% 0.16 160 / .35);fill:oklch(14% 0.02 160 / .88)}
+.fnode.live > text{fill:oklch(96% 0.01 160)}
+.fnode.live text.s{fill:var(--t3)}
+.leg-line{display:inline-block;width:16px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:8px}
+.leg-line.dash{border-top-style:dashed}
+.leg-line.slow{border-top-color:var(--accent-hi)}
+.leg-line.live{border-top-color:var(--live);border-top-style:dashed}
+@media (prefers-reduced-motion: no-preference){
+  .wire.dash{animation:flowdash 1.4s linear infinite}
+  .wire.slow{animation:flowdash 2.8s linear infinite}
+  .wire.live{animation:flowdash 2.2s linear infinite}
+  @keyframes flowdash{to{stroke-dashoffset:-12}}
+}
+.flow .legend{display:flex;gap:24px;flex-wrap:wrap;padding:16px 2px 4px;font-size:12px;color:var(--t3);border-top:1px solid var(--line-soft);margin-top:12px}
+.flow .legend b{color:var(--t2);font-weight:700}
+#ftip{
+  position:absolute;z-index:100;max-width:280px;pointer-events:none;
+  background:oklch(12% 0.02 245 / .98);border:1px solid var(--accent);
+  border-radius:12px;padding:12px 16px;font-size:12.5px;line-height:1.5;color:var(--t2);
+  box-shadow:0 16px 40px oklch(0% 0 0 / .6), inset 0 1px 0 oklch(100% 0 0 / .1);
+  opacity:0;transform:translateY(6px);
+  transition:opacity .2s var(--ease-out), transform .2s var(--ease-out);
+}
+#ftip.show{opacity:1;transform:none}
+#ftip b{display:block;color:var(--t1);font-weight:700;margin-bottom:4px;font-size:13.5px}
+
+/* ---------- segmented control ---------- */
+.tabs{
+  display:flex;gap:4px;padding:6px;margin-bottom:24px;border-radius:999px;position:relative;
+  background:oklch(12% 0.02 245 / 0.7);
+  border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 0 oklch(100% 0 0 / .05), 0 12px 36px oklch(0% 0 0 / .45);
+  width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;
+  backdrop-filter:blur(16px);
+}
+.tab{
+  appearance:none;border:0;cursor:pointer;white-space:nowrap;
+  font-family:var(--disp);font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--t3);
+  padding:10px 24px;border-radius:999px;background:transparent;position:relative;z-index:1;
+  transition:color .2s var(--ease-out), transform .1s var(--ease-out), background .2s var(--ease-out);
+}
+.tab:hover{color:var(--t1)}
+.tab:active{transform:scale(0.96)}
+.tab[aria-selected="true"]{
+  color:oklch(10% 0.015 240);
+  background:linear-gradient(180deg, oklch(96% 0.005 240), oklch(86% 0.01 240));
+  box-shadow:0 1px 0 oklch(100% 0 0 / .4) inset, 0 4px 12px oklch(0% 0 0 / .35);
+}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- tab views ---------- */
+.view{display:none}
+.view.on{display:block}
+@media (prefers-reduced-motion: no-preference){
+  .view.on{animation:viewin .3s var(--ease-out)}
+  @keyframes viewin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- Memory Vault graph ---------- */
+.vg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.vg-modes{display:inline-flex;padding:3px;border:1px solid var(--glass-border);border-radius:11px;background:rgba(5,12,32,.5);gap:2px}
+.vg-mode{font-family:var(--disp);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--t2);background:transparent;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;transition:color .18s var(--ease-out),background .18s var(--ease-out)}
+.vg-mode:hover{color:var(--t1)}
+.vg-mode.on{color:#eaf3ff;background:linear-gradient(180deg,rgba(47,155,255,.28),rgba(47,155,255,.14));box-shadow:inset 0 0 0 1px rgba(47,155,255,.35)}
+.vg-stage{position:relative;margin-top:16px;height:min(62vh,600px);border:1px solid var(--glass-border);border-radius:16px;overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 40%,rgba(15,26,54,.55),rgba(3,8,22,.85))}
+#vg-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#vg-canvas.grabbing{cursor:grabbing}
+.vg-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:0 32px;color:var(--t3);font-family:var(--disp);font-size:13px;line-height:1.7}
+.vg-hint{position:absolute;left:14px;bottom:12px;font-family:var(--disp);font-size:10.5px;letter-spacing:.04em;color:var(--t3);opacity:.7;pointer-events:none}
+.vg-tip{position:absolute;pointer-events:none;display:none;max-width:280px;padding:6px 10px;border:1px solid var(--glass-border);border-radius:8px;
+  background:rgba(6,14,34,.94);color:var(--t1);font-family:var(--disp);font-size:11.5px;line-height:1.4;transform:translate(-50%,-140%);z-index:5;white-space:nowrap}
+.vg-tip small{color:var(--t3)}
+.vg-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px}
+.vg-stats{font-family:var(--disp);font-size:11.5px;color:var(--t2);letter-spacing:.02em}
+.vg-stats b{color:var(--accent-hi,#7fc4ff);font-weight:700}
+.vg-legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end;max-width:62%}
+.vg-legend .lg{display:inline-flex;align-items:center;gap:6px;font-family:var(--disp);font-size:11px;color:var(--t2)}
+.vg-legend .lg i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+@media(max-width:720px){.vg-legend{max-width:100%;justify-content:flex-start}.vg-stage{height:56vh}}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+@media(max-width:960px){.grid2{grid-template-columns:1fr}}
+.toolkit-grid{display:grid;grid-template-columns:1fr;gap:16px}
+#v-toolkit,.toolkit-grid,.toolkit-grid > *{min-width:0}
+#v-toolkit .sub code{overflow-wrap:anywhere;word-break:break-word}
+section.panel{padding:24px 28px 18px;margin-bottom:16px}
+section .sub{font-size:13px;color:var(--t3);margin:6px 0 16px}
+.row{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line-soft)}
+.row:first-of-type{border-top:0}
+.row .nm{font-weight:700;font-size:14.5px;min-width:170px;flex:none;color:var(--t1)}
+.row .meta{color:var(--t2);font-family:var(--mono);font-size:13px;flex:1;min-width:0;line-height:1.5}
+.chip{
+  flex:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--glass-border);color:var(--t2);align-self:center;
+  background:oklch(20% 0.02 245 / 0.3);
+}
+.chip.ok{color:var(--live);border-color:oklch(75% 0.16 160 / .3);background:oklch(75% 0.16 160 / .07)}
+.chip.todo{color:var(--warn);border-color:oklch(78% 0.13 80 / .3);background:oklch(78% 0.13 80 / .07)}
+.chip.bad{color:var(--bad);border-color:oklch(62% 0.18 25 / .3);background:oklch(62% 0.18 25 / .07)}
+.chip.link{color:var(--accent);border-color:oklch(67% 0.21 245 / .3);background:var(--accent-dim)}
+@media (hover:hover) and (pointer:fine){
+  .chip.link{transition:transform .2s var(--ease-out), background .2s var(--ease-out), border-color .2s var(--ease-out)}
+  .chip.link:hover{transform:translateY(-1px);background:oklch(67% 0.21 245 / .2);border-color:var(--accent)}
+}
+.tree{font-family:var(--mono);font-size:13px;line-height:2.1;color:var(--t2);margin:8px 0 10px;overflow-x:auto}
+.tree b{color:var(--t1);font-weight:600}
+.tree span{color:var(--t3)}
+.toolkit-map,.mindmap-frame{
+  margin:16px 0 0;padding:28px 24px 24px;position:relative;background:oklch(7% 0.014 245 / .72);
+  border:1px solid var(--glass-border-hi);border-radius:14px;overflow-x:auto;min-height:300px;box-shadow:inset 0 1px 0 oklch(100% 0 0 / .04), var(--glow-blue);
+  max-width:100%;
+}
+
+.toolkit-map svg,.mindmap-frame svg{display:block;width:100%;max-width:100%;height:auto}
+.mindmap-frame{margin:0}
+
+.toolkit-map::before,.mindmap-frame::before{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;background:radial-gradient(900px 260px at 50% -20%, oklch(67% 0.21 245 / .12), transparent 65%),repeating-linear-gradient(90deg, oklch(65% 0.16 240 / .04) 0 1px, transparent 1px 56px),repeating-linear-gradient(0deg, oklch(65% 0.16 240 / .04) 0 1px, transparent 1px 56px);opacity:.55}
+.flow-map .fnode{cursor:pointer;outline:none}
+.flow-map .fnode rect{transition:stroke .25s var(--ease-out), fill .25s var(--ease-out), filter .25s var(--ease-out)}
+.flow-map .fnode:hover rect,.flow-map .fnode:focus-visible rect{stroke:var(--accent-hi);fill:oklch(22% 0.035 245 / .96);filter:drop-shadow(0 0 16px oklch(82% 0.16 195 / .5))}
+.flow-map .fnode.hot rect{stroke:oklch(67% 0.21 245 / .7);filter:drop-shadow(0 0 10px oklch(67% 0.21 245 / .45))}
+.flow-map .fnode.selected rect{stroke:var(--accent-hi);fill:oklch(25% 0.04 245 / .98);filter:drop-shadow(0 0 20px oklch(82% 0.16 195 / .65))}
+.flow-map .fnode.dim rect{opacity:.45;filter:none}
+.flow-map .fnode.dim text{opacity:.55}
+.flow-map .wire.dash{stroke:var(--accent);stroke-width:2;stroke-dasharray:7 11;filter:drop-shadow(0 0 8px oklch(67% 0.21 245 / .55))}
+.flow-map .wire.slow{stroke:var(--accent-hi);stroke-width:2;stroke-dasharray:5 12;filter:drop-shadow(0 0 8px oklch(82% 0.16 195 / .5))}
+.flow-map .wire.live{stroke:var(--live);stroke-width:2;stroke-dasharray:6 10;filter:drop-shadow(0 0 8px oklch(75% 0.16 160 / .5))}
+.flow-map .port{fill:var(--accent-hi);stroke:oklch(82% 0.16 195 / .5);stroke-width:1;filter:drop-shadow(0 0 6px oklch(82% 0.16 195 / .6))}
+.flow-map .flow-tag{fill:var(--accent-hi);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em}
+.flow-map .flow-tag-bg{fill:oklch(9% 0.015 245 / .92);stroke:oklch(67% 0.21 245 / .35);stroke-width:1}
+.flow-map .flow-label{fill:var(--t2);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.toolkit-map .lane-label{fill:var(--t2);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.flow-map .fnode text{font-size:13px}
+.flow-map .fnode text.s{font-size:10px}
+.flow-map .pulse-dot{fill:var(--accent-hi);opacity:.95;filter:drop-shadow(0 0 6px var(--accent-hi))}
+.flow-map .pulse-dot.live{fill:var(--live);filter:drop-shadow(0 0 6px var(--live))}
+.map-tip{position:absolute;z-index:20;max-width:300px;pointer-events:none;background:oklch(11% 0.02 245 / .98);border:1px solid var(--accent-hi);border-radius:12px;padding:12px 16px;font-size:12.5px;line-height:1.5;color:var(--t2);box-shadow:0 16px 40px oklch(0% 0 0 / .65), 0 0 24px oklch(82% 0.16 195 / .25);opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease-out), transform .2s var(--ease-out)}
+.map-tip.show{opacity:1;transform:none}
+.map-tip b{display:block;color:var(--t1);font-weight:700;margin-bottom:4px;font-size:13.5px}
+.toolkit-map svg,.mindmap-frame svg{min-height:240px;position:relative;z-index:1}
+@media (prefers-reduced-motion: no-preference){
+  .flow-map .fnode.hot rect{animation:nodeGlow 2.6s ease-in-out infinite}
+  .flow-map .wire.dash{animation:flowdash 1.1s linear infinite}
+  .flow-map .wire.slow{animation:flowdash 1.8s linear infinite}
+  .flow-map .wire.live{animation:flowdash 1.4s linear infinite}
+  .flow-map .port{animation:portPulse 2s ease-in-out infinite}
+  @keyframes nodeGlow{0%,100%{filter:drop-shadow(0 0 8px oklch(67% 0.21 245 / .35))}50%{filter:drop-shadow(0 0 18px oklch(82% 0.16 195 / .55))}}
+  @keyframes portPulse{0%,100%{opacity:.55}50%{opacity:1}}
+}
+.toolkit-tree{
+  font-family:var(--mono);font-size:12.3px;line-height:1.68;color:var(--t2);
+  white-space:pre;overflow:auto;margin:14px 0 4px;padding:18px;
+  background:oklch(8% 0.012 245 / .55);border:1px solid var(--glass-border);
+  border-radius:12px;max-height:640px;
+}
+.toolkit-tree b{color:var(--t1)}
+.toolkit-tree .muted{color:var(--t3)}
+.toolkit-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 2px}
+.toolkit-metric{border-top:1px solid var(--line-soft);padding-top:12px}
+.toolkit-metric strong{display:block;font-family:var(--mono);font-size:22px;font-weight:500;color:var(--t1)}
+.toolkit-metric span{display:block;color:var(--t3);font-size:12px;margin-top:2px}
+@media(max-width:720px){
+  .toolkit-metrics{grid-template-columns:1fr}
+  .toolkit-tree{font-size:11.5px}
+  #v-toolkit .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:center}
+  #v-toolkit .row .nm{min-width:0}
+  #v-toolkit .row .meta{grid-column:1 / -1;min-width:0;overflow-wrap:anywhere}
+  #v-toolkit .row .chip{justify-self:end}
+}
+table.wins{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+table.wins td{padding:12px 12px 12px 0;border-top:1px solid var(--line-soft);vertical-align:top}
+table.wins tr:first-child td{border-top:0}
+table.wins td.m{font-family:var(--mono);color:var(--t2);line-height:1.45}
+table.wins td.r{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);text-align:right;white-space:nowrap}
+.num{font-family:var(--mono);color:var(--accent-hi)}
+
+/* ---------- action row: button design ---------- */
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}
+.btn{
+  appearance:none;cursor:pointer;border-radius:12px;
+  font-family:var(--disp);font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--t2);
+  padding:12px 22px;display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg, oklch(20% 0.02 245 / 0.8), oklch(14% 0.02 245 / 0.8));
+  border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 0 oklch(100% 0 0 / .05), 0 4px 16px oklch(0% 0 0 / .35);
+  transition:transform .14s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out), color .2s var(--ease-out);
+  position:relative;overflow:hidden;
+}
+.btn::after, .tab::after{
+  content:""; position:absolute; top:0; left:-150%; width:60%; height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform:skewX(-25deg);
+  pointer-events:none;
+}
+@media (prefers-reduced-motion: no-preference){
+  .btn:hover::after, .tab:hover::after{
+    left: 150%;
+    transition: left 0.7s ease;
+  }
+}
+.btn:active{transform:scale(0.97)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{
+    border-color:var(--accent);
+    color:var(--t1);
+    box-shadow:
+      inset 0 1px 0 oklch(100% 0 0 / .08),
+      0 8px 24px oklch(0% 0 0 / .45),
+      0 0 15px oklch(67% 0.21 245 / 0.15);
+  }
+}
+.btn .glyph{font-family:var(--mono);font-size:14px;color:var(--accent)}
+.btn.primary{
+  background:linear-gradient(180deg, var(--accent), oklch(52% 0.22 240));
+  border-color:oklch(67% 0.21 245 / .5);color:oklch(99% 0.005 240);
+  box-shadow:inset 0 1px 0 oklch(100% 0 0 / .15), 0 6px 20px oklch(67% 0.21 245 / 0.25);
+}
+.btn.primary .glyph{color:oklch(99% 0.005 240)}
+.btn .state{font-size:12px;color:var(--t3);font-weight:500}
+.btn.primary .state{color:oklch(90% 0.02 240)}
+.btn.working .inner, .btn.done .inner{filter:blur(2px);opacity:.6}
+.btn .inner{display:inline-flex;align-items:center;gap:10px;transition:filter .2s ease, opacity .2s ease}
+
+/* ---------- footer ---------- */
+footer{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-top:36px;padding-top:22px;border-top:1px solid var(--line-soft);font-size:13px;color:var(--t3)}
+footer a{color:var(--t2);transition:color .15s ease}
+footer a:hover{color:var(--accent-hi)}
+footer .sp{flex:1}
+
+/* ---------- JARVIS AI Interface ---------- */
+.hud-container {
+  display: flex; flex-direction: column; align-items: stretch;
+}
+.jarvis-core-wrapper {
+  display: flex; justify-content: center; align-items: center; padding: 24px 0 16px;
+}
+.jarvis-core {
+  width: 200px; height: 200px; position: relative; border-radius: 50%;
+  background: radial-gradient(circle, oklch(14% 0.02 245 / 0.3) 0%, transparent 70%);
+  display: flex; justify-content: center; align-items: center;
+}
+.arc-reactor {
+  width: 100%; height: 100%; position: absolute; inset: 0;
+}
+.arc-reactor .ring {
+  fill: none;
+  stroke-linecap: round;
+  transform-origin: center;
+}
+.ring-outer {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 10 30;
+  animation: rotate-cw 20s linear infinite;
+}
+.ring-middle {
+  stroke: var(--accent-hi);
+  stroke-width: 2;
+  stroke-dasharray: 20 15 5 15;
+  animation: rotate-ccw 12s linear infinite;
+}
+.ring-inner {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+  animation: rotate-cw 6s linear infinite;
+}
+.ring-core {
+  fill: oklch(67% 0.21 245 / 0.05);
+  stroke: var(--accent-hi);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 10px var(--accent-hi));
+  transition: fill 0.3s ease, stroke 0.3s ease, filter 0.3s ease;
+}
+.hud-line {
+  stroke: oklch(65% 0.16 240 / 0.08);
+  stroke-width: 1;
+  stroke-dasharray: 5 10;
+}
+.core-label {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-hi);
+  text-shadow: 0 0 8px oklch(82% 0.16 195 / 0.5);
+  letter-spacing: 0.1em;
+  top: calc(50% - 6px);
+  text-align: center;
+  pointer-events: none;
+}
+.jarvis-core.listening .ring-core {
+  stroke: var(--warn);
+  fill: oklch(78% 0.13 80 / 0.1);
+  filter: drop-shadow(0 0 16px var(--warn));
+}
+.jarvis-core.listening .core-label {
+  color: var(--warn);
+  text-shadow: 0 0 8px oklch(78% 0.13 80 / 0.6);
+}
+.jarvis-core.thinking .ring-outer { animation-duration: 4s; }
+.jarvis-core.thinking .ring-middle { animation-duration: 3s; }
+.jarvis-core.thinking .ring-inner { animation-duration: 1.5s; }
+.jarvis-core.speaking .ring-core {
+  animation: coreSpeakPulse 0.4s ease-in-out infinite alternate;
+}
+@keyframes coreSpeakPulse {
+  0% { filter: drop-shadow(0 0 8px var(--accent-hi)); fill: oklch(67% 0.21 245 / 0.05); }
+  100% { filter: drop-shadow(0 0 22px var(--accent-hi)); fill: oklch(67% 0.21 245 / 0.2); }
+}
+@keyframes rotate-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes rotate-ccw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+.visualizer-wrapper {
+  display: flex; justify-content: center; align-items: flex-end; gap: 4px;
+  height: 48px; margin: 12px 0 16px;
+}
+.visualizer-bar {
+  width: 4px; height: var(--h, 5px); border-radius: 99px;
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent));
+  transition: height 0.08s ease;
+}
+.hud-metrics {
+  display: flex; justify-content: space-around; padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+.hud-metric {
+  text-align: center;
+}
+.hud-metric .label {
+  display: block; font-size: 10px; font-weight: 700; color: var(--t3); letter-spacing: 0.1em;
+}
+.hud-metric .value {
+  display: block; font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--accent); margin-top: 4px;
+}
+.terminal-container {
+  display: flex; flex-direction: column; height: 100%; min-height: 440px;
+}
+.terminal-body {
+  flex: 1; overflow-y: auto; padding: 16px; background: rgba(5, 12, 32, 0.4);
+  border: 1px solid var(--glass-border); border-radius: 8px;
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
+  max-height: 310px; min-height: 280px; margin-bottom: 16px;
+  scrollbar-width: thin;
+}
+.terminal-body .msg {
+  margin-bottom: 12px;
+}
+.terminal-body .msg.system {
+  color: var(--t3);
+}
+.terminal-body .msg.user {
+  color: var(--accent-hi);
+}
+.terminal-body .msg.jarvis {
+  color: var(--t2);
+}
+.terminal-body .msg .prefix {
+  font-weight: 700; margin-right: 6px;
+}
+.terminal-body .msg.user .prefix {
+  color: var(--accent-hi);
+}
+.terminal-body .msg.jarvis .prefix {
+  color: var(--accent);
+  text-shadow: 0 0 8px oklch(67% 0.21 245 / 0.3);
+}
+.terminal-input-bar {
+  display: flex; gap: 8px; align-items: center;
+}
+.terminal-text-input {
+  flex: 1; background: rgba(5, 12, 32, 0.6); border: 1px solid var(--glass-border);
+  border-radius: 10px; color: var(--t1); font-family: var(--disp); font-size: 13.5px;
+  padding: 12px 16px; outline: none; transition: border-color 0.2s ease;
+}
+.terminal-text-input:focus {
+  border-color: var(--accent);
+}
+.btn-icon {
+  appearance: none; background: rgba(5, 12, 32, 0.6); border: 1px solid var(--glass-border);
+  color: var(--t2); border-radius: 10px; width: 44px; height: 44px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-icon:hover {
+  border-color: var(--accent); color: var(--t1);
+  background: rgba(47, 155, 255, 0.1);
+}
+.btn-icon.active {
+  background: oklch(78% 0.13 80 / 0.15);
+  border-color: var(--warn);
+  color: var(--warn);
+  box-shadow: 0 0 10px oklch(78% 0.13 80 / 0.25);
+}
+.btn-icon .mic-icon { font-size: 18px; }
+.mode-chip {
+  width: auto; min-width: 64px; padding: 0 12px;
+  font-size: 10.5px; letter-spacing: 0.08em; font-weight: 700;
+}
+.mode-chip.agent {
+  border-color: var(--accent-hi); color: var(--accent-hi);
+  background: rgba(18, 230, 254, 0.08);
+  box-shadow: 0 0 10px rgba(18, 230, 254, 0.18);
+}
+.citation-link {
+  color: var(--accent-hi); text-decoration: underline; cursor: pointer; font-size: 11px; margin-left: 6px;
+  display: inline-block;
+}
+.citation-block {
+  margin-top: 8px; padding: 10px; background: rgba(5, 12, 32, 0.8);
+  border-left: 2.5px solid var(--accent); border-radius: 0 6px 6px 0;
+  font-size: 11.5px; color: var(--t3); display: none;
+}
+.citation-block.show {
+  display: block;
+}
+.citation-title {
+  font-weight: 700; color: var(--t2); margin-bottom: 4px;
+}
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="spotlight"></div>
+<div class="wrap">
+
+  <header class="rise">
+    <div class="brand">
+      <img class="logo" src="assets/architech-icon.jpeg" alt="ArchiTECH">
+      <div class="wordmark"><span class="a">Archi</span><span class="t">TECH</span>
+        <small>COMMAND CENTER</small>
+      </div>
+    </div>
+    <div class="headright">
+      <div class="clock"><b id="time">--:--:--</b><span id="date">&nbsp;</span></div>
+      <span class="livepill" id="oppill"><i></i> OPERATIONAL</span>
+    </div>
+  </header>
+
+  <!-- live + measured status. Qdrant/Ollama fetched at load; the rest measured 2026-07-05. -->
+  <div class="band rise d1">
+    <div class="panel lift stat"><div class="k"><i id="d-qdrant"></i> Qdrant brain</div><div class="v" id="v-qdrant">&hellip;<small>:6335</small></div></div>
+    <div class="panel lift stat"><div class="k"><i id="d-ollama"></i> Ollama embedder</div><div class="v" id="v-ollama">&hellip;<small>:11434</small></div></div>
+    <div class="panel lift stat"><div class="k"><i id="d-classifier" class="wait"></i> Local Agent</div><div class="v" id="v-classifier">&hellip;<small>:8801</small></div></div>
+    <div class="panel lift stat"><div class="k"><i class="on"></i> Live-sync</div><div class="v"><span data-count="9">0</span>/9<small>junctions</small></div></div>
+    <div class="panel lift stat"><div class="k"><i class="on"></i> Vault notes</div><div class="v"><span data-count="6861">0</span><small>2,706 in RAG</small></div></div>
+  </div>
+
+  <!-- system flow -->
+  <div class="panel flow rise d2">
+    <h2>System architecture</h2>
+    <p class="sub">How a request moves through the OS. Hover a node for its role.</p>
+    <svg viewBox="0 0 1160 356" role="img" aria-label="ArchiTECH system flow diagram">
+      <!-- traces: orthogonal, rounded elbows, endpoints on node edges -->
+      <path class="wire dash" d="M130 146 V65 Q130 57 138 57 H330"/>
+      <path class="wire dash" d="M210 175 H330"/>
+      <path class="wire dash" d="M130 204 V285 Q130 293 138 293 H330"/>
+      <path class="wire dash" d="M510 163 H567 Q575 163 575 155 V113 Q575 105 583 105 H640"/>
+      <path class="wire dash" d="M510 175 H640"/>
+      <path class="wire dash" d="M510 187 H567 Q575 187 575 195 V237 Q575 245 583 245 H640"/>
+      <path class="wire slow" d="M830 245 H875 Q883 245 883 237 V233 Q883 225 891 225 H920"/>
+      <path class="wire dash" d="M510 293 H875 Q883 293 883 301 V307 Q883 315 891 315 H920"/>
+      <path class="wire" d="M1110 315 H1132 Q1140 315 1140 307 V20 Q1140 12 1132 12 H428 Q420 12 420 20 V28"/>
+      <!-- ports -->
+      <circle class="port" cx="130" cy="146" r="3"/><circle class="port" cx="330" cy="57" r="3"/>
+      <circle class="port" cx="210" cy="175" r="3"/><circle class="port" cx="330" cy="175" r="3"/>
+      <circle class="port" cx="130" cy="204" r="3"/><circle class="port" cx="330" cy="293" r="3"/>
+      <circle class="port" cx="510" cy="163" r="3"/><circle class="port" cx="640" cy="105" r="3"/>
+      <circle class="port" cx="510" cy="175" r="3"/><circle class="port" cx="640" cy="175" r="3"/>
+      <circle class="port" cx="510" cy="187" r="3"/><circle class="port" cx="640" cy="245" r="3"/>
+      <circle class="port" cx="830" cy="245" r="3"/><circle class="port" cx="920" cy="225" r="3"/>
+      <circle class="port" cx="510" cy="293" r="3"/><circle class="port" cx="920" cy="315" r="3"/>
+      <circle class="port" cx="1110" cy="315" r="3"/><circle class="port" cx="420" cy="28" r="3"/>
+      <!-- nodes -->
+      <g class="fnode hot" tabindex="0" data-tip="The engine. Reads the compact state first; every model write must pass the G0-G6 safety gates.">
+        <rect x="50" y="146" width="160" height="58" rx="10"/><line class="edge" x1="62" y1="147" x2="198" y2="147"/>
+        <text x="130" y="171" text-anchor="middle">Claude Code</text>
+        <text class="s" x="130" y="189" text-anchor="middle">engine, gates G0-G6</text></g>
+      <g class="fnode" tabindex="0" data-tip="Agentic OS layer: capability registry (50 commands, 4 native), router rules, and the audit ledger.">
+        <rect x="330" y="28" width="180" height="58" rx="10"/><line class="edge" x1="342" y1="29" x2="498" y2="29"/>
+        <text x="420" y="53" text-anchor="middle">Command Center</text>
+        <text class="s" x="420" y="71" text-anchor="middle">registry 50/4 &#183; ledger</text></g>
+      <g class="fnode hot" tabindex="0" data-tip="Retrieval engine. search_registry for keywords, then search_knowledge for semantics; compiled and served from the vault.">
+        <rect x="330" y="146" width="180" height="58" rx="10"/><line class="edge" x1="342" y1="147" x2="498" y2="147"/>
+        <text x="420" y="171" text-anchor="middle">Knowledge Brain</text>
+        <text class="s" x="420" y="189" text-anchor="middle">Graph-RAG, Phase 1-4</text></g>
+      <g class="fnode" tabindex="0" data-tip="Every Revit write is a typed command with validation and rollback. Builds pass; live smoke PASS 2026-07-04 (r.19).">
+        <rect x="330" y="264" width="180" height="58" rx="10"/><line class="edge" x1="342" y1="265" x2="498" y2="265"/>
+        <text x="420" y="289" text-anchor="middle">Revit MCP bridge</text>
+        <text class="s" x="420" y="307" text-anchor="middle">typed commands, rollback</text></g>
+      <g class="fnode" tabindex="0" data-tip="ArchiTECH's own vector store on :6335, status green. The sibling system keeps :6333; never shared.">
+        <rect x="640" y="76" width="190" height="58" rx="10"/><line class="edge" x1="652" y1="77" x2="818" y2="77"/>
+        <text x="735" y="101" text-anchor="middle">Qdrant :6335</text>
+        <text class="s" x="735" y="119" text-anchor="middle">9,082 vectors &#183; green</text></g>
+      <g class="fnode" tabindex="0" data-tip="Local embedding service. Batch /api/embed keeps a full re-ingest to minutes, not hours.">
+        <rect x="640" y="146" width="190" height="58" rx="10"/><line class="edge" x1="652" y1="147" x2="818" y2="147"/>
+        <text x="735" y="171" text-anchor="middle">Ollama :11434</text>
+        <text class="s" x="735" y="189" text-anchor="middle">nomic-embed-text</text></g>
+      <g class="fnode" tabindex="0" data-tip="One Obsidian vault. _Source junctions bond the domain mirrors to the real code; _sync.ps1 heals them.">
+        <rect x="640" y="216" width="190" height="58" rx="10"/><line class="edge" x1="652" y1="217" x2="818" y2="217"/>
+        <text x="735" y="241" text-anchor="middle">Memory RAG vault</text>
+        <text class="s" x="735" y="259" text-anchor="middle">6,861 notes &#183; 9 junctions</text></g>
+      <g class="fnode" tabindex="0" data-tip="The real tools: 65 pyRevit buttons, 31 C# projects, 104 MCP modules, plus AutoCAD, SketchUp, Navisworks, Rhino.">
+        <rect x="920" y="196" width="190" height="58" rx="10"/><line class="edge" x1="932" y1="197" x2="1098" y2="197"/>
+        <text x="1015" y="221" text-anchor="middle">Code trees</text>
+        <text class="s" x="1015" y="239" text-anchor="middle">PyRevit, C#, MCP +4</text></g>
+      <g class="fnode" tabindex="0" data-tip="Append-only JSONL audit trail. Every gated action leaves a record and reports back to the Command Center.">
+        <rect x="920" y="286" width="190" height="58" rx="10"/><line class="edge" x1="932" y1="287" x2="1098" y2="287"/>
+        <text x="1015" y="311" text-anchor="middle">Evidence ledger</text>
+        <text class="s" x="1015" y="329" text-anchor="middle">append-only JSONL</text></g>
+    </svg>
+    <div id="ftip" role="tooltip"></div>
+    <div class="legend">
+      <span><b>Blue flow</b> command and retrieval paths</span>
+      <span><b>Green pulse</b> the live-sync bond, vault to code</span>
+      <span><b>Top trace</b> the audit trail returning to the Command Center</span>
+    </div>
+  </div>
+
+  <!-- segmented control -->
+  <nav class="tabs rise d3" role="tablist" aria-label="Command Center views">
+    <button class="tab" role="tab" aria-selected="true"  data-v="overview">Overview</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="suite">The Suite</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="toolkit">ArchiTECH Toolkit</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="memory">Memory</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="vaultgraph">Memory Vault</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="os">Agentic OS</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="classifier-tab">Local Agent</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="reports">Reports</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="jarvis">ArchiTECH AI</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <div class="view on rise d4" id="v-overview" role="tabpanel">
+    <div class="grid2">
+      <section class="panel lift">
+        <h2>State of the system</h2>
+        <p class="sub">Measured 2026-07-05. Source: CURRENT_STATE.compact.md</p>
+        <div class="row"><div class="nm">Migration</div><div class="meta">62,193 files rebuilt from backup, zero brand residuals</div><span class="chip ok">100%</span></div>
+        <div class="row"><div class="nm">Live-sync</div><div class="meta">9 junctions verified, self-healing via _sync.ps1</div><button class="chip link" id="runsync" style="cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; height: auto;"><span class="glyph">&#8635;</span> <span id="syncstate">Run Sync</span></button></div>
+        <div class="row"><div class="nm">Capability registry</div><div class="meta"><span class="num">50</span> commands: 4 native_now, 46 approval-gated</div><a class="chip link" href="#">open</a></div>
+        <div class="row"><div class="nm">pyRevit surface</div><div class="meta"><span class="num">65</span> pushbuttons across 3 tabs; tree verified on disk, Revit load smoke still the runtime gate</div><span class="chip todo">verify in Revit</span></div>
+        <div class="row"><div class="nm">Knowledge Brain</div><div class="meta">2,706 notes re-ingested to 9,082 vectors, 0 errors</div><span class="chip ok">green</span></div>
+        <div class="row"><div class="nm">Vault links</div><div class="meta">20,487 wikilinks, 99.5% resolving after 3 fix passes</div><span class="chip ok">audited</span></div>
+        <div class="row"><div class="nm">C# canary build</div><div class="meta">RoomLevelAssigner, Release, 0 errors in 3.0s</div><span class="chip ok">pass</span></div>
+        <div class="row"><div class="nm">MCP connector</div><div class="meta">v2.0.0 live smoke PASS on :1997 + semantic recall & writeback loop active (r.28)</div><span class="chip ok">pass</span></div>
+        <div class="row"><div class="nm">Golden eval</div><div class="meta">reranked server-mode eval on :6335 &middot; MRR@5 <span class="num">0.928</span> / Recall@5 <span class="num">0.978</span> / Hit@5 <span class="num">1.0</span> (r.28)</div><span class="chip ok">pass</span></div>
+      </section>
+      <section class="panel lift">
+        <h2>Program wins</h2>
+        <p class="sub">Verified in the archived report chain, quoted by number.</p>
+        <table class="wins">
+          <tr><td class="m">Warm retrieval: cold 1,773 ms to 2-17 ms, steady 9.6 ms</td><td class="r">r.93</td></tr>
+          <tr><td class="m">Token / latency track closed 100%</td><td class="r">r.158/160</td></tr>
+          <tr><td class="m">Routing QA 5/5, nav regressions 8/8</td><td class="r">r.191</td></tr>
+          <tr><td class="m">Batch embedding ~13 pts/s end to end</td><td class="r">ops 06-24</td></tr>
+        </table>
+        <p class="sub" style="margin-top:12px">Full study: <a href="#" style="color:var(--accent-hi)">AGENT_RUN_LEARNINGS.md</a></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- SUITE -->
+  <div class="view" id="v-suite" role="tabpanel">
+    <section class="panel">
+      <h2>ArchiTECH - Architecture</h2>
+      <p class="sub">Every tool tree on disk, with its measured size and true state.</p>
+      <div class="row"><div class="nm">PyRevit</div><div class="meta">ArchiTECH.extension &middot; <span class="num">65</span> pushbuttons, 3 tabs, 66 icons all with dark variants &middot; tree verified on disk; re-register only if the Revit load test fails</div><span class="chip todo">verify in Revit</span></div>
+      <div class="row"><div class="nm">C# Plugin</div><div class="meta">Archi Docs / Checker / Core + ArchiTECH_DR &middot; active Revit builds <span class="num">9/9</span> PASS (r.07)</div><span class="chip ok">active pass</span></div>
+      <div class="row"><div class="nm">Revit MCP</div><div class="meta">server + plugin + commandset &middot; <span class="num">104</span> TS tool modules &middot; tsc PASS, live listener :1997 smoke PASS + semantic recall & writeback active (r.28)</div><span class="chip ok">pass</span></div>
+      <div class="row"><div class="nm">AutoCAD</div><div class="meta">ExcelImageDataLinker, bundle + installer</div><span class="chip ok">source ready</span></div>
+      <div class="row"><div class="nm">SketchUp</div><div class="meta">ArchiTECH_SketchUp model-compare toolkit</div><span class="chip ok">source ready</span></div>
+      <div class="row"><div class="nm">Navisworks</div><div class="meta">seed tree</div><span class="chip">seed</span></div>
+      <div class="row"><div class="nm">Rhino</div><div class="meta">reserved</div><span class="chip">empty</span></div>
+      <div class="row"><div class="nm">Content Creation</div><div class="meta">PowerPoint &middot; Video Editing &middot; Web Development</div><span class="chip">future</span></div>
+      <div class="row"><div class="nm">Design &amp; Theme</div><div class="meta"><span class="num">9</span> canonical brand assets</div><span class="chip ok">canonical</span></div>
+      <div class="row"><div class="nm">Archive</div><div class="meta">193 historical program reports, external repos, snapshots</div><span class="chip">read-only</span></div>
+    </section>
+  </div>
+
+  <!-- TOOLKIT -->
+  <div class="view" id="v-toolkit" role="tabpanel">
+    <div class="toolkit-grid">
+      <section class="panel flow">
+        <h2>ArchiTECH Toolkit</h2>
+        <p class="sub">Software plugin ecosystem mapped from <code>D:\ArchiTECH\ArchiTECH - Architecture</code>.</p>
+        <div class="toolkit-map flow-map">
+          <svg viewBox="0 0 1080 320" role="img" aria-label="ArchiTECH Toolkit software plugin mind map">
+            <defs><filter id="tk-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <text class="lane-label" x="24" y="22">Platform families</text>
+            <text class="lane-label" x="740" y="22">Revit production lanes</text>
+            <path class="wire dash" d="M224 63 H292 V160 H332"/>
+            <path class="wire dash" d="M224 161 H332"/>
+            <path class="wire dash" d="M224 259 H292 V160"/>
+            <path class="wire live" d="M562 160 H680"/>
+            <path class="wire live" d="M680 63 V277"/>
+            <path class="wire live" d="M680 63 H740"/>
+            <path class="wire live" d="M680 145 H740"/>
+            <path class="wire live" d="M680 211 H740"/>
+            <path class="wire live" d="M680 277 H740"/>
+            <circle class="pulse-dot" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M224 63 H292 V160 H332"/></circle>
+            <circle class="pulse-dot live" r="3"><animateMotion dur="2s" repeatCount="indefinite" path="M562 160 H680 V277"/></circle>
+            <circle class="port" cx="224" cy="63" r="3"/><circle class="port" cx="332" cy="160" r="3"/>
+            <circle class="port" cx="224" cy="161" r="3"/><circle class="port" cx="224" cy="259" r="3"/>
+            <circle class="port" cx="562" cy="160" r="3"/><circle class="port" cx="740" cy="63" r="3"/>
+            <circle class="port" cx="740" cy="145" r="3"/><circle class="port" cx="740" cy="211" r="3"/><circle class="port" cx="740" cy="277" r="3"/>
+            <g class="fnode hot" role="button" tabindex="0" data-tip="Umbrella source tree for production BIM automation plugins.">
+              <rect x="332" y="132" width="230" height="56" rx="12" filter="url(#tk-glow)"/><line class="edge" x1="346" y1="133" x2="548" y2="133"/>
+              <text x="447" y="156" text-anchor="middle">ArchiTECH Toolkit</text>
+              <text class="s" x="447" y="174" text-anchor="middle">Architecture source tree</text></g>
+            <g class="fnode" role="button" tabindex="0" data-tip="AutoCAD bundle, installer, LISP package, sample files, and source services.">
+              <rect x="24" y="34" width="200" height="58" rx="12"/><line class="edge" x1="38" y1="35" x2="212" y2="35"/>
+              <text x="124" y="58" text-anchor="middle">AutoCAD</text>
+              <text class="s" x="124" y="76" text-anchor="middle">Excalibur / Math / Linker</text></g>
+            <g class="fnode" role="button" tabindex="0" data-tip="Seed Navisworks surface; currently documentation only.">
+              <rect x="24" y="132" width="200" height="58" rx="12"/><line class="edge" x1="38" y1="133" x2="212" y2="133"/>
+              <text x="124" y="156" text-anchor="middle">Navisworks</text>
+              <text class="s" x="124" y="174" text-anchor="middle">seed tree</text></g>
+            <g class="fnode" role="button" tabindex="0" data-tip="Rhino is reserved; SketchUp has a model-compare toolkit and self-tests.">
+              <rect x="24" y="230" width="200" height="58" rx="12"/><line class="edge" x1="38" y1="231" x2="212" y2="231"/>
+              <text x="124" y="254" text-anchor="middle">Rhino + SketchUp</text>
+              <text class="s" x="124" y="272" text-anchor="middle">scanned + compare toolkit</text></g>
+            <g class="fnode hot" role="button" tabindex="0" data-tip="Main Revit automation stack split into pyRevit, native C# add-ins, and MCP.">
+              <rect x="740" y="34" width="200" height="58" rx="12" filter="url(#tk-glow)"/><line class="edge" x1="754" y1="35" x2="926" y2="35"/>
+              <text x="840" y="58" text-anchor="middle">Revit API</text>
+              <text class="s" x="840" y="76" text-anchor="middle">3 automation lanes</text></g>
+            <g class="fnode" role="button" tabindex="0" data-tip="pyRevit extension: 3 tabs, 23 panels, and 65 pushbuttons.">
+              <rect x="740" y="118" width="200" height="54" rx="12"/><line class="edge" x1="754" y1="119" x2="926" y2="119"/>
+              <text x="840" y="142" text-anchor="middle">pyRevit</text>
+              <text class="s" x="840" y="158" text-anchor="middle">3 tabs, 65 buttons</text></g>
+            <g class="fnode" role="button" tabindex="0" data-tip="Native Revit add-ins: ModelChecker, SpellCheck, CadToBim, RoomLevelAssigner, SheetExport, ParaManager, and more.">
+              <rect x="740" y="184" width="200" height="54" rx="12"/><line class="edge" x1="754" y1="185" x2="926" y2="185"/>
+              <text x="840" y="208" text-anchor="middle">C# Plugin</text>
+              <text class="s" x="840" y="224" text-anchor="middle">add-ins + installers</text></g>
+            <g class="fnode" role="button" tabindex="0" data-tip="MCP connector stack: Node server, C# plugin bridge, commandset, pyRevit launcher, installer, brain, and diagnostics.">
+              <rect x="740" y="250" width="200" height="54" rx="12"/><line class="edge" x1="754" y1="251" x2="926" y2="251"/>
+              <text x="840" y="274" text-anchor="middle">Revit MCP</text>
+              <text class="s" x="840" y="290" text-anchor="middle">connector + tools</text></g>
+          </svg>
+          <div class="map-tip" role="tooltip"></div>
+                </div>
+        <div class="legend">
+          <span><i class="leg-line dash"></i>Platform families</span>
+          <span><i class="leg-line live"></i>Revit production lanes</span>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Plugin Inventory</h2>
+        <p class="sub">Current source surfaces, grouped by target platform.</p>
+        <div class="row"><div class="nm">Revit pyRevit</div><div class="meta">ArchiTECH.extension with Archi Checker, Archi Core, Archi Docs; 65 pushbuttons across 3 tabs</div><span class="chip ok">source ready</span></div>
+        <div class="row"><div class="nm">Revit C#</div><div class="meta">ModelChecker, SpellCheck, CadToBim, ParameterMapping, RoomLevelAssigner, TextTagAlign, SheetExport, Template Transfer, ParaManager</div><span class="chip ok">build lane</span></div>
+        <div class="row"><div class="nm">Revit MCP</div><div class="meta">revit-mcp-main, plugin bridge, commandset, pyRevit launcher, installer, brain, diagnostics</div><span class="chip ok">:1997</span></div>
+        <div class="row"><div class="nm">AutoCAD</div><div class="meta">ExcelImageDataLinker bundle, installer, source commands/services/utilities, LISP package</div><span class="chip ok">source ready</span></div>
+        <div class="row"><div class="nm">SketchUp</div><div class="meta">ArchiTECH_SketchUp model-compare toolkit with selftest and test runner</div><span class="chip ok">source ready</span></div>
+        <div class="row"><div class="nm">Navisworks / Rhino</div><div class="meta">Navisworks seed docs; Rhino reserved for future plugin work</div><span class="chip">seed</span></div>
+        <div class="toolkit-metrics">
+          <div class="toolkit-metric"><strong>5</strong><span>platform folders</span></div>
+          <div class="toolkit-metric"><strong>3</strong><span>Revit lanes</span></div>
+          <div class="toolkit-metric"><strong>65</strong><span>pyRevit buttons</span></div>
+        </div>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Architecture Folder Structure</h2>
+      <p class="sub">Production-relevant tree from the live folder scan; build caches and Git internals are intentionally omitted.</p>
+      <div class="toolkit-tree" aria-label="Detailed folder structure for D:\ArchiTECH\ArchiTECH - Architecture"><b>D:\ArchiTECH\ArchiTECH - Architecture</b>
+|-- ArchiTECH - AutoCAD
+|   |-- docs\specs
+|   |-- ExcelImageDataLinker
+|   |   |-- bundle\ExcelImageDataLinker.bundle\Contents\Windows
+|   |   |-- docs
+|   |   |-- Installer\Output
+|   |   |-- Sample File
+|   |   `-- src
+|   |       |-- Commands
+|   |       |-- Models
+|   |       |-- Properties
+|   |       |-- Services
+|   |       `-- Utilities
+|   `-- LISP
+|-- ArchiTECH - Navisworks
+|   |-- AGENTS.md
+|   `-- CLAUDE.md
+|-- ArchiTECH - Revit API
+|   |-- ArchiTECH - PyRevit
+|   |   `-- ArchiTECH.extension
+|   |       |-- Archi Checker.tab
+|   |       |   |-- Coordination.panel
+|   |       |   |-- Detail Model Group.panel
+|   |       |   |-- Health.panel
+|   |       |   |-- Info.panel
+|   |       |   |-- QA QC.panel
+|   |       |   `-- Repair.panel
+|   |       |-- Archi Core.tab
+|   |       |   |-- Annotation.panel
+|   |       |   |-- Info.panel
+|   |       |   |-- Parameter Mapping.panel
+|   |       |   |-- QA QC.panel
+|   |       |   |-- Room.panel
+|   |       |   |-- System.panel
+|   |       |   `-- WIP.panel
+|   |       `-- Archi Docs.tab
+|   |           |-- Annotation.panel
+|   |           |-- Drafting.panel
+|   |           |-- Finishes &amp; Pattern.panel
+|   |           |-- Graphic.panel
+|   |           |-- Info.panel
+|   |           |-- Schedule.panel
+|   |           |-- Sheets.panel
+|   |           |-- Template.panel
+|   |           |-- Viewport.panel
+|   |           `-- Views by Room.panel
+|   |-- ArchiTECH - C# Plugin
+|   |   |-- Archi Checker.tab
+|   |   |   |-- Cleanup.panel\TrackerCleaner
+|   |   |   |-- Model Checker.panel\ModelChecker
+|   |   |   `-- QA QC.panel\SpellCheck
+|   |   |-- Archi Core.tab
+|   |   |   |-- CAD Preparation.panel\CadToBim
+|   |   |   |-- Parameter Mapping.panel\ParameterMapping
+|   |   |   `-- Room.panel\RoomLevelAssigner
+|   |   |-- Archi Docs.tab
+|   |   |   |-- Annotation.panel\TextTagAlign
+|   |   |   |-- Sheets.panel\SheetExport
+|   |   |   `-- Views.panel\Template Transfer
+|   |   |-- ArchiTECH Installer
+|   |   |   |-- assets
+|   |   |   |-- Output
+|   |   |   `-- stage
+|   |   |       |-- ModelChecker\2022-2027
+|   |   |       |-- SheetExport\net48 + net8
+|   |   |       `-- SpellCheck\net48 + net8
+|   |   |-- ArchiTECH_DR
+|   |   |   |-- ParaManager
+|   |   |   |-- src
+|   |   |   |-- build
+|   |   |   |-- dist
+|   |   |   |-- docs
+|   |   |   `-- installer
+|   |   `-- _installer
+|   |       |-- assets
+|   |       `-- template
+|   `-- ArchiTECH - MCP
+|       |-- ArchiTECHRevitMCPConnector.Installer
+|       |-- brain
+|       |-- config
+|       |-- diagnostics
+|       |-- docs
+|       |-- installer
+|       |-- revit-mcp-commandset
+|       |-- revit-mcp-main
+|       |   `-- src
+|       |       |-- database
+|       |       |-- memory
+|       |       |-- obsidian-memory
+|       |       |-- tools
+|       |       `-- utils
+|       |-- revit-mcp-plugin
+|       |-- revit-mcp-pyrevit
+|       `-- scripts
+|-- ArchiTECH - Rhino
+|   `-- reserved
+`-- ArchiTECH - Sketchup
+    |-- ArchiTECH_SketchUp
+    |-- _selftest
+    |-- ArchiTECH_SketchUp.rb
+    |-- selftest.rb
+    `-- test_runner.rb</div>
+    </section>
+  </div>
+
+  <!-- MEMORY -->
+  <div class="view" id="v-memory" role="tabpanel">
+    <div class="grid2">
+      <section class="panel">
+        <h2>Memory RAG vault</h2>
+        <p class="sub">One Obsidian vault, junction-bonded to the real trees.</p>
+        <div class="mindmap-container" style="margin: 16px 0 20px; padding: 12px; background: rgba(5, 12, 32, 0.2); border: 1px solid var(--glass-border); border-radius: 12px; backdrop-filter: blur(8px);">
+          <svg viewBox="0 0 450 220" style="display: block; width: 100%; height: auto;">
+            <defs>
+              <linearGradient id="root-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="oklch(52% 0.22 240)" />
+              </linearGradient>
+            </defs>
+
+            <!-- Bezier connecting lines -->
+            <path d="M 115 110 C 155 110, 155 20, 195 20" fill="none" stroke="var(--glass-border-hi)" stroke-width="1.2" />
+            <path d="M 115 110 C 155 110, 155 55, 195 55" fill="none" stroke="var(--glass-border-hi)" stroke-width="1.2" />
+            <path d="M 115 110 C 155 110, 155 90, 195 90" fill="none" stroke="var(--glass-border-hi)" stroke-width="1.2" />
+            <path d="M 115 110 C 155 110, 155 125, 195 125" fill="none" stroke="var(--glass-border-hi)" stroke-width="1.2" />
+            <path d="M 115 110 C 155 110, 155 160, 195 160" fill="none" stroke="var(--glass-border-hi)" stroke-width="1.2" />
+            <path d="M 115 110 C 155 110, 155 195, 195 195" fill="none" stroke="var(--glass-border-hi)" stroke-width="1.2" />
+
+            <!-- Highlight flow dash lines (animated) -->
+            <path d="M 115 110 C 155 110, 155 20, 195 20" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="10 30" stroke-dashoffset="0" style="animation: flowdash 2s linear infinite;" />
+            <path d="M 115 110 C 155 110, 155 90, 195 90" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="8 24" stroke-dashoffset="0" style="animation: flowdash 1.8s linear infinite;" />
+            <path d="M 115 110 C 155 110, 155 160, 195 160" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="12 36" stroke-dashoffset="0" style="animation: flowdash 2.2s linear infinite;" />
+
+            <!-- Root Node -->
+            <g class="fnode">
+              <rect x="5" y="95" width="110" height="30" rx="8" fill="url(#root-grad)" stroke="oklch(67% 0.21 245 / .5)" stroke-width="1.2" />
+              <text x="60" y="113" fill="oklch(99% 0.005 240)" font-family="var(--disp)" font-size="10" font-weight="800" text-anchor="middle">MEMORY VAULT</text>
+            </g>
+
+            <!-- Child Nodes -->
+            <!-- Node 1 -->
+            <circle cx="195" cy="20" r="4.5" fill="var(--accent)" style="filter: drop-shadow(0 0 3px var(--accent));" />
+            <text x="206" y="17" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">Architecture mirror</text>
+            <text x="206" y="27" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">domain notes + 9 _Source junctions</text>
+
+            <!-- Node 2 -->
+            <circle cx="195" cy="55" r="4.5" fill="var(--accent-hi)" style="filter: drop-shadow(0 0 3px var(--accent-hi));" />
+            <text x="206" y="52" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">Revit MCP - Memory</text>
+            <text x="206" y="62" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">PERFORM task recall</text>
+
+            <!-- Node 3 -->
+            <circle cx="195" cy="90" r="4.5" fill="var(--accent)" style="filter: drop-shadow(0 0 3px var(--accent));" />
+            <text x="206" y="87" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">Claude Master Skill</text>
+            <text x="206" y="97" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">curated PARA domains</text>
+
+            <!-- Node 4 -->
+            <circle cx="195" cy="125" r="4.5" fill="var(--accent-hi)" style="filter: drop-shadow(0 0 3px var(--accent-hi));" />
+            <text x="206" y="122" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">ArchiTECH Skill</text>
+            <text x="206" y="132" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">7 gateway skills</text>
+
+            <!-- Node 5 -->
+            <circle cx="195" cy="160" r="4.5" fill="var(--accent)" style="filter: drop-shadow(0 0 3px var(--accent));" />
+            <text x="206" y="157" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">Knowledge Brain</text>
+            <text x="206" y="167" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">the Graph-RAG engine</text>
+
+            <!-- Node 6 -->
+            <circle cx="195" cy="195" r="4.5" fill="var(--accent-hi)" style="filter: drop-shadow(0 0 3px var(--accent-hi));" />
+            <text x="206" y="192" fill="var(--t1)" font-family="var(--disp)" font-size="10.5" font-weight="700">_Index &middot; _System</text>
+            <text x="206" y="202" fill="var(--t3)" font-family="var(--mono)" font-size="8.2">MASTER-INDEX, audits</text>
+          </svg>
+        </div>
+        <div class="row"><div class="nm">Linked</div><div class="meta">registered in Obsidian's vault switcher, 2026-07-04</div><span class="chip ok">open it</span></div>
+        <div class="row"><div class="nm">Navigators</div><div class="meta">18 index files remapped to the new layout</div><span class="chip ok">current</span></div>
+        <div class="row"><div class="nm">Wikilinks</div><div class="meta"><span class="num">20,487</span> links, 99.5%+ resolving after audit passes (r.06)</div><span class="chip ok">audited</span></div>
+        <div class="row"><div class="nm">Dense index</div><div class="meta"><span class="num">9,082</span> vectors in Qdrant collection <code>architech_nodes</code></div><span class="chip ok">:6335</span></div>
+        <div class="row"><div class="nm">Semantic cache</div><div class="meta">Ollama + cosine cached in <code>_semantic_cache\embeddings.json</code> (r.26)</div><span class="chip ok">active</span></div>
+        <div class="row"><div class="nm">Cache gates</div><div class="meta">0.95 write-safe &middot; 0.90 read &middot; 0.75 floor &middot; warm recall: 24 ms (r.26)</div><span class="chip ok">24ms</span></div>
+      </section>
+      <section class="panel">
+        <h2>Retrieval pipeline</h2>
+        <p class="sub">Compile, embed, serve. Re-run after big vault changes.</p>
+        <div class="row"><div class="nm">1 &middot; Compile</div><div class="meta">6,861 notes scanned, 29,201 chunks emitted, long-path safe</div><span class="chip ok">done</span></div>
+        <div class="row"><div class="nm">2 &middot; Ingest</div><div class="meta">2,706 indexable notes to 9,082 vectors, 34 deduped, 0 errors</div><span class="chip ok">done</span></div>
+        <div class="row"><div class="nm">3 &middot; Serve</div><div class="meta">Qdrant :6335 + Ollama, MCP registered in .mcp.json</div><span class="chip ok">live</span></div>
+        <div class="row"><div class="nm">4 &middot; Rerank</div><div class="meta">CrossEncoder ms-marco-MiniLM-L-6-v2, <span class="num">50</span> candidates to top <span class="num">5</span> (r.10)</div><span class="chip ok">live</span></div>
+        <div class="row"><div class="nm">5 &middot; Evaluate</div><div class="meta">reranked server-mode golden eval &middot; MRR@5 <span class="num">0.928</span> / Recall@5 <span class="num">0.978</span> / Hit@5 <span class="num">1.0</span> (r.28)</div><span class="chip ok">pass</span></div>
+        <div class="row"><div class="nm">6 &middot; Re-scope</div><div class="meta">5 scopes assigned in-place via payload patch (8,007 pts; 1,075 legit unscoped) + chunker path rules for future ingests &middot; golden eval 23/23, zero scope-fallback (r.25)</div><span class="chip ok">done</span></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- AGENTIC OS -->
+  <div class="view" id="v-os" role="tabpanel">
+    <div class="grid2">
+      <section class="panel">
+        <h2>Safety and routing layer</h2>
+        <p class="sub">Carried from the Phase-5 program, registry generated 2026-07-03.</p>
+        <div class="row"><div class="nm">Capability registry</div><div class="meta">50 commands: 4 native_now, 46 gated behind approval</div><a class="chip link" href="#">open</a></div>
+        <div class="row"><div class="nm">Agent router</div><div class="meta">native-first ladder, highest gate wins</div><a class="chip link" href="#">open</a></div>
+        <div class="row"><div class="nm">Typed schemas</div><div class="meta">7 contracts: evidence, decisions, writeback, jobs</div><a class="chip link" href="#">open</a></div>
+        <div class="row"><div class="nm">Evidence ledger</div><div class="meta">append-only JSONL audit trail</div><a class="chip link" href="#">open</a></div>
+        <div class="row"><div class="nm">OS panels</div><div class="meta">read-only dashboard over the artifacts above</div><a class="chip link" href="#">open</a></div>
+      </section>
+      <section class="panel">
+        <h2>Multi-model blueprint</h2>
+        <p class="sub">VLM sees. SAM isolates. LLM understands. MoE routes. LAM acts.</p>
+        <div class="row"><div class="nm">Phase 1</div><div class="meta">MoE router + typed command registry</div><span class="chip ok">live</span></div>
+        <div class="row"><div class="nm">Phase 2</div><div class="meta">LAM action planner, typed + rollback</div><span class="chip ok">pattern proven</span></div>
+        <div class="row"><div class="nm">Phase 3</div><div class="meta">VLM/SAM markup interpreter &mdash; vision\markup_interpreter.py, &sect;4.1 contract (r.27)</div><span class="chip ok">artifact live</span></div>
+        <div class="row"><div class="nm">Phase 4</div><div class="meta">gated memory writeback &mdash; vector writeback loop active in connector (r.28)</div><span class="chip ok">live</span></div>
+        <div class="row"><div class="nm">Phases 5-7</div><div class="meta">SLM classifier (agents\slm_classifier.py), concept index seed, suggest-only data completion; SLM wired to runner (r.28)</div><span class="chip ok">live</span></div>
+        <p class="sub" style="margin-top:12px">Full plan: <a href="#" style="color:var(--accent-hi)">MULTIMODEL-BLUEPRINT.md</a></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- LOCAL AGENT TAB -->
+  <div class="view" id="v-classifier-tab" role="tabpanel">
+    <section class="panel flow" style="margin-bottom: 24px;">
+      <h2>ArchiTECH Assistant &mdash; Workflow</h2>
+      <p class="sub">How the Local Agent processes a natural-language command end-to-end.</p>
+      <div class="mindmap-frame flow-map">
+        <svg viewBox="0 0 1000 300" role="img" aria-label="ArchiTECH Assistant workflow pipeline">
+          <defs><filter id="wf-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <text class="flow-label" x="24" y="26">Classification pipeline</text>
+          <text class="flow-label" x="24" y="160">Execution + writeback</text>
+          <!-- top-row connectors (classification) -->
+          <line class="wire dash" x1="164" y1="76" x2="224" y2="76"/>
+          <line class="wire dash" x1="364" y1="76" x2="424" y2="76"/>
+          <line class="wire dash" x1="564" y1="76" x2="624" y2="76"/>
+          <!-- router drop to the gate -->
+          <path class="wire dash" d="M708 102 V130 H414 V180"/>
+          <!-- bottom-row connectors (execution) -->
+          <line class="wire slow" x1="484" y1="206" x2="548" y2="206"/>
+          <line class="wire slow" x1="708" y1="206" x2="772" y2="206"/>
+          <!-- writeback return to step 1 -->
+          <path class="wire live" d="M860 232 V268 Q860 268 852 268 H44 Q36 268 36 260 V84 Q36 76 44 76 H24"/>
+          <g><rect class="flow-tag-bg" x="174" y="69" width="40" height="14" rx="4"/><text class="flow-tag" x="194" y="79" text-anchor="middle">match</text></g>
+          <g><rect class="flow-tag-bg" x="377" y="69" width="34" height="14" rx="4"/><text class="flow-tag" x="394" y="79" text-anchor="middle">miss</text></g>
+          <g><rect class="flow-tag-bg" x="574" y="69" width="40" height="14" rx="4"/><text class="flow-tag" x="594" y="79" text-anchor="middle">route</text></g>
+          <g><rect class="flow-tag-bg" x="537" y="123" width="48" height="14" rx="4"/><text class="flow-tag" x="561" y="133" text-anchor="middle">approve</text></g>
+          <g><rect class="flow-tag-bg" x="490" y="199" width="52" height="14" rx="4"/><text class="flow-tag" x="516" y="209" text-anchor="middle">execute</text></g>
+          <g><rect class="flow-tag-bg" x="718" y="199" width="44" height="14" rx="4"/><text class="flow-tag" x="740" y="209" text-anchor="middle">record</text></g>
+          <g><rect class="flow-tag-bg" x="378" y="261" width="124" height="14" rx="4"/><text class="flow-tag" x="440" y="271" text-anchor="middle">writeback to step 1</text></g>
+          <circle class="pulse-dot" r="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M164 76 H624"/></circle>
+          <circle class="pulse-dot" r="3"><animateMotion dur="1.4s" repeatCount="indefinite" path="M484 206 H772"/></circle>
+          <circle class="pulse-dot live" r="3"><animateMotion dur="2.8s" repeatCount="indefinite" path="M860 232 V268 H36 V76 H24"/></circle>
+          <circle class="port" cx="164" cy="76" r="3"/><circle class="port" cx="224" cy="76" r="3"/>
+          <circle class="port" cx="364" cy="76" r="3"/><circle class="port" cx="424" cy="76" r="3"/>
+          <circle class="port" cx="564" cy="76" r="3"/><circle class="port" cx="624" cy="76" r="3"/>
+          <circle class="port" cx="708" cy="102" r="3"/><circle class="port" cx="414" cy="180" r="3"/>
+          <circle class="port" cx="484" cy="206" r="3"/><circle class="port" cx="548" cy="206" r="3"/>
+          <circle class="port" cx="708" cy="206" r="3"/><circle class="port" cx="772" cy="206" r="3"/>
+          <circle class="port" cx="860" cy="232" r="3"/><circle class="port" cx="24" cy="76" r="3"/>
+          <g class="fnode hot" role="button" tabindex="0" data-step="1" data-tip="Natural-language Revit/BIM command from the user or an upstream agent.">
+            <rect x="24" y="50" width="140" height="52" rx="12" filter="url(#wf-glow)"/><line class="edge" x1="38" y1="51" x2="150" y2="51"/>
+            <text x="94" y="74" text-anchor="middle">1 - User</text>
+            <text class="s" x="94" y="90" text-anchor="middle">natural language in</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="2" data-tip="7 regex patterns match common commands in sub-millisecond time without loading any SLM.">
+            <rect x="224" y="50" width="140" height="52" rx="12"/><line class="edge" x1="238" y1="51" x2="350" y2="51"/>
+            <text x="294" y="74" text-anchor="middle">2 - Keyword</text>
+            <text class="s" x="294" y="90" text-anchor="middle">7 regex, sub-ms</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="3" data-tip="When no keyword rule matches, the local Qwen 2.5 Coder 7B model classifies the command via Ollama.">
+            <rect x="424" y="50" width="140" height="52" rx="12"/><line class="edge" x1="438" y1="51" x2="550" y2="51"/>
+            <text x="494" y="74" text-anchor="middle">3 - SLM</text>
+            <text class="s" x="494" y="90" text-anchor="middle">Qwen via Ollama</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="4" data-tip="Routes the classified command to the right domain expert: ViewExpert, ParameterExpert, ScheduleExpert, etc.">
+            <rect x="624" y="50" width="168" height="52" rx="12" filter="url(#wf-glow)"/><line class="edge" x1="638" y1="51" x2="778" y2="51"/>
+            <text x="708" y="74" text-anchor="middle">4 - Expert router</text>
+            <text class="s" x="708" y="90" text-anchor="middle">View, Param, Schedule</text></g>
+          <g class="fnode" role="button" tabindex="0" data-step="5" data-tip="Security gate G0-G6 determines if the operation needs user approval before execution.">
+            <rect x="344" y="180" width="140" height="52" rx="12"/><line class="edge" x1="358" y1="181" x2="470" y2="181"/>
+            <text x="414" y="204" text-anchor="middle">5 - Gate check</text>
+            <text class="s" x="414" y="220" text-anchor="middle">security + approval</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="6" data-tip="Executes the typed command through the Revit MCP Connector with explicit transactions and rollback safety.">
+            <rect x="548" y="180" width="160" height="52" rx="12" filter="url(#wf-glow)"/><line class="edge" x1="562" y1="181" x2="694" y2="181"/>
+            <text x="628" y="204" text-anchor="middle">6 - MCP bridge</text>
+            <text class="s" x="628" y="220" text-anchor="middle">typed txn + rollback</text></g>
+          <g class="fnode hot" role="button" tabindex="0" data-step="7" data-tip="Every action appends to the evidence ledger (JSONL) and writes learned phrases back to the semantic cache.">
+            <rect x="772" y="180" width="176" height="52" rx="12" filter="url(#wf-glow)"/><line class="edge" x1="786" y1="181" x2="934" y2="181"/>
+            <text x="860" y="204" text-anchor="middle">7 - Evidence</text>
+            <text class="s" x="860" y="220" text-anchor="middle">ledger + writeback</text></g>
+        </svg>
+        <div class="map-tip" role="tooltip"></div>
+            </div>
+      <div class="legend">
+        <span><i class="leg-line dash"></i>Classification</span>
+        <span><i class="leg-line slow"></i>Execution</span>
+        <span><i class="leg-line live"></i>Writeback</span>
+      </div>
+    </section>
+    <section class="panel lift">
+      <h2>Local Agent Command Classifier</h2>
+      <p class="sub">Verify routing hints and security gates before agent execution. Queries local SLM (Qwen-2.5-Coder) when keyword rules are not matched.</p>
+      
+      <div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; align-items: center;">
+        <input type="text" id="classifier-input" class="terminal-text-input" placeholder="Type a Revit/BIM command (e.g. rename selected views by sheet)..." style="flex: 1; min-width: 250px; background: rgba(5, 12, 32, 0.4); border: 1px solid var(--glass-border); color: var(--t1); border-radius: 10px; font-family: var(--disp); font-size: 13.5px; padding: 12px 16px; outline: none; transition: border-color 0.2s ease;" />
+        
+        <label style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--disp); font-size: 13px; color: var(--t2); cursor: pointer; user-select: none;">
+          <input type="checkbox" id="classifier-fallback" checked style="width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer;" />
+          SLM Fallback (Ollama)
+        </label>
+        
+        <button class="btn primary" id="classifier-btn"><span class="inner">Classify Command</span></button>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <span style="font-family: var(--disp); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--t3); display: block; margin-bottom: 8px;">Quick Test Commands</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="classifier-chips">
+          <button class="chip link" style="cursor: pointer; background: transparent; border: 1px solid var(--glass-border);" data-val="rename selected views by sheet number">rename selected views by sheet number</button>
+          <button class="chip link" style="cursor: pointer; background: transparent; border: 1px solid var(--glass-border);" data-val="create room elevations for selected rooms">create room elevations for selected rooms</button>
+          <button class="chip link" style="cursor: pointer; background: transparent; border: 1px solid var(--glass-border);" data-val="edit Type Mark for selected doors">edit Type Mark for selected doors</button>
+          <button class="chip link" style="cursor: pointer; background: transparent; border: 1px solid var(--glass-border);" data-val="make a door schedule from Excel">make a door schedule from Excel</button>
+          <button class="chip link" style="cursor: pointer; background: transparent; border: 1px solid var(--glass-border);" data-val="move door 300mm east from markup">move door 300mm east from markup</button>
+        </div>
+      </div>
+
+      <div id="classifier-result" style="display: none; background: rgba(5, 12, 32, 0.5); border: 1px solid var(--glass-border); border-radius: 12px; padding: 20px; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; box-shadow: inset 0 1px 0 oklch(100% 0 0 / .05);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 28px;">
+          <div><span style="color: var(--t3); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Expert Router</span> <strong id="cls-expert" style="color: var(--accent-hi); font-size: 15px;">-</strong></div>
+          <div><span style="color: var(--t3); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Operation</span> <strong id="cls-operation" style="color: var(--t1); font-size: 15px;">-</strong></div>
+          <div><span style="color: var(--t3); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Security Gate</span> <strong id="cls-gate" style="color: var(--t1); font-size: 15px;">-</strong></div>
+          <div><span style="color: var(--t3); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">SLM Eligible</span> <strong id="cls-eligible" style="color: var(--t1); font-size: 15px;">-</strong></div>
+          <div><span style="color: var(--t3); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Confidence</span> <strong id="cls-confidence" style="color: var(--t1); font-size: 15px;">-</strong></div>
+          <div><span style="color: var(--t3); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Method/Source</span> <strong id="cls-method" style="color: var(--t1); font-size: 15px;">-</strong></div>
+          <div><span style="color: var(--t3); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Latency</span> <strong id="cls-latency" style="color: var(--t1); font-size: 15px;">-</strong></div>
+        </div>
+      </div>
+      
+      <div id="classifier-error" style="display: none; color: var(--bad); background: rgba(220, 50, 50, 0.08); border: 1px solid rgba(220, 50, 50, 0.25); border-radius: 10px; padding: 14px 18px; font-family: var(--disp); font-size: 13.5px; margin-top: 16px;"></div>
+    </section>
+  </div>
+
+  <!-- REPORTS -->
+  <div class="view" id="v-reports" role="tabpanel">
+    <section class="panel">
+      <h2>Progress record</h2>
+      <p class="sub">One numbered report per session in _Claude_Agent_Run. Next free: 29.</p>
+      <div style="max-height: 480px; overflow-y: auto; padding-right: 8px;">
+        <div class="row"><div class="nm">00 &middot; Charter</div><div class="meta">what the program is, goals, source-of-truth map</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">01 &middot; Migration</div><div class="meta">backup rebuilt, full rebrand, 22,651 links repaired</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">02 &middot; OS stand-up</div><div class="meta">junctions + brain on :6335, 9,082 vectors</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">03 &middot; Command Center</div><div class="meta">build + browser verification, metric truth table</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">04 &middot; Blueprint</div><div class="meta">multi-model plan adopted, phases mapped</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">05 &middot; Harness</div><div class="meta">.claude + .agents wired, hooks tested</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">06 &middot; Deep audit</div><div class="meta">vault linked, gates green, findings routed</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">07 &middot; Audit repair</div><div class="meta">active C# Revit builds PASS 9/9, MCP Node/C# rebuilds pass</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">08 &middot; CC Redesign</div><div class="meta">dashboard redesigned as premium Machined Glass view</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">09 &middot; Installer rebrand</div><div class="meta">installer kit rebranded to navy and electric blue theme</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">10 &middot; Brain reranker</div><div class="meta">retrieval reranked via CrossEncoder, MRR@5 0.928 eval</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">11 &middot; CC Repair</div><div class="meta">verified status flags, hollow MCP connector redeployed</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">12 &middot; MCP installer</div><div class="meta">installer redesigned, v2.0.0, listener port canonical 1997</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">13 &middot; Refero setup</div><div class="meta">installed Refero design skill, verified MCP Server</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">14 &middot; CC UI Redesign</div><div class="meta">dashboard redesigned into premium glassmorphic dark theme</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">15 &middot; Voice AI Console</div><div class="meta">voice-interactive console, NotebookLM MCP port 3000</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">16 &middot; AI Console Rebrand</div><div class="meta">AI console rebranded, Playwright chromium shell fix</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">17 &middot; ECC Plugin</div><div class="meta">installed ECC v2.0.0 plugin, rules copied</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">18 &middot; Manifest Router</div><div class="meta">staged OpenAI/Anthropic model router compose</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">19 &middot; NotebookLM link</div><div class="meta">Obsidian vault synced, /agent endpoint on 8801</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">20 &middot; GitHub Audit</div><div class="meta">read-only GitHub audit, remotes, gitignore policy</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">21 &middot; GitHub Push</div><div class="meta">created private repo, pushed local master</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">22 &middot; Local RAG</div><div class="meta">wired dashboard chat to local RAG engine (/ask on 8801)</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">23 &middot; Runner Recovery</div><div class="meta">runner (:8801) and Qdrant (:6335) recovered via WMI</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">24 &middot; Notebook Research</div><div class="meta">reviewed 5 NotebookLM notebooks, mapped upgrades</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">25 &middot; RAG experiment</div><div class="meta">RRF+CrossEncoder wins, fixed scope metadata</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">26 &middot; Semantic MCP</div><div class="meta">upgraded MCP connector recall lexical to hybrid semantic</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">27 &middot; Blueprint artifacts</div><div class="meta">VLM/SAM, SLM classifier, concept index, G6 completions</div><a class="chip link" href="#">read</a></div>
+        <div class="row"><div class="nm">28 &middot; Notebook Upgrades</div><div class="meta">recipe writeback, FTS OR fix, SLM wired to runner</div><a class="chip link" href="#">read</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- JARVIS AI -->
+  <div class="view" id="v-jarvis" role="tabpanel">
+    <div class="grid2">
+      <!-- Left side: The HUD Core -->
+      <section class="panel hud-container">
+        <h2>ARCHITECH AI SYSTEM CORE</h2>
+        <p class="sub">Dynamic holographic interface module</p>
+        
+        <div class="jarvis-core-wrapper">
+          <div class="jarvis-core" id="jarvis-core-indicator">
+            <svg class="arc-reactor" viewBox="0 0 200 200">
+              <!-- Outer ring -->
+              <circle class="ring ring-outer" cx="100" cy="100" r="90" />
+              <!-- Middle ring (dashed) -->
+              <circle class="ring ring-middle" cx="100" cy="100" r="76" />
+              <!-- Inner ring (dashed fast) -->
+              <circle class="ring ring-inner" cx="100" cy="100" r="62" />
+              <!-- Core glow center -->
+              <circle class="ring-core" cx="100" cy="100" r="30" />
+              <!-- Tech coordinates/crosshairs -->
+              <line x1="100" y1="10" x2="100" y2="190" class="hud-line" />
+              <line x1="10" y1="100" x2="190" y2="100" class="hud-line" />
+            </svg>
+            <div class="core-label" id="jarvis-status-label">STANDBY</div>
+          </div>
+        </div>
+
+        <div class="visualizer-wrapper">
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+          <div class="visualizer-bar" style="--h: 5px;"></div>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="hud-metric">
+            <span class="label">SYSTEM</span>
+            <span class="value" id="hud-system-status">ONLINE</span>
+          </div>
+          <div class="hud-metric">
+            <span class="label">LINK</span>
+            <span class="value" id="hud-link-status">PORT 8801</span>
+          </div>
+          <div class="hud-metric">
+            <span class="label">COGNITION</span>
+            <span class="value" id="hud-cognitive-state">READY</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right side: Terminal Chat -->
+      <section class="panel terminal-container">
+        <h2>ARCHITECH AI TERMINAL</h2>
+        <p class="sub">Dual core &middot; Local RAG :8801 &middot; Agent :8801 &middot; ID: bef98d...ef73</p>
+
+        <div class="terminal-body" id="jarvis-chat-log">
+          <div class="msg system">
+            <span class="prefix">[SYSTEM]</span> Welcome to ArchiTECH AI. Local RAG core :8801 &middot; Agent core :8801. Toggle the RAG/AGENT chip (or prefix a query with <strong>@agent</strong>) to reach the folder system, memory vault and knowledge brain.
+          </div>
+          <div class="msg jarvis">
+            <span class="prefix">[ARCHITECH AI]</span> Diagnostics complete. How can I assist with your architectural knowledge base, sir?
+          </div>
+        </div>
+
+        <div class="terminal-input-bar">
+          <button class="btn-icon" id="jarvis-mic-btn" title="Toggle Voice Interaction">
+            <span class="mic-icon">&#127897;</span>
+          </button>
+          <button class="btn-icon mode-chip" id="jarvis-mode-btn" title="Query routing &mdash; RAG: Local vector RAG knowledge brain &middot; AGENT: local agent core (folders, vault, knowledge brain)">RAG</button>
+          <input type="text" id="jarvis-text-input" class="terminal-text-input" placeholder="Initiate query or speak..." autocomplete="off" />
+          <button class="btn primary" id="jarvis-send-btn"><span class="inner">Query</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MEMORY VAULT — live graph of ArchiTECH ( Memory RAG ) -->
+  <div class="view" id="v-vaultgraph" role="tabpanel">
+    <section class="panel">
+      <div class="vg-head">
+        <div>
+          <h2>Memory Vault</h2>
+          <p class="sub" id="vg-sub">Graph of <code>ArchiTECH ( Memory RAG )</code> &mdash; notes and their wikilinks, the way Obsidian sees them.</p>
+        </div>
+        <div class="vg-modes" role="tablist" aria-label="Graph format">
+          <button class="vg-mode on" data-mode="mind" role="tab" aria-selected="true">MindMap Graph</button>
+          <button class="vg-mode" data-mode="space" role="tab" aria-selected="false">3D Space</button>
+        </div>
+      </div>
+      <div class="vg-stage">
+        <canvas id="vg-canvas"></canvas>
+        <div class="vg-empty" id="vg-empty">Graph data not built yet. Run <code>scripts\build_vault_graph.py</code> with the brain venv, then reload.</div>
+        <div class="vg-hint" id="vg-hint">drag to pan &middot; scroll to zoom &middot; hover a node</div>
+        <div class="vg-tip" id="vg-tip" role="tooltip"></div>
+      </div>
+      <div class="vg-foot">
+        <div class="vg-stats" id="vg-stats"></div>
+        <div class="vg-legend" id="vg-legend"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="rise d5">
+    <a href="#">Command Center note</a>
+    <a href="#">Compact state</a>
+    <a href="#">Migration report</a>
+    <a href="#">Vault index</a>
+    <a href="#">Classic 3D view</a>
+    <span class="sp"></span>
+    <span>ArchiTECH Agentic OS &middot; <a href="https://www.linkedin.com/in/architech-india/">Navneet Singh</a></span>
+  </footer>
+</div>
+
+<script src="vault-graph.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // boot the entrance transitions (two frames so the pre-boot state paints first)
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add("booted"); }); });
+  setTimeout(function(){ document.body.classList.add("booted"); }, 400); // hidden-tab fallback
+
+  // clock
+  function tick(){
+    var n = new Date(), p = function(x){ return String(x).padStart(2, "0"); };
+    document.getElementById("time").textContent = p(n.getHours()) + ":" + p(n.getMinutes()) + ":" + p(n.getSeconds());
+    document.getElementById("date").textContent = n.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ponytail: numbers render final immediately; the .rise stagger is the motion.
+  // (a rAF count-up here froze in background tabs - deleted rather than patched)
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    el.textContent = parseInt(el.getAttribute("data-count"), 10).toLocaleString();
+  });
+
+  // live checks. Direct fetch first; if the browser context blocks it (file://
+  // origin is CORS-refused by Ollama/Qdrant) fall back to the runner's server-side
+  // /health proxy. DEGRADED fires only on EVIDENCE a service is down - an
+  // unverifiable check shows "unverified", never a fake outage.
+  function setStat(dot, val, ok, text, small){
+    var d = document.getElementById(dot), v = document.getElementById(val);
+    d.className = ok ? "on" : "wait";
+    v.innerHTML = text + "<small>" + small + "</small>";
+  }
+  var runnerHealth = null;
+  function viaRunner(){
+    if (!runnerHealth) runnerHealth = fetch("http://127.0.0.1:8801/health").then(function(r){ return r.json(); });
+    return runnerHealth;
+  }
+  function checkService(key, dot, val, directUrl, okText, offSmall){
+    fetch(directUrl).then(function(r){ return r.json(); }).then(function(j){
+      setStat(dot, val, true, okText(j.result && j.result.points_count), key === "qdrant" ? "vectors" : "embed-text");
+    }).catch(function(){
+      viaRunner().then(function(h){
+        var s = h[key] || {};
+        if (s.ok) setStat(dot, val, true, okText(s.vectors), key === "qdrant" ? "vectors" : "embed-text");
+        else { setStat(dot, val, false, "offline", offSmall); markDegraded(); }
+      }).catch(function(){
+        if (location.protocol === "file:") setStat(dot, val, false, "unverified", "start runner.py");
+        else { setStat(dot, val, false, "offline", offSmall); markDegraded(); }
+      });
+    });
+  }
+  // Public snapshot (served over http/https, e.g. GitHub Pages): the local
+  // services aren't reachable from a public origin, so show the last measured
+  // values instead of firing localhost probes that would only render "offline".
+  var PUBLIC = location.protocol !== "file:";
+  if (PUBLIC) {
+    setStat("d-qdrant","v-qdrant",true,"9,082","vectors");
+    setStat("d-ollama","v-ollama",true,"nomic","embed-text");
+    var dCp=document.getElementById("d-classifier"), vCp=document.getElementById("v-classifier");
+    if(dCp&&vCp){ dCp.className="on"; vCp.innerHTML="SNAPSHOT<small>rules pass</small>"; }
+    var opp=document.getElementById("oppill"); if(opp) opp.innerHTML='<i></i> PUBLIC SNAPSHOT';
+  } else {
+    checkService("qdrant", "d-qdrant", "v-qdrant", "http://localhost:6335/collections/architech_nodes",
+      function(n){ return Number(n).toLocaleString(); }, "start-qdrant.ps1");
+    checkService("ollama", "d-ollama", "v-ollama", "http://localhost:11434/api/tags",
+      function(){ return "nomic"; }, ":11434");
+  }
+  function markDegraded(){
+    var p = document.getElementById("oppill");
+    p.innerHTML = "<i style='background:var(--warn);box-shadow:0 0 10px var(--warn)'></i> DEGRADED";
+    p.style.color = "var(--warn)"; p.style.borderColor = "oklch(78% 0.13 80 / .3)"; p.style.background = "oklch(78% 0.13 80 / .07)";
+  }
+
+  // flow-diagram tooltips + interactive mindmaps
+  function bindFlowNode(n, host, tip){
+    function show(){
+      var title = n.querySelector("text").textContent;
+      tip.innerHTML = "<b>" + title + "</b>" + (n.getAttribute("data-tip") || "");
+      var fr = host.getBoundingClientRect(), nr = n.getBoundingClientRect();
+      tip.classList.add("show");
+      var x = nr.left - fr.left + nr.width / 2 - tip.offsetWidth / 2;
+      x = Math.max(10, Math.min(x, fr.width - tip.offsetWidth - 10));
+      var y = nr.bottom - fr.top + 12;
+      if (y + tip.offsetHeight > fr.height - 8) y = nr.top - fr.top - tip.offsetHeight - 12;
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    }
+    function hide(){ tip.classList.remove("show"); }
+    n.addEventListener("mouseenter", show);
+    n.addEventListener("mouseleave", hide);
+    n.addEventListener("focus", show);
+    n.addEventListener("blur", hide);
+    n.addEventListener("click", function(){
+      host.querySelectorAll(".fnode").forEach(function(x){ x.classList.remove("selected"); x.classList.remove("dim"); });
+      n.classList.add("selected");
+      host.querySelectorAll(".fnode").forEach(function(x){ if (x !== n) x.classList.add("dim"); });
+      hide();
+    });
+  }
+  var sysFlow = document.querySelector(".panel.flow"), ftip = document.getElementById("ftip");
+  if (sysFlow && ftip){
+    sysFlow.querySelectorAll(".fnode").forEach(function(n){ bindFlowNode(n, sysFlow, ftip); });
+  }
+  document.querySelectorAll(".flow-map").forEach(function(map){
+    var tip = map.querySelector(".map-tip");
+    if (!tip) return;
+    map.querySelectorAll(".fnode").forEach(function(n){ bindFlowNode(n, map, tip); });
+    map.addEventListener("click", function(e){
+      if (!e.target.closest(".fnode")){
+        map.querySelectorAll(".fnode").forEach(function(x){ x.classList.remove("selected"); x.classList.remove("dim"); });
+        tip.classList.remove("show");
+      }
+    });
+  });
+
+  // tabs
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      tabs.forEach(function(x){ x.setAttribute("aria-selected", "false"); });
+      t.setAttribute("aria-selected", "true");
+      document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("on"); });
+      var target = document.getElementById("v-" + t.getAttribute("data-v"));
+      void target.offsetWidth; // restart the enter transition
+      target.classList.add("on");
+    });
+  });
+
+  // copy buttons: morph state with blur mask, fast revert
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var text = b.getAttribute("data-copy");
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function(){
+        var st = b.querySelector(".state");
+        b.classList.add("done");
+        setTimeout(function(){ st.textContent = "copied"; b.classList.remove("done"); }, 180);
+        setTimeout(function(){ b.classList.add("done"); setTimeout(function(){ st.textContent = "copy"; b.classList.remove("done"); }, 180); }, 1600);
+      }).catch(function(){ /* clipboard blocked on file:// in some browsers; no-op */ });
+    });
+  });
+
+  // runner action (loopback :8801, token-gated, sync only)
+  var runBtn = document.getElementById("runsync"), syncState = document.getElementById("syncstate");
+  runBtn.addEventListener("click", function(){
+    runBtn.classList.add("working"); syncState.textContent = "running";
+    fetch("http://127.0.0.1:8801/run/sync", {
+      method: "POST",
+      headers: { "X-ARCHITECH-Token": "public-snapshot", "Content-Type": "application/json" },
+      body: "{}"
+    }).then(function(r){ return r.json(); }).then(function(j){
+      runBtn.classList.remove("working");
+      syncState.textContent = j.ok ? "junctions ok" : "exit " + j.code;
+    }).catch(function(){
+      runBtn.classList.remove("working");
+      syncState.textContent = "start start-runner.cmd";
+    });
+  });
+  // mousemove spotlight tracking
+  document.addEventListener("mousemove", function(e){
+    document.documentElement.style.setProperty("--mx", e.clientX + "px");
+    document.documentElement.style.setProperty("--my", e.clientY + "px");
+  });
+
+  // ---------- JARVIS AI Interface Logic ----------
+  var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recognition = null;
+  var isListening = false;
+  var isSpeaking = false;
+  var isThinking = false;
+  var visualizerInterval = null;
+
+  var micBtn = document.getElementById("jarvis-mic-btn");
+  var textInput = document.getElementById("jarvis-text-input");
+  var sendBtn = document.getElementById("jarvis-send-btn");
+  var chatLog = document.getElementById("jarvis-chat-log");
+  var coreInd = document.getElementById("jarvis-core-indicator");
+  var statusLabel = document.getElementById("jarvis-status-label");
+  var linkStatus = document.getElementById("hud-link-status");
+  var systemStatus = document.getElementById("hud-system-status");
+  var bars = document.querySelectorAll(".visualizer-bar");
+  var cogState = document.getElementById("hud-cognitive-state");
+  var modeBtn = document.getElementById("jarvis-mode-btn");
+  var agentMode = false;
+  var RUNNER = "http://127.0.0.1:8801";
+  var RUNNER_TOKEN = "public-snapshot"; // CSRF guard, matches runner.py
+
+  if (modeBtn) {
+    modeBtn.addEventListener("click", function() {
+      agentMode = !agentMode;
+      modeBtn.textContent = agentMode ? "AGENT" : "RAG";
+      modeBtn.classList.toggle("agent", agentMode);
+      appendMessage("system", agentMode
+        ? "Routing to Agent core :8801 (folder system, memory vault, knowledge brain)."
+        : "Routing to Local RAG knowledge brain :8801.");
+    });
+  }
+
+  // Speech Recognition setup
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.lang = "en-US";
+
+    recognition.onstart = function() {
+      isListening = true;
+      if (micBtn) micBtn.classList.add("active");
+      if (coreInd) coreInd.className = "jarvis-core listening";
+      if (statusLabel) statusLabel.textContent = "LISTENING";
+    };
+
+    recognition.onend = function() {
+      isListening = false;
+      if (micBtn) micBtn.classList.remove("active");
+      if (coreInd && coreInd.className === "jarvis-core listening") {
+        coreInd.className = "jarvis-core";
+        if (statusLabel) statusLabel.textContent = "STANDBY";
+      }
+    };
+
+    recognition.onerror = function(e) {
+      console.error(e);
+      appendMessage("system", "[ERROR] Speech recognition: " + e.error);
+    };
+
+    recognition.onresult = function(e) {
+      var result = e.results[0][0].transcript;
+      if (textInput) {
+        textInput.value = result;
+        triggerQuery(result);
+      }
+    };
+  }
+
+  if (micBtn) {
+    micBtn.addEventListener("click", function() {
+      if (!SpeechRecognition) {
+        appendMessage("system", "[SYSTEM] Speech Recognition API not supported in this browser.");
+        return;
+      }
+      if (isListening) {
+        recognition.stop();
+      } else {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        recognition.start();
+      }
+    });
+  }
+
+  // Audio Visualizer
+  function startVisualizer() {
+    if (visualizerInterval) clearInterval(visualizerInterval);
+    visualizerInterval = setInterval(function() {
+      bars.forEach(function(b) {
+        var h = isSpeaking ? Math.floor(Math.random() * 38) + 5 : (isThinking ? Math.floor(Math.random() * 15) + 5 : 5);
+        b.style.setProperty("--h", h + "px");
+      });
+    }, 80);
+  }
+
+  // Speech Synthesis
+  function speakText(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+
+    // strip tags & references for speech
+    var cleanText = text.replace(/<[^>]*>/g, "").replace(/\[Source\s*\d+\]/gi, "").replace(/\[\d+\]/g, "").replace(/\*+/g, "");
+
+    var utterance = new SpeechSynthesisUtterance(cleanText);
+    var voices = window.speechSynthesis.getVoices();
+    var voiceSelected = null;
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang.indexOf("en") === 0) {
+        if (voices[i].name.indexOf("Google") !== -1 || voices[i].name.indexOf("Natural") !== -1) {
+          voiceSelected = voices[i];
+          break;
+        }
+      }
+    }
+    if (voiceSelected) utterance.voice = voiceSelected;
+    utterance.pitch = 0.88;
+    utterance.rate = 1.05;
+
+    utterance.onstart = function() {
+      isSpeaking = true;
+      if (coreInd) coreInd.className = "jarvis-core speaking";
+      if (statusLabel) statusLabel.textContent = "SPEAKING";
+      startVisualizer();
+    };
+
+    utterance.onend = function() {
+      isSpeaking = false;
+      if (coreInd) coreInd.className = "jarvis-core";
+      if (statusLabel) statusLabel.textContent = "STANDBY";
+      // stop visualizer
+      if (visualizerInterval) {
+        clearInterval(visualizerInterval);
+        visualizerInterval = null;
+      }
+      bars.forEach(function(b) {
+        b.style.setProperty("--h", "5px");
+      });
+    };
+
+    utterance.onerror = function() {
+      isSpeaking = false;
+      if (coreInd) coreInd.className = "jarvis-core";
+      if (statusLabel) statusLabel.textContent = "STANDBY";
+      // stop visualizer
+      if (visualizerInterval) {
+        clearInterval(visualizerInterval);
+        visualizerInterval = null;
+      }
+      bars.forEach(function(b) {
+        b.style.setProperty("--h", "5px");
+      });
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // Chat rendering
+  function appendMessage(sender, text, citations) {
+    if (!chatLog) return;
+    var msgDiv = document.createElement("div");
+    msgDiv.className = "msg " + sender;
+
+    var prefix = document.createElement("span");
+    prefix.className = "prefix";
+    prefix.textContent = "[" + (sender === "jarvis" ? "ARCHITECH AI" : sender.toUpperCase()) + "]";
+    msgDiv.appendChild(prefix);
+
+    var contentSpan = document.createElement("span");
+    // format simple linebreaks to <br/> and bold asterisks
+    var formattedText = text
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\n/g, "<br/>");
+    contentSpan.innerHTML = formattedText;
+    msgDiv.appendChild(contentSpan);
+
+    if (citations && citations.length > 0) {
+      var citList = document.createElement("div");
+      citList.style.marginTop = "6px";
+
+      citations.forEach(function(c, i) {
+        var idx = c.number || c.index || (i + 1);
+        var link = document.createElement("span");
+        link.className = "citation-link";
+        link.textContent = "[Source " + idx + "]";
+
+        var block = document.createElement("div");
+        block.className = "citation-block";
+        block.innerHTML = "<div class='citation-title'>" + (c.sourceName || c.source_name || "Citation " + idx) + "</div>" + (c.sourceText || c.text || "");
+
+        link.addEventListener("click", function() {
+          block.classList.toggle("show");
+        });
+
+        citList.appendChild(link);
+        citList.appendChild(block);
+      });
+      msgDiv.appendChild(citList);
+    }
+
+    chatLog.appendChild(msgDiv);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  // Trigger ask api
+  function settleUI() {
+    isThinking = false;
+    if (coreInd) coreInd.className = "jarvis-core";
+    if (statusLabel) statusLabel.textContent = "STANDBY";
+    if (visualizerInterval) {
+      clearInterval(visualizerInterval);
+      visualizerInterval = null;
+    }
+    bars.forEach(function(b) {
+      b.style.setProperty("--h", "5px");
+    });
+  }
+
+  function triggerQuery(question) {
+    if (!question || question.trim() === "") return;
+    if (isThinking) return;
+
+    // routing: AGENT chip, or a one-off "@agent ..." prefix
+    var q = question.trim();
+    var useAgent = agentMode;
+    if (/^@agent\s+/i.test(q)) { useAgent = true; q = q.replace(/^@agent\s+/i, ""); }
+
+    if (textInput) textInput.value = "";
+    appendMessage("user", question);
+
+    isThinking = true;
+    if (coreInd) coreInd.className = "jarvis-core thinking";
+    if (statusLabel) statusLabel.textContent = "THINKING";
+    startVisualizer();
+
+    if (useAgent) {
+      fetch(RUNNER + "/agent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-ARCHITECH-Token": RUNNER_TOKEN },
+        body: JSON.stringify({ question: q })
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error("HTTP error " + res.status);
+        return res.json();
+      })
+      .then(function(data) {
+        settleUI();
+        var answer = data.answer || data.error || "No response from the agent core.";
+        appendMessage("jarvis", answer);
+        speakText(answer);
+      })
+      .catch(function(err) {
+        settleUI();
+        console.error(err);
+        var errMsg = "Agent core unreachable, sir. Verify the runner is up on port 8801 (start-runner.cmd).";
+        appendMessage("jarvis", errMsg);
+        speakText(errMsg);
+      });
+      return;
+    }
+
+    fetch(RUNNER + "/ask", {
+      method: "POST",
+      headers: { 
+        "Content-Type": "application/json",
+        "X-ARCHITECH-Token": RUNNER_TOKEN
+      },
+      body: JSON.stringify({
+        question: q,
+        notebook_url: "https://notebooklm.google.com/notebook/38aba0c9-804b-477d-9fbf-55423bdd347b",
+        source_format: "json"
+      })
+    })
+    .then(function(res) {
+      if (!res.ok) throw new Error("HTTP error " + res.status);
+      return res.json();
+    })
+    .then(function(data) {
+      settleUI();
+      var answer = (data.data && data.data.answer) || data.error || "No details retrieved.";
+      var citations = (data.data && data.data.sources && data.data.sources.citations) ? data.data.sources.citations : null;
+      appendMessage("jarvis", answer, citations);
+      speakText(answer);
+    })
+    .catch(function(err) {
+      settleUI();
+      console.error(err);
+      var errMsg = "I encountered an error querying the local RAG engine, sir. Please verify if the runner is active on port 8801 and Ollama/Qdrant are online.";
+      appendMessage("jarvis", errMsg);
+      speakText(errMsg);
+    });
+  }
+
+  if (sendBtn) {
+    sendBtn.addEventListener("click", function() {
+      if (textInput) triggerQuery(textInput.value);
+    });
+  }
+  if (textInput) {
+    textInput.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        triggerQuery(textInput.value);
+      }
+    });
+  }
+
+  // Local Agent Classifier logic
+  var clsInput = document.getElementById("classifier-input");
+  var clsFallback = document.getElementById("classifier-fallback");
+  var clsBtn = document.getElementById("classifier-btn");
+  var clsResult = document.getElementById("classifier-result");
+  var clsError = document.getElementById("classifier-error");
+  var clsChips = document.getElementById("classifier-chips");
+
+  // Output elements
+  var elExpert = document.getElementById("cls-expert");
+  var elOperation = document.getElementById("cls-operation");
+  var elGate = document.getElementById("cls-gate");
+  var elEligible = document.getElementById("cls-eligible");
+  var elConfidence = document.getElementById("cls-confidence");
+  var elMethod = document.getElementById("cls-method");
+  var elLatency = document.getElementById("cls-latency");
+
+  function runClassification(query) {
+    if (!query || query.trim() === "") return;
+    
+    clsError.style.display = "none";
+    clsResult.style.display = "none";
+    clsBtn.disabled = true;
+    clsBtn.classList.add("working");
+    
+    var t0 = performance.now();
+    var payload = {
+      query: query,
+      slm_fallback: clsFallback ? clsFallback.checked : false
+    };
+
+    fetch(RUNNER + "/classify", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-ARCHITECH-Token": RUNNER_TOKEN
+      },
+      body: JSON.stringify(payload)
+    })
+    .then(function(res) {
+      if (!res.ok) throw new Error("HTTP error " + res.status);
+      return res.json();
+    })
+    .then(function(data) {
+      clsBtn.disabled = false;
+      clsBtn.classList.remove("working");
+      
+      var t1 = performance.now();
+      var latencyMs = (t1 - t0).toFixed(1) + " ms";
+
+      if (data.ok && data.result) {
+        clsResult.style.display = "block";
+        var r = data.result;
+        
+        if (r.tier === "none") {
+          elExpert.textContent = "None";
+          elExpert.style.color = "var(--t3)";
+          elOperation.textContent = "None";
+          elGate.textContent = "None";
+          elEligible.textContent = "False";
+          elConfidence.textContent = "0.0";
+          elMethod.textContent = "keyword (failed)";
+          elLatency.textContent = latencyMs;
+          
+          clsError.textContent = r.hint || "No keyword rule hit. Enable SLM Fallback (Ollama) to classify using the local LLM.";
+          clsError.style.display = "block";
+        } else {
+          elExpert.textContent = r.expert || "-";
+          elExpert.style.color = "var(--accent-hi)";
+          elOperation.textContent = r.operation || "-";
+          elGate.textContent = r.gate || "-";
+          elEligible.textContent = r.slm_eligible !== undefined ? (r.slm_eligible ? "True" : "False") : "-";
+          elConfidence.textContent = r.confidence !== undefined ? r.confidence.toFixed(2) : "-";
+          elMethod.textContent = r.tier || "-";
+          elLatency.textContent = latencyMs;
+        }
+      } else {
+        clsError.textContent = data.error || "Runner returned an unsuccessful classification result.";
+        clsError.style.display = "block";
+      }
+    })
+    .catch(function(err) {
+      clsBtn.disabled = false;
+      clsBtn.classList.remove("working");
+      console.error(err);
+      clsError.textContent = "Local agent runner is offline or unreachable on port 8801. Make sure to run start-runner.cmd.";
+      clsError.style.display = "block";
+    });
+  }
+
+  if (clsBtn) {
+    clsBtn.addEventListener("click", function() {
+      if (clsInput) runClassification(clsInput.value);
+    });
+  }
+
+  if (clsInput) {
+    clsInput.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        runClassification(clsInput.value);
+      }
+    });
+  }
+
+  if (clsChips) {
+    clsChips.querySelectorAll("button").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var val = btn.getAttribute("data-val");
+        if (clsInput) {
+          clsInput.value = val;
+          runClassification(val);
+        }
+      });
+    });
+  }
+
+  // Network probe for service status
+  function checkServices() {
+    fetch(RUNNER + "/health")
+    .then(function(res) { return res.json(); })
+    .then(function(h) {
+      if (linkStatus) {
+        linkStatus.textContent = "ONLINE (8801)";
+        linkStatus.style.color = "var(--live)";
+      }
+      if (systemStatus) {
+        if (h.qdrant && h.qdrant.ok && h.ollama && h.ollama.ok) {
+          systemStatus.textContent = "INTEGRATED";
+          systemStatus.style.color = "var(--live)";
+        } else {
+          systemStatus.textContent = "DEGRADED";
+          systemStatus.style.color = "var(--warn)";
+        }
+      }
+      if (cogState) {
+        if (h.qdrant && h.qdrant.ok && h.ollama && h.ollama.ok) {
+          cogState.textContent = "RAG READY";
+          cogState.style.color = "var(--live)";
+        } else {
+          cogState.textContent = "DEGRADED";
+          cogState.style.color = "var(--warn)";
+        }
+      }
+      
+      // Check classifier endpoint health (lightweight smoke check)
+      fetch(RUNNER + "/classify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-ARCHITECH-Token": RUNNER_TOKEN
+        },
+        body: JSON.stringify({ query: "rename selected views" })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(c) {
+        var dCls = document.getElementById("d-classifier");
+        var vCls = document.getElementById("v-classifier");
+        if (dCls && vCls) {
+          if (c.ok && c.result) {
+            dCls.className = "on";
+            vCls.innerHTML = "ONLINE<small>rules pass</small>";
+          } else {
+            dCls.className = "wait";
+            vCls.innerHTML = "ERROR<small>response err</small>";
+          }
+        }
+      })
+      .catch(function() {
+        var dCls = document.getElementById("d-classifier");
+        var vCls = document.getElementById("v-classifier");
+        if (dCls && vCls) {
+          dCls.className = "wait";
+          vCls.innerHTML = "OFFLINE<small>unreachable</small>";
+        }
+      });
+    })
+    .catch(function() {
+      if (linkStatus) {
+        linkStatus.textContent = "OFFLINE";
+        linkStatus.style.color = "var(--bad)";
+      }
+      if (systemStatus) {
+        systemStatus.textContent = "STANDBY";
+        systemStatus.style.color = "var(--t3)";
+      }
+      if (cogState) {
+        cogState.textContent = "STANDBY";
+        cogState.style.color = "var(--t3)";
+      }
+      
+      // Set classifier status offline
+      var dCls = document.getElementById("d-classifier");
+      var vCls = document.getElementById("v-classifier");
+      if (dCls && vCls) {
+        dCls.className = "wait";
+        vCls.innerHTML = "OFFLINE<small>runner offline</small>";
+      }
+    });
+  }
+  if (!PUBLIC) { checkServices(); setInterval(checkServices, 5000); }
+})();
+</script>
+<script>
+/* Memory Vault graph — 2D MindMap + 3D Space over ArchiTECH ( Memory RAG ).
+   Static precomputed layout from vault-graph.js; 2D redraws on interaction,
+   3D animates a rotating point cloud. Vanilla canvas, no libraries (offline). */
+(function(){
+  "use strict";
+  var G = window.VAULT_GRAPH;
+  var canvas = document.getElementById("vg-canvas");
+  var empty = document.getElementById("vg-empty");
+  var tip = document.getElementById("vg-tip");
+  var stage = canvas ? canvas.parentElement : null;
+  if(!canvas){ return; }
+  if(!G || !G.nodes || !G.nodes.length){ if(empty) empty.style.display="flex"; return; }
+
+  var ctx = canvas.getContext("2d");
+  var N = G.nodes, L = G.links, GR = G.groups;
+  var mode = "mind", started = false, raf = 0, dpr = Math.min(devicePixelRatio||1, 2);
+  var W = 0, H = 0;
+
+  // stats + legend
+  (function(){
+    var s = document.getElementById("vg-stats");
+    if(s) s.innerHTML = "<b>"+G.meta.nodes.toLocaleString()+"</b> notes &middot; <b>"+
+      G.meta.edges.toLocaleString()+"</b> links &middot; <b>"+G.meta.connected.toLocaleString()+
+      "</b> connected &middot; "+G.meta.orphans.toLocaleString()+" orphans &middot; "+G.meta.groups+" folders";
+    var lg = document.getElementById("vg-legend");
+    if(lg){
+      var top = GR.map(function(g,i){return {g:g,i:i};}).sort(function(a,b){return b.g.count-a.g.count;}).slice(0,9);
+      lg.innerHTML = top.map(function(o){
+        return '<span class="lg"><i style="background:'+o.g.color+'"></i>'+
+          o.g.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
+      }).join("");
+    }
+  })();
+
+  function size(){
+    if(!stage) return;
+    W = stage.clientWidth; H = stage.clientHeight;
+    canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  // ---------- 2D MindMap ----------
+  var cam = {x:0,y:0,s:1,fitted:false};
+  function fit(){
+    // percentile bounds so a handful of layout outliers can't shrink the view
+    var xs=new Float64Array(N.length), ys=new Float64Array(N.length);
+    for(var i=0;i<N.length;i++){xs[i]=N[i].x;ys[i]=N[i].y;}
+    Array.prototype.sort.call(xs,function(a,b){return a-b;});
+    Array.prototype.sort.call(ys,function(a,b){return a-b;});
+    var lo=Math.floor(N.length*0.02), hi=Math.ceil(N.length*0.98)-1;
+    var minx=xs[lo],maxx=xs[hi],miny=ys[lo],maxy=ys[hi];
+    var gw=maxx-minx||1, gh=maxy-miny||1;
+    cam.s = Math.min(W/gw, H/gh)*0.92;
+    cam.x = W/2 - (minx+maxx)/2*cam.s;
+    cam.y = H/2 - (miny+maxy)/2*cam.s;
+    cam.fitted = true;
+  }
+  function nColor(n){ return GR[n.g] ? GR[n.g].color : "#8aa"; }
+  function nRad(n){ return 1.4 + Math.min(4.2, Math.sqrt(n.d||0)*0.9); }
+  var hover = -1;
+  function draw2D(){
+    ctx.clearRect(0,0,W,H);
+    // links
+    ctx.lineWidth = Math.max(0.35, 0.5*cam.s);
+    ctx.strokeStyle = "rgba(120,160,220,0.10)";
+    ctx.beginPath();
+    for(var i=0;i<L.length;i++){
+      var a=N[L[i][0]], b=N[L[i][1]];
+      ctx.moveTo(a.x*cam.s+cam.x, a.y*cam.s+cam.y);
+      ctx.lineTo(b.x*cam.s+cam.x, b.y*cam.s+cam.y);
+    }
+    ctx.stroke();
+    // nodes (orphans dimmer so the linked structure reads first)
+    for(var j=0;j<N.length;j++){
+      var n=N[j], px=n.x*cam.s+cam.x, py=n.y*cam.s+cam.y;
+      if(px<-8||px>W+8||py<-8||py>H+8) continue;
+      ctx.globalAlpha = n.d ? 1 : 0.55;
+      ctx.beginPath();
+      ctx.fillStyle = nColor(n);
+      ctx.arc(px,py, nRad(n)*Math.max(0.7,Math.min(cam.s,2.2)), 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if(hover>=0){
+      var hn=N[hover], hx=hn.x*cam.s+cam.x, hy=hn.y*cam.s+cam.y;
+      ctx.beginPath(); ctx.strokeStyle="#eaf3ff"; ctx.lineWidth=1.5;
+      ctx.arc(hx,hy, nRad(hn)*Math.max(0.9,Math.min(cam.s,2.4))+3, 0, 6.2832); ctx.stroke();
+    }
+  }
+  function pick2D(mx,my){
+    var best=-1, bd=144;
+    for(var i=0;i<N.length;i++){
+      var n=N[i], px=n.x*cam.s+cam.x, py=n.y*cam.s+cam.y;
+      var d=(px-mx)*(px-mx)+(py-my)*(py-my);
+      if(d<bd){bd=d;best=i;}
+    }
+    return best;
+  }
+
+  // ---------- 3D Space ----------
+  var rot={x:-0.5,y:0.4}, dist=1500, auto=true, cO={x:0,y:0,z:0}, fitted3=false;
+  function fit3D(){
+    var xs=[],ys=[],zs=[],i;
+    for(i=0;i<N.length;i++){xs.push(N[i].x3);ys.push(N[i].y3);zs.push(N[i].z3);}
+    var srt=function(a){return a.slice().sort(function(p,q){return p-q;});};
+    var mx=srt(xs),my=srt(ys),mz=srt(zs), mid=N.length>>1;
+    cO.x=mx[mid];cO.y=my[mid];cO.z=mz[mid];
+    var dd=[];
+    for(i=0;i<N.length;i++){var dx=N[i].x3-cO.x,dy=N[i].y3-cO.y,dz=N[i].z3-cO.z;dd.push(Math.sqrt(dx*dx+dy*dy+dz*dz));}
+    dd.sort(function(p,q){return p-q;});
+    var rad=dd[Math.floor(dd.length*0.72)]||300;
+    dist=Math.max(680, rad*2.1);
+    fitted3=true;
+  }
+  function draw3D(){
+    ctx.clearRect(0,0,W,H);
+    var cx=Math.cos(rot.x),sx=Math.sin(rot.x),cy=Math.cos(rot.y),sy=Math.sin(rot.y);
+    var f=H*1.1, cxp=W/2, cyp=H/2, i, n, x,y,z, x1,z1, y2,z2, zc, sc, px,py;
+    // collect projected with depth
+    var order = draw3D._o || (draw3D._o = new Int32Array(N.length).map(function(_,k){return k;}));
+    var zb = draw3D._z || (draw3D._z = new Float32Array(N.length));
+    for(i=0;i<N.length;i++){
+      n=N[i]; x=n.x3-cO.x; y=n.y3-cO.y; z=n.z3-cO.z;
+      x1 = x*cy - z*sy; z1 = x*sy + z*cy;      // yaw
+      y2 = y*cx - z1*sx; z2 = y*sx + z1*cx;    // pitch
+      zb[i] = z2;
+    }
+    // sort indices back-to-front
+    var idx = Array.prototype.slice.call(order);
+    idx.sort(function(a,b){return zb[a]-zb[b];});
+    for(var q=0;q<idx.length;q++){
+      i=idx[q]; n=N[i]; x=n.x3-cO.x; y=n.y3-cO.y; z=n.z3-cO.z;
+      x1 = x*cy - z*sy; z1 = x*sy + z*cy;
+      y2 = y*cx - z1*sx; z2 = y*sx + z1*cx;
+      zc = z2 + dist; if(zc<1) continue;
+      sc = f/zc; px = x1*sc + cxp; py = y2*sc + cyp;
+      if(px<-4||px>W+4||py<-4||py>H+4) continue;
+      var depth = Math.max(0.12, Math.min(1, (dist+700 - z2)/(dist+1400)));
+      var r = (0.5 + Math.min(3.2, Math.sqrt(n.d||0)*0.62)) * sc * 12;
+      ctx.globalAlpha = n.d ? depth : depth*0.5;   // dim orphans
+      ctx.fillStyle = nColor(n);
+      ctx.beginPath(); ctx.arc(px,py, Math.max(0.5, r), 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(){ if(mode!=="space"){raf=0;return;} if(auto) rot.y += 0.0016; draw3D(); raf=requestAnimationFrame(loop); }
+
+  // ---------- interaction ----------
+  var drag=false, lx=0, ly=0, moved=false;
+  canvas.addEventListener("mousedown",function(e){drag=true;moved=false;lx=e.offsetX;ly=e.offsetY;canvas.classList.add("grabbing");});
+  window.addEventListener("mouseup",function(){drag=false;canvas.classList.remove("grabbing");});
+  canvas.addEventListener("mousemove",function(e){
+    var mx=e.offsetX,my=e.offsetY;
+    if(drag){
+      moved=true;
+      if(mode==="mind"){cam.x+=mx-lx;cam.y+=my-ly;draw2D();}
+      else{rot.y+=(mx-lx)*0.006;rot.x+=(my-ly)*0.006;if(!raf)draw3D();}
+      lx=mx;ly=my; tip.style.display="none"; return;
+    }
+    // hover pick
+    var pi = mode==="mind" ? pick2D(mx,my) : pick3D(mx,my);
+    if(pi>=0){
+      var n=N[pi];
+      tip.innerHTML = n.l.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"<br><small>"+
+        (GR[n.g]?GR[n.g].name:"" )+" &middot; "+(n.d||0)+" links</small>";
+      tip.style.left=mx+"px"; tip.style.top=my+"px"; tip.style.display="block";
+      if(mode==="mind"){ if(hover!==pi){hover=pi;draw2D();} }
+    } else { tip.style.display="none"; if(mode==="mind"&&hover!==-1){hover=-1;draw2D();} }
+  });
+  canvas.addEventListener("mouseleave",function(){tip.style.display="none";if(mode==="mind"&&hover!==-1){hover=-1;draw2D();}});
+  canvas.addEventListener("wheel",function(e){
+    e.preventDefault();
+    if(mode==="mind"){
+      var mx=e.offsetX,my=e.offsetY, f=e.deltaY<0?1.12:0.893;
+      cam.x = mx-(mx-cam.x)*f; cam.y = my-(my-cam.y)*f; cam.s*=f; draw2D();
+    } else { dist *= (e.deltaY<0?0.92:1.087); dist=Math.max(500,Math.min(4000,dist)); if(!raf)draw3D(); }
+  },{passive:false});
+  function pick3D(mx,my){
+    var cx=Math.cos(rot.x),sx=Math.sin(rot.x),cy=Math.cos(rot.y),sy=Math.sin(rot.y);
+    var f=H*1.1,cxp=W/2,cyp=H/2,best=-1,bd=100;
+    for(var i=0;i<N.length;i++){
+      var ox=N[i].x3-cO.x, oy=N[i].y3-cO.y, oz=N[i].z3-cO.z;
+      var x1=ox*cy-oz*sy, z1=ox*sy+oz*cy, y2=oy*cx-z1*sx, z2=oy*sx+z1*cx;
+      var zc=z2+dist; if(zc<1) continue;
+      var sc=f/zc, px=x1*sc+cxp, py=y2*sc+cyp;
+      var d=(px-mx)*(px-mx)+(py-my)*(py-my); if(d<bd){bd=d;best=i;}
+    }
+    return best;
+  }
+
+  // ---------- mode + lifecycle ----------
+  function setMode(m){
+    mode=m;
+    document.querySelectorAll(".vg-mode").forEach(function(b){
+      var on=b.getAttribute("data-mode")===m; b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false");
+    });
+    tip.style.display="none"; hover=-1;
+    if(m==="mind"){ if(raf){cancelAnimationFrame(raf);raf=0;} if(!cam.fitted)fit(); draw2D(); }
+    else { if(!fitted3) fit3D(); if(!raf) loop(); }
+  }
+  document.querySelectorAll(".vg-mode").forEach(function(b){
+    b.addEventListener("click",function(){ setMode(b.getAttribute("data-mode")); });
+  });
+
+  function start(){
+    if(started){ size(); if(mode==="mind"){fit();draw2D();} return; }
+    started=true; size(); fit(); draw2D();
+  }
+  // lazy init when the Memory Vault tab opens; pause 3D when leaving
+  var tabBtn = document.querySelector('[data-v="vaultgraph"]');
+  if(tabBtn){ tabBtn.addEventListener("click",function(){ setTimeout(start,30); }); }
+  document.querySelectorAll(".tab").forEach(function(t){
+    if(t.getAttribute("data-v")!=="vaultgraph"){
+      t.addEventListener("click",function(){ if(raf){cancelAnimationFrame(raf);raf=0;} });
+    }
+  });
+  var rz; window.addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(function(){
+    if(!started) return; size(); if(mode==="mind"){fit();draw2D();} else if(!raf){draw3D();}
+  },150); });
+  // if the view is already visible on load (deep-link), init
+  if(document.getElementById("v-vaultgraph") && document.getElementById("v-vaultgraph").classList.contains("on")) start();
+})();
+</script>
+<script>document.querySelectorAll('a[href="#"]').forEach(function(a){a.style.cursor="default";a.addEventListener("click",function(e){e.preventDefault();});});</script>
+</body>
+</html>
